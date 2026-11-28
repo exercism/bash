@@ -73,6 +73,9 @@ echo "Hello, $name"
 # => Hello, world    (when the script is given no arguments)
 ```
 
+There are several other forms of parameter expansion that perform various manipulations.
+Read about them in [Shell Parameter Expansion][param-exp] in the bash manual.
+
 ### Command Substitution
 
 A very frequent operation you will do in bash scripts is to capture the output of a command and store it in a variable.
@@ -144,3 +147,4 @@ eggs=$(( cartons * eggs_per_carton ))
 
 [google-style-guide]: https://google.github.io/styleguide/shellguide.html
 [cmds-args]: https://exercism.org/tracks/bash/concepts/commands-and-arguments
+[param-exp]: https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameter-Expansion
