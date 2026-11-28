@@ -19,8 +19,8 @@ Run the script with:
 bash lasagna.sh 18 3
 ```
 
-Bash does not yet have arithmetic in this syllabus, so you can use the external `expr` command to do the math, and command substitution to capture its result.
-For example, `expr 7 - 2` outputs `5`.
+Use arithmetic expansion to do the math.
+For example, `$(( 7 - 2 ))` expands to `5`.
 
 ## 1. Define the expected oven time in minutes
 

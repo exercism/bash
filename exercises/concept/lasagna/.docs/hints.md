@@ -17,22 +17,21 @@
 
 - The first command-line argument is the [positional parameter][positional] `$1`.
 - Use a default value to handle a missing argument: `${1:-0}`.
-- [Command substitution][cmd-subst] captures the output of a command: `result=$(command args)`.
-- `expr 7 - 2` outputs `5`.
-  Give it the variables as arguments, in quotes.
+- [Arithmetic expansion][arithmetic] expands to the result of a calculation: `result=$(( 7 - 2 ))`.
+- Inside `$(( ))`, you can use variable names without the `$`.
 
 ## 3. Calculate the preparation time in minutes
 
 - The second command-line argument is `$2`.
 - Remember to provide a default for a missing argument.
-- `expr` needs the multiplication operator to be quoted so that bash does not treat it as a filename pattern: `expr "$a" '*' "$b"`.
+- Use `*` to multiply: `$(( a * b ))`.
 - Store the minutes per layer in a variable, so the number 2 has a name.
 
 ## 4. Calculate the total working time in minutes
 
-- `expr "$a" + "$b"` adds two numbers.
+- `$(( a + b ))` adds two numbers.
 - You can reuse the variables you have already assigned.
 
 [echo]: https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins
 [positional]: https://www.gnu.org/software/bash/manual/bash.html#Positional-Parameters
-[cmd-subst]: https://www.gnu.org/software/bash/manual/bash.html#Command-Substitution
+[arithmetic]: https://www.gnu.org/software/bash/manual/bash.html#Arithmetic-Expansion

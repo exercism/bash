@@ -47,6 +47,8 @@ For example, to print the string `10x10`
 echo "${x}x$x"
 ```
 
+Some [style guides][google-style-guide] recommend using braces in most cases for readability and/or consistency.
+
 ### Positional Parameters
 
 As we discussed in the [Commands and Arguments][cmds-args] lesson, commands can take arguments.
@@ -88,30 +90,57 @@ echo "Running on $kernel"
 # => Running on Linux
 ```
 
-## Arithmetic with `expr`
+### Arithmetic Expansion
 
-Bash has its own way to do arithmetic, which you will learn about later.
-For now, you can use the external `expr` command.
-It takes the numbers and the operator as separate arguments, so each must be a separate word, and it prints the result:
+Arithmetic expansion looks like command substitution, but with double parentheses.
 
 ```bash
-expr 7 - 2
-# => 5
+$(( expression ))
 ```
 
-Combine it with command substitution to store the result in a variable.
-Remember that quoting your variable expansions keeps each value as a single argument:
+This syntax expands to the result of evaluating the expression.
+It is commonly used to capture the result in a variable:
 
 ```bash
-total=$(expr "$a" + "$b")
+x=$(( 3 + 4 ))
 ```
 
-Some operators have a special meaning to Bash.
-For example, an unquoted `*` is a filename pattern, which Bash replaces with the names of the files in the current directory.
-Quote such an operator so that `expr` receives it as an argument:
+Inside the parentheses, you can use a variable's name without the `$`:
 
 ```bash
-product=$(expr "$a" '*' "$b")
+height=10
+width=20
+area=$(( height * width ))
 ```
 
+Bash can do arithmetic but _only with integers_.
+
+~~~~exercism/note
+The amount of whitespace inside the parentheses is up to you.
+It is a matter of style and readability.
+
+```bash
+x=$(( 3 + 4 ))
+y=$((5+6))
+```
+
+Your friendly author likes to add spaces so that the arithmetic expression is more visible within the parentheses.
+~~~~
+
+### Magic Numbers
+
+A "magic number" is a number written directly in your code with no explanation of what it means.
+Store it in a variable with a descriptive name instead.
+Your code will be easier to read, and you'll only need to change the value in one place.
+
+```bash
+# what does 12 mean?
+eggs=$(( cartons * 12 ))
+
+# much clearer
+eggs_per_carton=12
+eggs=$(( cartons * eggs_per_carton ))
+```
+
+[google-style-guide]: https://google.github.io/styleguide/shellguide.html
 [cmds-args]: https://exercism.org/tracks/bash/concepts/commands-and-arguments
