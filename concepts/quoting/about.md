@@ -12,7 +12,7 @@ You don't want the value to be unexpectedly handled as two or more separate stri
 ## Quoting
 
 Quoting is the primary mechanism to ensure that a piece of text is treated as a single word.
-There are two main type of quotes.
+There are two main types of quotes.
 
 ### Double Quotes
 
@@ -75,6 +75,18 @@ quick
 brown
 fox
 jumps.
+```
+
+#### Preserving Whitespace
+
+Recall from the introduction to Commands and Arguments that quotes preserve repeated whitespace.
+This also applies to variables.
+Unquoted, the value is split into words, and `echo` joins those words with single spaces.
+
+```bash
+message="two   spaces"
+echo $message      # prints: two spaces
+echo "$message"    # prints: two   spaces
 ```
 
 ### Filename Expansion
