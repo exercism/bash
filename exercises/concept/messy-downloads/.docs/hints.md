@@ -27,7 +27,9 @@
 - To list the matching files, leave the `*` _unquoted_ so that the shell expands the pattern.
   The shell does not split a file name that contains spaces: each matching file is one argument.
 - Quotes can cover just part of a word: quote the variable, but not the `*`.
+- To print one name per line, you can use a `for` loop over the pattern, or `printf '%s\n'`.
 - `printf '%s\n' one two` prints `one` and `two` on separate lines: the format is reused for each argument.
+- In a `for` loop, quote the loop variable: `"$file"`.
 
 ## 5. Print the note
 

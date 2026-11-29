@@ -64,7 +64,6 @@ The pattern is `*.` followed by the extension, and it must be printed literally,
 Then print the files that the pattern matches, one per line.
 This time you _want_ the shell to expand the `*`.
 The extension must still be taken literally, even if it contains spaces or wildcard characters.
-Use `printf '%s\n'`, which prints each of its arguments on its own line.
 
 ```text
 Pattern: *.txt

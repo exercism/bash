@@ -21,7 +21,8 @@ The goal of this exercise is to introduce quoting in Bash scripts.
 - Disabling filename expansion with `set -f` or tuning it with `shopt`.
 - Extended glob patterns and character-class details.
 - Embedding a single quote in a single-quoted string, and `$'...'` quoting.
-- Practicing quoting inside loops, arrays, and `[[ ]]` tests (the introduction previews quoting in a loop).
+- Requiring loops: students may use one to list the matching files, as previewed in the introduction, but it is not a learning objective.
+- Practicing quoting inside arrays and `[[ ]]` tests.
 - Practicing quoting in pipelines, such as the arguments of `tr` (the introduction shows this as an example).
 
 ## Concepts
