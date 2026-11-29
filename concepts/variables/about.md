@@ -124,6 +124,58 @@ echo "$uppercase"
 # => HELLO WORLD!
 ```
 
+## Arithmetic Expansion
+
+Arithmetic expansion looks like command substitution, but with double parentheses.
+
+```bash
+$(( expression ))
+```
+
+This syntax expands to the result of evaluating the expression.
+It is commonly used to capture the result in a variable:
+
+```bash
+x=$(( 3 + 4 ))
+```
+
+Inside the parentheses, you can use a variable's name without the `$`:
+
+```bash
+height=10
+width=20
+area=$(( height * width ))
+```
+
+Bash can do arithmetic but _only with integers_.
+
+~~~~exercism/note
+The amount of whitespace inside the parentheses is up to you.
+It is a matter of style and readability.
+
+```bash
+x=$(( 3 + 4 ))
+y=$((5+6))
+```
+
+Your friendly author likes to add spaces so that the arithmetic expression is more visible within the parentheses.
+~~~~
+
+## Magic Numbers
+
+A "magic number" is a number written directly in your code with no explanation of what it means.
+Store it in a variable with a descriptive name instead.
+Your code will be easier to read, and you'll only need to change the value in one place.
+
+```bash
+# what does 12 mean?
+eggs=$(( cartons * 12 ))
+
+# much clearer
+eggs_per_carton=12
+eggs=$(( cartons * eggs_per_carton ))
+```
+
 ## More on Parameter Expansion
 
 Bash has many builtin facilities to manipulate variables and strings so that you don't need to call out to external commands.
