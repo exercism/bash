@@ -32,7 +32,7 @@ The examples below assume the current directory contains these files:
 
 ## 1. Print the name of the file you are looking at
 
-Print the name of the file, surrounded by double quotes, after the words `Looking at`:
+Print `Looking at` followed by the name of the file, surrounded by double quotes:
 
 ```text
 Looking at "my report.txt"
