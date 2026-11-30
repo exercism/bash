@@ -29,6 +29,7 @@ The kind of vehicle is given as the first argument.
 Print `License needed for KIND: yes` or `License needed for KIND: no`, with `KIND` replaced by that argument.
 
 ```text
+$ bash vehicle_purchase.sh car 'Wuling Hongguang' 'Toyota Corolla' 1000 5
 License needed for car: yes
 ```
 
@@ -42,6 +43,8 @@ Print the decision as a sentence.
 For the arguments `'Wuling Hongguang' 'Toyota Corolla'`:
 
 ```text
+$ bash vehicle_purchase.sh car 'Wuling Hongguang' 'Toyota Corolla' 1000 5
+License needed for car: yes
 Toyota Corolla is clearly the better choice.
 ```
 
@@ -66,5 +69,8 @@ Print the estimated price.
 For an original price of `1000` and an age of `5`:
 
 ```text
+$ bash vehicle_purchase.sh car 'Wuling Hongguang' 'Toyota Corolla' 1000 5
+License needed for car: yes
+Toyota Corolla is clearly the better choice.
 Estimated price: 700
 ```

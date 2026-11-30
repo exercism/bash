@@ -1,8 +1,8 @@
 # About Conditionals
 
-## Truthiness in Bash
+## Truthiness in bash
 
-Bash does not have the concept of boolean values.
+Bash does not have the concept of Boolean values.
 There are strings and numbers, and arrays of strings or numbers.
 So how do conditional commands deal with true and false?
 
@@ -15,7 +15,7 @@ Any other exit status represents _failure_.
 
 This applies to all commands, including bash builtin commands, keywords, and functions.
 
-## The "if" Command
+## The `if` Command
 
 The basic syntax of the `if` command is
 
@@ -65,7 +65,12 @@ if grep -q "my pattern" my_file; then
 fi
 ```
 
-## "[" and "test" Commands
+## The `[` and `test` Commands
+
+~~~~exercism/note
+Prefer `[[`, described in the next section, when you write conditional expressions in bash.
+You still need to recognize `[` and `test`, because you will see them in other scripts.
+~~~~
 
 There is no special syntax around the CONDITIONAL_COMMANDS.
 You may be used to seeing if statements that look like this:
@@ -122,7 +127,7 @@ if [ -n $str ]; then echo "not empty"; else echo "empty"; fi
 [test]: https://www.gnu.org/software/bash/manual/bash.html#index-test
 ~~~~
 
-## "[[" Keyword
+## The `[[` Keyword
 
 The [`[[...]]` conditional construct][cond-construct] is not a _command_, it is a **keyword**.
 This means that, although it is handled like any other command, it has special parsing rules.
@@ -164,8 +169,8 @@ However it produces an _exit status_.
 * The exit status is 1 (failure) if the expression's result is **zero**.
 
 ~~~~exercism/note
-Inside `((` Bash uses the same sense of true/false as the C language: zero is false, non-zero is true.
-**This is the opposite of how Bash evaluates exit statuses!**
+Inside `((` bash uses the same sense of true/false as the C language: zero is false, non-zero is true.
+**This is the opposite of how bash evaluates exit statuses!**
 ~~~~
 
 This syntax is typically used as the COMMAND part of an `if` statement or a [`while` loop][looping-while].
@@ -175,7 +180,7 @@ if (( x == y - 1 )); then ...
 while (( y > 0 )); do ...
 ```
 
-## The "case" Command
+## The `case` Command
 
 [`case`][case] is another control flow command.
 It is like a "switch" statement in other languages.

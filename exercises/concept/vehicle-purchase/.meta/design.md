@@ -2,7 +2,7 @@
 
 ## Goal
 
-The goal of this exercise is to introduce conditionals in Bash scripts.
+The goal of this exercise is to introduce conditionals in bash scripts.
 
 ## Learning objectives
 

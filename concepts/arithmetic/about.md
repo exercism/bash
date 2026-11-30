@@ -1,11 +1,24 @@
-# About Arithmetic in the Bash Shell
+# About Arithmetic in the bash Shell
 
 Bash can do arithmetic but _only with integers_.
 If you need to do floating-point math, you'll need to call out to some external program (like [awk][awk] or [bc][bc]).
 
 The arithmetic operators are listed (in order of precedence) in the manual: [Shell Arithmetic][arithmetic].
 
-Additionally, Bash only performs arithmetic in certain places (known as arithmetic "contexts").
+These are the common ones, from highest to lowest precedence:
+
+| Operators | Meaning |
+| --- | --- |
+| `**` | exponentiation |
+| `*` `/` `%` | multiplication, division, remainder |
+| `+` `-` | addition, subtraction |
+| `<=` `>=` `<` `>` | comparison |
+| `==` `!=` | equality, inequality |
+| `&&` | logical AND |
+| `\|\|` | logical OR |
+| `=` `+=` `-=` `*=` `/=` `%=` | assignment |
+
+Additionally, bash only performs arithmetic in certain places (known as arithmetic "contexts").
 
 ## Arithmetic Expansion
 
@@ -28,7 +41,7 @@ echo "new value for x is $x"
 
 ~~~~exercism/caution
 Be careful using arithmetic this way combined with `set -e`.
-If the expression evaluates to zero, the exit status will be non-zero and Bash will terminate.
+If the expression evaluates to zero, the exit status will be non-zero and bash will terminate.
 
 ```bash
 x=0
@@ -125,7 +138,7 @@ s="hello world"
 len=$(( ${#s} * 2 ))
 ```
 
-And positional paremeters have to as well.
+Positional parameters also need the `$`.
 If the first two positional parameters represent width and height:
 
 ```bash

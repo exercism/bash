@@ -4,7 +4,7 @@
 
 - Quote your variable expansions in conditional expressions when you use `[` or `test`.
   Inside `[[ ... ]]`, variables are not split or glob-expanded, but quoting the right-hand side of `==` makes it match literally.
-- Read about [conditional constructs][conditional-constructs] in the Bash manual, or the track's conditionals concept page.
+- Read about [conditional constructs][conditional-constructs] in the bash manual, or the track's conditionals concept page.
 
 ## 1. Determine if you will need a license
 
