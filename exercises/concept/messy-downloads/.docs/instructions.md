@@ -14,7 +14,7 @@ The script accepts three command-line arguments:
 2. a file extension without the dot, such as `txt`.
 3. a short note, which may contain repeated spaces.
 
-You learned about positional parameters (`$1`, `$2`, and so on) in the Variables concept.
+You learned about positional parameters (`$1`, `$2`, and so on) in the [Variables][variables] concept.
 They hold these three arguments.
 
 Run the script with:
@@ -81,3 +81,5 @@ Repeated spaces in the note must be preserved.
 ```text
 Note: keep   these   spaces
 ```
+
+[variables]: https://exercism.org/tracks/bash/concepts/variables
