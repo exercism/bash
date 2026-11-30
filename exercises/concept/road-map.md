@@ -6,9 +6,9 @@ Ref: [Syllabus][syllabus]
 | ------- | -------- | ------------ | ------ |
 | [commands-and-arguments][commands-and-arguments] | shopping | [980][980] | - |
 | [variables][variables] | [lasagna][lasagna] | [985][985] | cmds-args    |
-| [quoting][quoting] | messy-downloads (OC) | [branch][concept-expercise-quoting] | variables |
+| [quoting][quoting] | messy-downloads (OC) | [987][987] | variables |
 | [conditionals][conditionals] | [vehicle-purchase][vehicle-purchase] | | quoting |
-| [arithmetic][arithmetic] | [vehicle-purchase][vehicle-purchase] | | quoting |
+| [arithmetic][arithmetic] | | | conditionals |
 | [looping][looping] | | | conditionals |
 | [arrays][arrays] | | | quoting |
 | [more-arrays][more-arrays] | | | arrays |
@@ -24,7 +24,7 @@ Ref: [Syllabus][syllabus]
 [lasagna]: https://github.com/glennj/exercism-bash/tree/concept-exercise-lasagna
 [985]: https://github.com/exercism/bash/pull/985
 [quoting]: https://github.com/exercism/bash/tree/main/concepts/quoting
-[concept-expercise-quoting]: https://github.com/glennj/exercism-bash/tree/concept-expercise-quoting
+[987]: https://github.com/exercism/bash/pull/987
 [conditionals]: https://github.com/exercism/bash/tree/main/concepts/conditionals
 [vehicle-purchase]: https://exercism.org/docs/building/tracks/stories/conditionals-vehicle-purchase
 [arithmetic]: https://github.com/exercism/bash/tree/main/concepts/arithmetic
