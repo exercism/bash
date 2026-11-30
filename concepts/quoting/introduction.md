@@ -101,7 +101,8 @@ The glob wildcard characters are:
 * `?` matches exactly one of any character,
 * `[...]` matches exactly one character from the set of characters listed inside the brackets.
 
-Glob patterns **are not** regular expressions: for example, a glob must match the _entire_ filename, but a regular expression can match only part of a string.
+Glob patterns **are not** regular expressions.
+For example, a glob must match the _entire_ filename, but a regular expression can match only part of a string.
 
 #### Filename Expansion Is Done by the Shell
 
@@ -113,7 +114,7 @@ ls *.md
 
 Filename expansion is a feature of the _shell_, not of the `ls` program.
 Before it runs `ls`, bash replaces the pattern with the names of the matching files.
-If the directory contains `a.md` and `b.md`, then `ls` is run as `ls a.md b.md`: it never sees the `*`.
+If the directory contains `a.md` and `b.md`, then `ls` is run as `ls a.md b.md`: `ls` never sees the `*`.
 Every command gets the same treatment, which is why `echo *.md` prints the file names too.
 
 #### Quoting Part of a Pattern
@@ -175,8 +176,9 @@ outputs
 You chose: *
 ```
 
-Another example is to pass patterns as arguments to programs that expect patterns.
-The `tr` program is often used for text manipulation. To lowercase a variable value, you can do this
+Another example is when a program takes literal patterns as arguments.
+The `tr` program is often used for text manipulation.
+To lowercase a variable value, you can do this:
 
 ```bash
 var="My Puppet"
