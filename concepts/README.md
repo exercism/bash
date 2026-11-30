@@ -129,6 +129,11 @@ Redirection ||--|| "Here Documents" : ""
 
 - option parsing with getopts
 
+- advanced topics expanding on previous topics (see the "advanced-*.md" files):
+    - word splitting
+    - filename expansion
+    - globbing
+
 - `set` command and "strict mode"
 
    - pros and cons of

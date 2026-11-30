@@ -12,7 +12,7 @@ You don't want the value to be unexpectedly handled as two or more separate stri
 ## Quoting
 
 Quoting is the primary mechanism to ensure that a piece of text is treated as a single word.
-There are two main type of quotes.
+There are two main types of quotes.
 
 ### Double Quotes
 
@@ -50,70 +50,44 @@ Two of the last expansions are _Word Splitting_ and _Filename Expansion_.
 ### Word Splitting
 
 Any results of parameter expansion, command substitution or arithmetic expansion _that did not occur within double quotes_ are eligible for "word splitting".
-The shell takes the expanded result, and splits it on any sequence of characters present in the value of `$IFS`.
-By default, this is space, tab and newline.
+The shell splits the expanded result into separate words on spaces, tabs and newlines.
 
-We can see this in action using a shell loop:
+The `printf '%s\n'` command prints each of its arguments on a line of its own, so it shows how many words a command receives:
 
 ```bash
 sentence="The quick brown fox jumps."
-i=0
-for word in "$sentence"; do echo "$((++i)) $word"; done
-# ..........^.........^
+printf '%s\n' "$sentence"
 ```
 outputs
 ```none
-1 The quick brown fox jumps.
+The quick brown fox jumps.
 ```
 
 But unquoted:
 
 ```bash
-i=0
-for word in $sentence; do echo "$((++i)) $word"; done
-# .........^.........^
+printf '%s\n' $sentence
 ```
 outputs
 ```none
-1 The
-2 quick
-3 brown
-4 fox
-5 jumps.
+The
+quick
+brown
+fox
+jumps.
 ```
 
-Let's see it with a different value of `$IFS`:
+#### Preserving Whitespace
+
+Recall from the introduction to Commands and Arguments that quotes preserve repeated whitespace.
+This also applies to variables.
+Unquoted, the value is split into words, and `echo` joins those words with single spaces.
 
 ```bash
-csv="first,second,third"
-IFS=","
-for word in $csv; do echo "$word"; done
+message="two   spaces"
+echo $message      # prints: two spaces
+echo "$message"    # prints: two   spaces
 ```
-outputs
-```none
-first
-second
-third
-```
-
-#### Disable Word Splitting
-
-A techique to disable word splitting is to set `$IFS` to an empty string
-
-```bash
-sentence="The quick brown fox jumps."
-IFS=    # or explicitly, IFS=""
-i=0
-for word in $sentence; do echo "$((++i)) $word"; done
-# .........^.........^
-```
-outputs
-```none
-1 The quick brown fox jumps.
-```
-
-However, leaving variables unquoted is not recommended unless you also disable Filename Expansion.
-We'll see how to do that below.
 
 ### Filename Expansion
 
@@ -127,47 +101,34 @@ The glob wildcard characters are:
 * `?` matches exactly one of any character,
 * `[...]` matches exactly one character from the set of characters listed inside the brackets.
 
-   ~~~~exercism/advanced
-   <details><summary>
-   There are lots of details about character sets.
-   Click here to show them.
-   </summary>
+Glob patterns **are not** regular expressions.
+For example, a glob must match the _entire_ filename, but a regular expression can match only part of a string.
 
-    * `[abc]` matches exactly one character that is either an `a` or a `b` or a `c`.
-        * to include a literal close bracket in the expression, make it the first character after the opening bracket (after an optional `^`)
-            * `[][]` is a character set that will match either a close or an open bracket.
-            * or escape it with a backslash: `[[\]]`
-    * `[x-y]` matches exactly one character that is in the _range_ from `x` to `y`
-        * to include a literal hyphen character in a character set, it must be either the first character after the opening bracket (after an optional `^`) or the last character before the closing bracket.
-            * `[-xy]` or `[xy-]` each match exactly one character that is an `-` or a `x` or a `y`
-            * or escape it with a backslash: `[x\-y]`
-        * multiple ranges can be specified, for example `[0-9A-Fa-f]` matches a hexadecimal digit
-    * `[^abc]` matches exactly one character that is **NOT** an `a` or a `b` or a `c`,
-    * `[^x-y]` matches exactly one character that is **NOT** in the range from `x` to `y`
-    * `[[:character_class:]]` matches one character that is in the named "character_class"
-        * the available character classes are: 
-            * `lower` -- lowercase letters
-            * `upper` -- uppercase letters
-            * `alpha` -- letters
-            * `digit` -- digits
-            * `alnum` -- letters and digits
-            * `space` -- whitespace
-            * `blank` -- horizontal whitespace (space and tab)
-            * `xdigit` -- hexadecimal digits
-            * `word` -- characters allowed in an identifier (letters, numbers, underscore)
-            * `punct` -- punctuation
-            * `cntrl` -- control characters
-            * `graph` -- "visible" characters
-            * `print` -- visible characters plus space
-        * they can be combined:
-            * the `[[:alpha:]]` class consists of `[[:lower:][:upper:]]`
-            * the `[[:alnum:]]` class consists of `[[:alpha:][:digit:]]`
-            * the `[[:word:]]` class consists of `[[:alnum:]_]`
-            * underscore (octal 137) is both `[[:word:]]` and `[[:punct:]]`
-            * the `[[:graph:]]` class consists of `[[:alnum:][:punct:]]`
-            * the `[[:print:]]` class consists of `[[:graph:] ]` -- just space (octal 040) not any other whitespace.
-   </details>   
-   ~~~~
+#### Filename Expansion Is Done by the Shell
+
+You have probably used globs with `ls`:
+
+```bash
+ls *.md
+```
+
+Filename expansion is a feature of the _shell_, not of the `ls` program.
+If the directory contains `a.md` and `b.md`, then `ls` is run as `ls a.md b.md`: `ls` never sees the `*`.
+Every command gets the same treatment, which is why `echo *.md` prints the file names too.
+
+#### Quoting Part of a Pattern
+
+Quotes can cover just part of a word.
+This lets you write a pattern in your script while keeping a variable's value literal:
+
+```bash
+extension='md'
+echo "*.$extension"    # prints *.md
+echo *."$extension"    # prints a list of Markdown files
+```
+
+In the last line, the unquoted `*` is expanded by the shell.
+The characters in `$extension` are quoted, so they are never split into words or treated as wildcards, whatever the value contains.
 
 #### Iterating Over a List of Files
 
@@ -183,45 +144,40 @@ Note that the variable `"$file"` is quoted.
 The glob pattern can return files that contain spaces in the name.
 We need to quote the variable so that the `do_something_with` command receives exactly one argument, the file name.
 
-#### Glob Patterns Are Not Regular Expressions
-
-Glob patterns **are not** regular expressions.
-
-* match exactly one character
-   * regex `.`
-   * glob `?`
-* match zero or more characters
-   * regex `.*`
-   * glob `*`
-        * the glob pattern `.*` means "match a filename where the first character is a literal dot followed by zero or more of any characters".
-* match one or more characters
-   * regex `.+`
-   * glob `?*`
-* regex character sets and glob character sets act the same way.
-
-~~~~exercism/advanced
-Bash provides [extended patterns][extended-patterns] that are closer to regular expressions.
-
-[extended-patterns]: https://www.gnu.org/software/bash/manual/bash.html#Pattern-Matching
-~~~~
-
 #### Quoting and Filename Expansion
 
 There are times when you want to suppress filename expansion.
 Handling user input is one such time.
-Consider this code snippet
+This script is meant to repeat the user's answer back to them:
 
 ```bash
-read -p "Enter something: " user_input
-echo $user_input
+read -p "What is your favourite punctuation mark? " mark
+echo You chose: $mark
 ```
 
-If the user enters an asterisk (`*`), what will be output? 
-The list of files in the current directory.
-That's probably not what you want to do.
+If the user enters an asterisk (`*`), the script should print `You chose: *`.
+Instead, because `$mark` is not quoted, the shell replaces the asterisk with the names of the files in the current directory.
+If that directory contains `a.md` and `b.md`, the output is
 
-Another example is to pass patterns as arguments to programs that expect patterns.
-The `tr` program is often used for text manipulation. To lowercase a variable value, you can do this
+```none
+You chose: a.md b.md
+```
+
+Quote the string to print exactly what the user entered:
+
+```bash
+echo "You chose: $mark"
+```
+
+outputs
+
+```none
+You chose: *
+```
+
+Another example is when a program takes literal patterns as arguments.
+The `tr` program is often used for text manipulation.
+To lowercase a variable value, you can do this:
 
 ```bash
 var="My Puppet"
@@ -235,9 +191,12 @@ my puppet
 A common mistake is to forget to quote `tr`'s arguments: `tr [:upper:] [:lower:]`
 
 ~~~~exercism/caution
-Why is that a problem? 
-Unquoted glob patterns will be expanded to the list of files that match.
-Suppose the person using your script has a files named `p` and `u` and `w` in the current directory:
+Why is that a problem?
+To the shell, an unquoted `[:upper:]` is a glob pattern that matches a file whose name is one of the characters `:`, `u`, `p`, `e` or `r`.
+Likewise, `[:lower:]` matches a file named `:`, `l`, `o`, `w`, `e` or `r`.
+
+If no files match, bash leaves the patterns unchanged by default, and the command works.
+But suppose the person using your script has files named `p`, `u` and `w` in the current directory:
 
 ```bash
 touch p u w
@@ -245,42 +204,14 @@ var="My Puppet"
 echo "$var" | tr [:upper:] [:lower:]
 ```
 
-This results in an error!
-
-The unquoted `[:upper:]` pattern matches any of `:`, `u`, `p`, `e` or `r`.
-The unquoted `[:lower:]` pattern matches any of `:`, `l`, `o`, `w`, `e` or `r`.
-Bash matches the files `p` and `u` for the first pattern, and the file `w` for the second pattern, and `tr` is invoked like
+Bash replaces the first pattern with `p u` and the second with `w`, so it runs this instead:
 
 ```bash
 echo "$var" | tr p u w
 ```
 
-And that's the wrong number of arguments for `tr`.
+`tr` fails with an error because it received three arguments instead of two.
 ~~~~
-
-#### Disable Filename Expansion
-
-You can use the [`set`][set] command to disable filename expansion.
-
-```bash
-echo *      # prints a list of files
-set -f      # disable filename expansion
-echo *      # prints a literal asterisk
-set +f      # enable filename expansion
-```
-
-#### Controlling Filename Expansion
-
-There are several settings for the builtin [`shopt`][shopt] command that control how filename expansion operates.
-A couple of interesting ones are:
-
-* `shopt -s nocaseglob` -- perform case insensitive matching
-* `shopt -s extglob` -- enable extended patterns
-* `shopt -s nullglob` -- if no files match, replace the pattern with nothing.
-   The default behaviour is to leave the pattern in place as a literal string.
-
 
 [expansions]: https://www.gnu.org/software/bash/manual/bash.html#Shell-Expansions 
 [glob]: https://en.wikipedia.org/wiki/Glob_(programming)
-[set]: https://www.gnu.org/software/bash/manual/bash.html#The-Set-Builtin
-[shopt]: https://www.gnu.org/software/bash/manual/bash.html#The-Shopt-Builtin
