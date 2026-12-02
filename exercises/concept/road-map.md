@@ -9,9 +9,10 @@ Ref: [Syllabus][syllabus]
 | [quoting][quoting] | messy-downloads (OC) | [987][987] | variables |
 | [conditionals][conditionals] | [vehicle-purchase][vehicle-purchase] | | quoting |
 | [arithmetic][arithmetic] | | | conditionals |
-| [looping][looping] | bird-watcher | | conditionals |
-| [arrays][arrays] | | | looping |
-| [more-arrays][more-arrays] | | | arrays |
+| [looping][looping] | | | conditionals |
+| [arrays][arrays] | elyses-enchantments | | looping |
+| [more-arrays][more-arrays] | card-games | | arrays |
+| [associative-arrays][associative-arrays] | inventory-management | | arrays |
 | [pipelines][pipelines] | | | quoting |
 | [functions][functions] | | | pipelines |
 | [redirection][redirection] | | | pipelines |
@@ -31,6 +32,7 @@ Ref: [Syllabus][syllabus]
 [looping]: https://github.com/exercism/bash/tree/main/concepts/looping
 [arrays]: https://github.com/exercism/bash/tree/main/concepts/arrays
 [more-arrays]: https://github.com/exercism/bash/tree/main/concepts/more-arrays
+[associative-arrays]: https://github.com/exercism/bash/tree/main/concepts/associative-arrays
 [pipelines]: https://github.com/exercism/bash/tree/main/concepts/pipelines
 [functions]: https://github.com/exercism/bash/tree/main/concepts/functions
 [redirection]: https://github.com/exercism/bash/tree/main/concepts/redirection

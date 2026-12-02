@@ -13,6 +13,7 @@ While the learning exercises are still incomplete, most of the concept documenta
     * [Looping](https://exercism.org/tracks/bash/concepts/looping)
       * [Arrays](https://exercism.org/tracks/bash/concepts/arrays)
         * [More About Arrays](https://exercism.org/tracks/bash/concepts/more-arrays)
+        * [Associative Arrays](https://exercism.org/tracks/bash/concepts/associative-arrays)
   * [Pipelines and Command Lists](https://exercism.org/tracks/bash/concepts/pipelines)
     * [Functions](https://exercism.org/tracks/bash/concepts/functions)
     * [Redirection](https://exercism.org/tracks/bash/concepts/redirection)

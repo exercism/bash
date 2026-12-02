@@ -14,8 +14,8 @@ There are two kinds of arrays:
 * Associative arrays map a string key to a string value.
   (Other languages might call this a "map" or a "dictionary".)
 
-The first few sections of this document will cover numerically-indexed arrays (hereafter simply known as "arrays").
-Details about associative arrays will show up at the end.
+This document covers numerically-indexed arrays (hereafter simply known as "arrays").
+Associative arrays will be learned later.
 
 ~~~~exercism/caution
 Bash arrays can _only_ store scalar values.
@@ -45,7 +45,7 @@ myarray=(
 )
 ```
 
-Assigning a list of strings to an array variable in this manner will store the first string at index zero, the next string at index one, the next at index two, and so on.
+Assigning a list of strings to an array variable in this manner will store the first string at **index zero**, the next string at index one, the next at index two, and so on.
 
 It is possible to initialize a "sparse array" by specifying the indices you need.
 
@@ -59,7 +59,11 @@ This snippet outputs "true":
 
 ```bash
 myarray=("one" "two" "three")
-[[ "${myarray[0]}" == "one" ]] && echo true || echo false
+if [[ "${myarray[0]}" == "one" ]]; then
+    echo true
+else
+    echo false
+fi
 ```
 ~~~~
 
@@ -95,7 +99,30 @@ echo "${myarray[i]}"
 [arithmetic]: https://www.gnu.org/software/bash/manual/bash.html#Shell-Arithmetic
 ~~~~
 
-If the given index does not exist in the array, the result of the expansion is an empty string.
+If the given index does not exist in the array, the result of the expansion is **an empty string**, not an error.
+
+### Checking whether an Element Exists
+
+To find out whether an element exists, use the `-v` test in a conditional command (see the [Conditionals][conditionals] concept).
+This distinguishes a missing element from an element that holds an empty string.
+
+```bash
+myarray=(one "" three)
+
+if [[ -v myarray[1] ]]; then
+    echo "index 1 is set"
+else
+    echo "index 1 is not set"
+fi
+# => index 1 is set
+
+if [[ -v myarray[5] ]]; then
+    echo "index 5 is set"
+else
+    echo "index 5 is not set"
+fi
+# => index 5 is not set
+```
 
 ## Assigning to an Array
 
@@ -110,6 +137,24 @@ To _append_ to an array, use the `+=` concatenating-assigment operator, and use 
 ```bash
 myarray+=("new element 1" "new element 2")
 ```
+
+## Removing an Element
+
+To remove an element, use the `unset` command.
+Quote the argument so the shell does not try to expand the brackets as a filename pattern.
+
+```bash
+myarray=(x y z)
+unset 'myarray[1]'
+declare -p myarray
+# => declare -a myarray=([0]="x" [2]="z")
+```
+
+The remaining elements are **not** renumbered.
+Removing an element from the middle leaves a gap, so the array becomes a sparse array.
+The length is now 2, but the indices are 0 and 2.
+
+To remove the entire array, give `unset` the name without brackets: `unset myarray`.
 
 ## Iterating over an Array
 
@@ -133,9 +178,9 @@ for value in "${myarray[0]}" "${myarray[1]}" ... "${myarray[n]}"
 
 The `"${myarray[@]}"` form works with sparse arrays, expanding to only defined values.
 
-This special expansion, where the index is an ampersand (`@`), is only special within double quotes.
+This special expansion, where the index is an "at sign" (`@`), is **only special within double quotes**.
 
-#### Other Special Parameter Exapansions
+#### Other Special Parameter Expansions
 
 Here are another couple of bits of special syntax that we need for iterating over an array.
 These are described in the manual in [Shell Parameter Expansion][man-expn].
@@ -154,7 +199,8 @@ There are a couple of ways to do this.
 1. When you know the indices form an uninterrupted sequence, you can use an _arithmetic_ for loop.
 
    ```bash
-   for ((i = 0; i < ${#myarray[@]}; i++)); do
+   len=${#myarray[@]}
+   for ((i = 0; i < len; i++)); do
        echo "$i -> ${myarray[i]}"
    done
    ```
@@ -190,94 +236,6 @@ This outputs the contents with canonical shell quoting.
 declare -a a=([0]="the 'first' element" [1]="second" [2]="third" [3]="the \"last\" element")
 ```
 
-## Associative Arrays
-
-To reiterate, associative arrays use strings for indices, not numbers.
-Everything written above applies for associative arrays, but with small differences.
-Generally, we use the term "key" not "index": associative arrays map keys to values.
-
-### Declaring an Associative Array
-
-Unlike arrays, associative arrays **must** be declared.
-Use the `-A` option to `declare` (or `local` in a function):
-
-```bash
-declare -A mymap
-
-myfunc() {
-    local -A my_local_map
-    # ...
-}
-```
-
-### Initializing an Associative Array
-
-The key-value pairs are specified within the parenthesized list:
-
-```bash
-mymap=([first]=foo [second]=bar [third]=baz)
-declare -p mymap
-```
-
-This outputs:
-
-```
-declare -A mymap=([second]="bar" [first]="foo" [third]="baz")
-```
-
-~~~~exercism/note
-Be aware that associative arrays are **unordered**.
-~~~~
-
-The declaration and initialization can happen in one line.
-
-```bash
-declare -A mymap=([first]=foo [second]=bar [third]=baz)
-```
-
-In recent Bash versions, the initialization can use a `(key value key value ...)` list.
-
-```bash
-declare -A mymap=(first foo second bar third baz)
-```
-
-### Accessing Values
-
-The same syntax as before is used to access elements: `${mymap[$key]}`.
-
-Associative array keys are not evaluated in an arithmetic context.
-The usual parameter expansion syntax is required.
-
-### Assigning to an Associative Array
-
-Assignment uses the same syntax as before:
-
-```bash
-mymap[$key]="$value"
-```
-
-### Iterating
-
-You can use a `for value in "${mymap[@]}"` loop to iterate.
-However, you typically also want the key to go along with the value.
-
-Use the `"${!mymap[@]}"` syntax we saw above.
-
-```bash
-for key in "${!mymap[@]}"; do
-    echo "$key -> ${mymap[$key]}"
-done
-```
-
-This outputs
-
-```
-second -> bar
-first -> foo
-third -> baz
-```
-
-To re-emphasize, there is no order to the keys.
-
+[conditionals]: https://exercism.org/tracks/bash/concepts/conditionals
 [looping]: https://exercism.org/tracks/bash/concepts/looping
 [man-expn]: https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameter-Expansion
