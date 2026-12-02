@@ -9,7 +9,7 @@ erDiagram
 "Commands and Arguments" ||--|| Variables : ""
 Variables ||--|| "The Importance of Quoting" : ""
 "The Importance of Quoting" ||--|| Conditionals : ""
-"The Importance of Quoting" ||--|| Arrays : ""
+Looping ||--|| Arrays : ""
 "The Importance of Quoting" ||--|| "Pipelines and Command Lists" : ""
 Conditionals ||--|| Arithmetic : ""
 Conditionals ||--|| Looping : ""

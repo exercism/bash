@@ -1,0 +1,23 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "bird_watcher.sh"
+    ],
+    "test": [
+      "bird_watcher.bats"
+    ],
+    "exemplar": [
+      ".meta/exemplar.sh"
+    ],
+    "invalidator": [
+      "bats-extra.bash"
+    ]
+  },
+  "forked_from": [
+    "javascript/bird-watcher"
+  ],
+  "blurb": "Learn about looping while counting the birds that visit your garden."
+}
