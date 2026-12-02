@@ -15,7 +15,7 @@ There are two kinds of arrays:
   (Other languages might call this a "map" or a "dictionary".)
 
 This document covers numerically-indexed arrays (hereafter simply known as "arrays").
-Associative arrays will be discussed later.
+Associative arrays will be learned later.
 
 ~~~~exercism/caution
 Bash arrays can _only_ store scalar values.
