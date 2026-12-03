@@ -1,0 +1,23 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "elyses_enchantments.sh"
+    ],
+    "test": [
+      "elyses_enchantments.bats"
+    ],
+    "exemplar": [
+      ".meta/exemplar.sh"
+    ],
+    "invalidator": [
+      "bats-extra.bash"
+    ]
+  },
+  "forked_from": [
+    "javascript/elyses-enchantments"
+  ],
+  "blurb": "Learn about arrays while helping Elyse practise her card tricks."
+}
