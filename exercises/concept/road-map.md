@@ -9,8 +9,8 @@ Ref: [Syllabus][syllabus]
 | [quoting][quoting] | messy-downloads (OC) | [987][987] | variables |
 | [conditionals][conditionals] | [vehicle-purchase][vehicle-purchase] | | quoting |
 | [arithmetic][arithmetic] | | | conditionals |
-| [looping][looping] | | | conditionals |
-| [arrays][arrays] | | | quoting |
+| [looping][looping] | bird-watcher | | conditionals |
+| [arrays][arrays] | | | looping |
 | [more-arrays][more-arrays] | | | arrays |
 | [pipelines][pipelines] | | | quoting |
 | [functions][functions] | | | pipelines |

@@ -79,6 +79,18 @@
           "quoting"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "bird-watcher",
+        "name": "Bird Watcher",
+        "uuid": "2493723d-786c-4361-a92f-f30837caea95",
+        "concepts": [
+          "looping"
+        ],
+        "prerequisites": [
+          "conditionals"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
