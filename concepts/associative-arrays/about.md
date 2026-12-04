@@ -1,7 +1,7 @@
 # About Associative Arrays
 
 Associative arrays use strings for indices, not numbers.
-Everything described in the [Arrays][arrays] concept applies for associative arrays, but with small differences.
+Everything described in the [Arrays][arrays] concept applies for associative arrays, but with a few small differences.
 Generally, we use the term "key" not "index": associative arrays map keys to values.
 
 ## Declaring an Associative Array
@@ -54,11 +54,11 @@ declare -A mymap=(first foo second bar third baz)
 The same syntax as for numerically-indexed arrays is used to access elements: `${mymap[$key]}`.
 
 Associative array keys are not evaluated in an arithmetic context.
-The usual parameter expansion syntax is required.
+The usual parameter expansion syntax (the `$`) is required.
 
 ## Checking whether a Key Exists
 
-Use the `-v` test, as you saw in the [Arrays][arrays] concept:
+Use the `-v` test, similar to [numerically-indexed arrays][arrays]:
 
 ```bash
 if [[ -v mymap[$key] ]]; then
@@ -119,6 +119,6 @@ first -> foo
 third -> baz
 ```
 
-To re-emphasize, there is no order to the keys.
+Remember, there is no order to the keys.
 
 [arrays]: https://exercism.org/tracks/bash/concepts/arrays
