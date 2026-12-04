@@ -1415,6 +1415,11 @@
       "name": "More about Arrays"
     },
     {
+      "uuid": "3a819421-2216-4ef8-8225-9ab54d194c22",
+      "slug": "associative-arrays",
+      "name": "Associative Arrays"
+    },
+    {
       "uuid": "fb7effaa-9642-4365-8766-6b2876067302",
       "slug": "redirection",
       "name": "Redirection"
