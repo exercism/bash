@@ -6,7 +6,7 @@ Bash provides two types of parameters: "scalar" values and arrays.
 A scalar value can be a string or a number; it represents a single "thing".
 
 Most of the time, scalar values are sufficient to contain your data.
-But sometimes, you need to store a list of scalar values.
+Sometimes, you need to store a list of scalar values.
 In this case you will use an _array_.
 
 There are two kinds of arrays:
@@ -17,7 +17,7 @@ There are two kinds of arrays:
   (Other languages might call this a "map" or a "dictionary".)
 
 This document covers numerically-indexed arrays (hereafter simply known as "arrays").
-Associative arrays will be learned later.
+Associative arrays will be discussed later.
 
 ~~~~exercism/caution
 Bash arrays can _only_ store scalar values.
@@ -49,23 +49,26 @@ myarray=(
 
 Assigning a list of strings to an array variable in this manner will store the first string at **index zero**, the next string at index one, the next at index two, and so on.
 
-It is possible to initialize a "sparse array" by specifying the indices you need.
+Bash arrays do not need to use consecutive indices.
+A "sparse array" is one with gaps in its indices: some positions have a value, and the positions between or before them do not exist at all.
+A missing element is not the same as an element holding an empty string.
+It is possible to initialize a sparse array by specifying the indices you need.
 
 ```bash
 raindrops=([3]="Pling" [5]="Plang" [7]="Plong")
 ```
 
+This array has only three elements, at indices 3, 5 and 7.
+There are no elements at indices 0, 1, 2, 4 or 6, so `"${#raindrops[@]}"` (the number of elements) is 3, not 8.
+
 ~~~~exercism/note
 To reiterate: array indices are zero-based.
-This snippet outputs "true":
+This snippet outputs "one":
 
 ```bash
 myarray=("one" "two" "three")
-if [[ "${myarray[0]}" == "one" ]]; then
-    echo true
-else
-    echo false
-fi
+echo "${myarray[0]}"
+# => one
 ```
 ~~~~
 
@@ -79,7 +82,7 @@ It is more idiomatic to just assign a (perhaps empty) parenthesized list to init
 
 ### Accessing Elements of an Array
 
-As you saw in the note above, the syntax to access an array element is `${myarray[$index]}`.
+As you saw in the note above, the syntax to access an array element is `${myarray[index]}`.
 The index is given in square brackets.
 The curly braces are required.
 
@@ -105,7 +108,7 @@ If the given index does not exist in the array, the result of the expansion is *
 
 #### Checking whether an Element Exists
 
-To find out whether an element exists, use the `-v` test in a conditional command (see the [Conditionals][conditionals] concept).
+To check whether an element exists, use the `-v` test in a conditional command (see the [Conditionals][conditionals] concept).
 This distinguishes a missing element from an element that holds an empty string.
 
 ```bash
@@ -161,7 +164,7 @@ To remove the entire array, give `unset` the name without brackets: `unset myarr
 ### Iterating over an Array
 
 You will typically need to iterate over the _values_ of an array.
-Use a for loop (that you saw in the [Looping][looping] concept):
+Use a for loop (discussed in the [Looping][looping] concept):
 
 ```bash
 myarray=("one" "two" "three")
@@ -184,7 +187,7 @@ This special expansion, where the index is an "at sign" (`@`), is **only special
 
 ##### Other Special Parameter Expansions
 
-Here are another couple of bits of special syntax that we need for iterating over an array.
+Here is more special syntax that we use for iterating over an array.
 These are described in the manual in [Shell Parameter Expansion][man-expn].
 
 To find the _length_ of an array, use `${#myarray[@]}`, with a `#` before the name.
