@@ -47,15 +47,21 @@ myarray=(
 
 Assigning a list of strings to an array variable in this manner will store the first string at **index zero**, the next string at index one, the next at index two, and so on.
 
-It is possible to initialize a "sparse array" by specifying the indices you need.
+Bash arrays do not need to use consecutive indices.
+A "sparse array" is one with gaps in its indices: some positions have a value, and the positions between or before them do not exist at all.
+A missing element is not the same as an element holding an empty string.
+It is possible to initialize a sparse array by specifying the indices you need.
 
 ```bash
 raindrops=([3]="Pling" [5]="Plang" [7]="Plong")
 ```
 
+This array has only three elements, at indices 3, 5 and 7.
+There are no elements at indices 0, 1, 2, 4 or 6, so `"${#raindrops[@]}"` (the number of elements) is 3, not 8.
+
 ~~~~exercism/note
 To reiterate: array indices are zero-based.
-This snippet outputs "true":
+This snippet outputs "one":
 
 ```bash
 myarray=("one" "two" "three")
