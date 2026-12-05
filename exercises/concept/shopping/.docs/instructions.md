@@ -17,7 +17,7 @@ bash shopping.sh shopping-list.txt
 
 ## 1. Print the shopping list name
 
-Use `head`, `awk`, or `sed` (or any other tool you are familar with) to print only the first line of `"$shopping_list_file"`.
+Use `head`, `awk`, or `sed` (or any other tool you are familiar with) to print only the first line of `"$shopping_list_file"`.
 Read the name from the file instead of printing a hard-coded name with `echo`.
 You do not need to learn these tools in depth for this exercise; the hints provide suitable commands.
 
