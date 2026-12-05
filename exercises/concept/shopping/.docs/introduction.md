@@ -31,8 +31,9 @@ Bash is "sh-compatible" and can run most `sh` scripts, but some bash features wi
 
 ### Comments
 
-A line beginning with `#` is a _comment_, and bash ignores it.
-A comment can also follow a command on the same line: everything from the `#` to the end of the line is ignored.
+A word beginning with `#` starts a _comment_: bash ignores everything from the `#` to the end of the line.
+A comment can be on its own line, or it can follow a command on the same line.
+A `#` inside a word does not start a comment: `echo a#b` prints `a#b`.
 Comments exist for humans reading the script.
 
 ### Words and arguments
