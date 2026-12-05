@@ -53,6 +53,7 @@ The first argument is the total number of birds you want to see.
 The second argument is the number of birds you expect to see on the first day.
 
 Print the number of days needed for the total to reach or pass the goal.
+If the goal is 0, print `0`.
 
 For example, with 2 birds on the first day, you expect to see 2, 3, 4 and then 5 birds.
 The totals after each day are 2, 5, 9 and 14, so a goal of 10 birds takes 4 days.

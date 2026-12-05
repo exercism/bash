@@ -22,7 +22,7 @@
 ## 3. Draw a bar of a chart
 
 - An [arithmetic `for` loop][looping-constructs] can repeat commands a given number of times.
-- Build up the stars in a variable: `bar="${bar}*"`.
+- Build up the stars in a variable, adding one each time around the loop.
 - Print the variable after the loop, inside double quotes.
 
 ## 4. Predict when you will reach your goal
@@ -33,8 +33,8 @@
 
 ## 5. Summarize your log file
 
-- Read the file line by line with `while IFS= read -r line`, and redirect the file into the loop after `done`.
-- Add `|| [[ -n $line ]]` to the condition to handle a last line without a newline.
+- Read the file line by line with a `while` loop and the `read` command, and redirect the file into the loop.
+- A last line without a newline needs an extra check in the loop condition: see "Reading the Lines of a File" in the introduction.
 - Use [`continue`][builtins] to skip a rainy day.
 
 [looping-constructs]: https://www.gnu.org/software/bash/manual/bash.html#Looping-Constructs
