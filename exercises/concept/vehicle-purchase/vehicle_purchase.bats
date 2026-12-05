@@ -1,5 +1,6 @@
 #!/usr/bin/env bats
 load bats-extra
+declare lines
 
 # bats test_tags=task:1
 test_car_needs_a_license() { # @test
@@ -143,6 +144,14 @@ test_price_for_an_old_vehicle_other_price() { # @test
 
     assert_success
     assert_line --index 2 'Estimated price: 12500'
+}
+
+# bats test_tags=task:3
+test_price_multiplies_before_dividing() { # @test
+    run bash vehicle_purchase.sh car 'Ford Pinto' 'Bugatti Veyron' 999 5
+
+    assert_success
+    assert_line --index 2 'Estimated price: 699'
 }
 
 # bats test_tags=task:3

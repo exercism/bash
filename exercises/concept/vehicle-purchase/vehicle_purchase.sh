@@ -11,7 +11,6 @@
 #
 # Add your code below each task comment.
 # Each task builds on the previous tasks, so keep the earlier output unchanged.
-# Quote your variable expansions when you use `[` or `test`.
 
 # Task 1: print whether a license is needed for this kind of vehicle.
 
