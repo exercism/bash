@@ -3,11 +3,6 @@
 subcommand=$1
 shift
 
-# `cards` holds the stack of cards.
-# Operations that take a parameter collect it here first.
-parameter=
-cards=("$@")
-
 case ${subcommand} in
     get_card)
         # Task 1
@@ -47,6 +42,7 @@ case ${subcommand} in
 
     remove_at_top)
         # Task 5
+        cards=("$@")
         size=${#cards[@]}
         # `unset "cards[-1]"` is an error, so only remove a card when there is one.
         if (( size > 0 )); then
@@ -69,6 +65,7 @@ case ${subcommand} in
 
     remove_at_bottom)
         # Task 7
+        cards=("$@")
         size=${#cards[@]}
         new_cards=()
         for (( index = 1; index < size; index++ )); do

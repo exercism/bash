@@ -17,11 +17,6 @@ subcommand=$1
 # `shift` discards $1, so that `"$@"` now holds the operation's own arguments.
 shift
 
-# `cards` holds the stack of cards.
-# Operations that take a parameter collect it here first.
-parameter=
-cards=("$@")
-
 case ${subcommand} in
     get_card)
         # Task 1: print the card at the given position.
@@ -68,6 +63,7 @@ case ${subcommand} in
     remove_at_top)
         # Task 5: remove the top card, then print the stack.
         #   $1 ...  the cards in the stack
+        cards=("$@")
         # add your code here
         ;;
 
@@ -84,6 +80,7 @@ case ${subcommand} in
     remove_at_bottom)
         # Task 7: remove the bottom card, then print the stack.
         #   $1 ...  the cards in the stack
+        cards=("$@")
         # add your code here
         ;;
 
