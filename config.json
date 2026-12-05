@@ -91,6 +91,18 @@
           "conditionals"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "elyses-enchantments",
+        "name": "Elyses Enchantments",
+        "uuid": "ffc7f40e-71e7-4f5f-a022-703df85c0ec4",
+        "concepts": [
+          "arrays"
+        ],
+        "prerequisites": [
+          "looping"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
