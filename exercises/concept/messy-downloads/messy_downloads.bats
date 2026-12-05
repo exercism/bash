@@ -32,6 +32,17 @@ test_looking_at_file_with_brackets() { # @test
     assert_line --index 0 'Looking at "notes [v2].txt"'
 }
 
+# bats test_tags=task:1
+test_looking_at_file_with_repeated_spaces() { # @test
+    # Created in $BATS_TEST_TMPDIR (see setup), so bats cleans it up.
+    printf 'old news\n' > 'my  old  report.txt'
+
+    run bash "$script" 'my  old  report.txt' 'txt' 'note'
+
+    assert_success
+    assert_line --index 0 'Looking at "my  old  report.txt"'
+}
+
 # bats test_tags=task:2
 test_contents_of_file_with_spaces() { # @test
     run bash "$script" 'my report.txt' 'txt' 'note'

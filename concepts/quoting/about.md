@@ -113,6 +113,7 @@ ls *.md
 ```
 
 Filename expansion is a feature of the _shell_, not of the `ls` program.
+Before it runs `ls`, bash replaces the pattern with the names of the matching files.
 If the directory contains `a.md` and `b.md`, then `ls` is run as `ls a.md b.md`: `ls` never sees the `*`.
 Every command gets the same treatment, which is why `echo *.md` prints the file names too.
 
