@@ -24,7 +24,7 @@ bash is going to call the **command** `x` with the **two arguments** `=` and `10
 ~~~~
 
 Variables can also be called _parameters_.
-The two terms will be used interchangably in this document.
+The two terms will be used interchangeably in this document.
 
 Some important parameters used by or set by bash include:
 
@@ -204,7 +204,7 @@ Bash has many builtin facilities to manipulate variables and strings so that you
   ```bash
   text="Hello world!"
   echo "${text//[aeiou]/X}"
-  # => HXllX wXrld!"
+  # => HXllX wXrld!
   ```
 
 There are many other interesting parameter expansions: extract a substring, get the string length, _assign_ a default value, remove text from the start or end of the value, and more.

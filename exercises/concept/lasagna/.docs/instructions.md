@@ -37,10 +37,6 @@ Store the actual minutes in the oven (the first argument) in a variable.
 Then calculate how many minutes the lasagna still has to remain in the oven, based on the expected oven time from the previous task.
 Print it on the next line:
 
-```bash
-bash lasagna.sh 18 3
-```
-
 ```text
 Expected minutes in oven: 40
 Remaining minutes in oven: 22

@@ -11,11 +11,11 @@ The goal of this exercise is to introduce variables in bash scripts.
 - Use descriptive, non-ALLCAPS variable names.
 - Read command-line arguments through positional parameters.
 - Provide a default value with `${name:-default}`.
-- Capture the output of a command in a variable with command substitution.
 - Do integer arithmetic with arithmetic expansion.
 
 ## Out of scope
 
+- Command substitution.
 - Other arithmetic contexts, such as the `(( ))` conditional.
 - Arrays.
 - Functions and `local` variables.
