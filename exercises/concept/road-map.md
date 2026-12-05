@@ -8,7 +8,7 @@ Ref: [Syllabus][syllabus]
 | [variables][variables] | [lasagna][lasagna] | [985][985] | cmds-args    |
 | [quoting][quoting] | messy-downloads (OC) | [987][987] | variables |
 | [conditionals][conditionals] | [vehicle-purchase][vehicle-purchase] | | quoting |
-| [arithmetic][arithmetic] | | | conditionals |
+| [arithmetic][arithmetic] | cars-assemble | | conditionals |
 | [looping][looping] | | | conditionals |
 | [arrays][arrays] | elyses-enchantments | | looping |
 | [more-arrays][more-arrays] | card-games | | arrays |
