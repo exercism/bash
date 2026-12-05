@@ -32,6 +32,7 @@ Bash is "sh-compatible" and can run most `sh` scripts, but some bash features wi
 ### Comments
 
 A word beginning with `#` starts a _comment_: bash ignores everything from the `#` to the end of the line.
+The `#` can be a word by itself, as in `# like this`.
 A comment can be on its own line, or it can follow a command on the same line.
 A `#` inside a word does not start a comment: `echo a#b` prints `a#b`.
 Comments exist for humans reading the script.
