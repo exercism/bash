@@ -75,7 +75,7 @@ You still need to recognize `[` and `test`, because you will see them in other s
 There is no special syntax around the CONDITIONAL_COMMANDS.
 You may be used to seeing if statements that look like this:
 
-```if
+```bash
 if [ "$password" = "secure" ]; then
     echo "Welcome!"
 fi
