@@ -88,11 +88,6 @@ bash elyses_enchantments.sh remove_card 2 3 2 6 4 8
 Make a card disappear by removing the top card, whatever the size of the stack happens to be.
 Print the adjusted stack.
 
-~~~~exercism/note
-An empty stack has no top card, and bash reports an error if you ask it to remove the element at index `-1`.
-Remove the top card only when the stack actually has cards in it.
-~~~~
-
 In the example below, the stack of cards is `3 2 6 4 8`; this operation takes no other argument.
 
 ```bash

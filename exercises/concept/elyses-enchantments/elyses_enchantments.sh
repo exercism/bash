@@ -22,7 +22,7 @@ case ${subcommand} in
         # Task 1: print the card at the given position.
         #   $1      the position
         #   $2 ...  the cards in the stack
-        parameter=$1
+        index=$1
         shift
         cards=("$@")
         # add your code here
@@ -33,7 +33,7 @@ case ${subcommand} in
         #   $1      the position
         #   $2      the card to exchange with
         #   $3 ...  the cards in the stack
-        parameter=$1
+        index=$1
         card=$2
         shift 2
         cards=("$@")
@@ -44,7 +44,7 @@ case ${subcommand} in
         # Task 3: add the given card to the top of the stack, then print the stack.
         #   $1      the card to insert
         #   $2 ...  the cards in the stack
-        parameter=$1
+        new_card=$1
         shift
         cards=("$@")
         # add your code here
@@ -54,7 +54,7 @@ case ${subcommand} in
         # Task 4: remove the card at the given position, then print the stack.
         #   $1      the position
         #   $2 ...  the cards in the stack
-        parameter=$1
+        index=$1
         shift
         cards=("$@")
         # add your code here
@@ -71,7 +71,7 @@ case ${subcommand} in
         # Task 6: add the given card to the bottom of the stack, then print the stack.
         #   $1      the card to insert
         #   $2 ...  the cards in the stack
-        parameter=$1
+        new_card=$1
         shift
         cards=("$@")
         # add your code here
@@ -89,7 +89,7 @@ case ${subcommand} in
         #         and "false" if it does not.
         #   $1      the expected size of the stack
         #   $2 ...  the cards in the stack
-        parameter=$1
+        size=$1
         shift
         cards=("$@")
         # add your code here

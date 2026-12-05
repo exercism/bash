@@ -6,37 +6,37 @@ shift
 case ${subcommand} in
     get_card)
         # Task 1
-        parameter=$1
+        index=$1
         shift
         cards=("$@")
-        echo "${cards[parameter]}"
+        echo "${cards[index]}"
         ;;
 
     set_card)
         # Task 2
-        parameter=$1
+        index=$1
         card=$2
         shift 2
         cards=("$@")
-        cards[parameter]=$card
+        cards[index]=$card
         echo "${cards[@]}"
         ;;
 
     insert_at_top)
         # Task 3
-        parameter=$1
+        new_card=$1
         shift
         cards=("$@")
-        cards+=("$parameter")
+        cards+=("$new_card")
         echo "${cards[@]}"
         ;;
 
     remove_card)
         # Task 4
-        parameter=$1
+        index=$1
         shift
         cards=("$@")
-        unset "cards[parameter]"
+        unset "cards[index]"
         echo "${cards[@]}"
         ;;
 
@@ -53,10 +53,10 @@ case ${subcommand} in
 
     insert_at_bottom)
         # Task 6
-        parameter=$1
+        new_card=$1
         shift
         cards=("$@")
-        new_cards=("$parameter")
+        new_cards=("$new_card")
         for card in "${cards[@]}"; do
             new_cards+=("$card")
         done
@@ -76,10 +76,10 @@ case ${subcommand} in
 
     check_size)
         # Task 8
-        parameter=$1
+        size=$1
         shift
         cards=("$@")
-        if (( ${#cards[@]} == parameter )); then
+        if (( ${#cards[@]} == size )); then
             echo true
         else
             echo false

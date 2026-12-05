@@ -14,23 +14,23 @@
 
 ## 1. Retrieve a card from a stack
 
-- Access an element with `${cards[parameter]}`.
+- Access an element with `${cards[index]}`.
   The curly braces are required.
 - The index is an arithmetic context, so you can use a variable name without the `$`.
 - If the index does not exist in the array, the expansion is an empty string, not an error.
 
 ## 2. Exchange a card in the stack
 
-- Assign to a single element with `cards[parameter]=$card`.
+- Assign to a single element with `cards[index]=$card`.
 - As with every assignment, there must be no spaces around the `=`.
 
 ## 3. Insert a card at the top of the stack
 
-- Append with the `+=` operator and parentheses: `cards+=("$parameter")`.
+- Append with the `+=` operator and parentheses: `cards+=("$new_card")`.
 
 ## 4. Remove a card from the stack
 
-- Use the [`unset` builtin][builtins]: `unset "cards[parameter]"`.
+- Use the [`unset` builtin][builtins]: `unset "cards[index]"`.
 - Quote the argument, otherwise bash tries to expand the square brackets as a filename pattern.
 - The remaining elements are not renumbered, so the array now has a gap.
   Printing `"${cards[@]}"` skips the gap, so the printed stack is still correct.
