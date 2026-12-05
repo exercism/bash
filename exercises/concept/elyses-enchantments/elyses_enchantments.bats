@@ -2,7 +2,7 @@
 load bats-extra
 
 # Each test runs one subcommand of the script.
-# The cards are given from the top of the stack to the bottom.
+# The cards are given from the bottom of the stack to the top.
 
 # bats test_tags=task:1
 test_card_at_the_given_position() { # @test
@@ -13,7 +13,7 @@ test_card_at_the_given_position() { # @test
 }
 
 # bats test_tags=task:1
-test_card_at_the_top_position() { # @test
+test_card_at_the_bottom_position() { # @test
     run bash elyses_enchantments.sh get_card 0 3 2 6 4 8
 
     assert_success
@@ -21,7 +21,7 @@ test_card_at_the_top_position() { # @test
 }
 
 # bats test_tags=task:1
-test_card_at_the_bottom_position() { # @test
+test_card_at_the_top_position() { # @test
     run bash elyses_enchantments.sh get_card 4 3 2 6 4 8
 
     assert_success
@@ -29,7 +29,15 @@ test_card_at_the_bottom_position() { # @test
 }
 
 # bats test_tags=task:1
-test_position_beyond_the_bottom_of_the_stack() { # @test
+test_position_beyond_the_top_of_the_stack() { # @test
+    # add a "positive test" so the "negative test" does not
+    # inadvertently pass with an unimplemented solution.
+
+    run bash elyses_enchantments.sh get_card 4 3 2 6 4 8
+
+    assert_success
+    assert_output '8'
+
     run bash elyses_enchantments.sh get_card 7 3 2 6 4 8
 
     assert_success
@@ -45,7 +53,7 @@ test_exchanging_the_card_at_the_given_position() { # @test
 }
 
 # bats test_tags=task:2
-test_exchanging_the_top_card() { # @test
+test_exchanging_the_bottom_card() { # @test
     run bash elyses_enchantments.sh set_card 0 9 3 2 6 4 8
 
     assert_success
@@ -53,7 +61,7 @@ test_exchanging_the_top_card() { # @test
 }
 
 # bats test_tags=task:2
-test_exchanging_the_bottom_card() { # @test
+test_exchanging_the_top_card() { # @test
     run bash elyses_enchantments.sh set_card 4 9 3 2 6 4 8
 
     assert_success
@@ -85,7 +93,7 @@ test_removing_the_card_at_the_given_position() { # @test
 }
 
 # bats test_tags=task:4
-test_removing_the_top_card_by_position() { # @test
+test_removing_the_bottom_card_by_position() { # @test
     run bash elyses_enchantments.sh remove_card 0 3 2 6 4 8
 
     assert_success
@@ -110,6 +118,13 @@ test_removing_the_top_card_of_a_two_card_stack() { # @test
 
 # bats test_tags=task:5
 test_removing_the_top_card_of_an_empty_stack() { # @test
+    # again, a positive test before a negative test
+
+    run bash elyses_enchantments.sh remove_at_top 5 7
+
+    assert_success
+    assert_output '5'
+
     run bash elyses_enchantments.sh remove_at_top
 
     assert_success

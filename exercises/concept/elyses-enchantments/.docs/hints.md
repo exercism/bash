@@ -8,7 +8,6 @@
   `shift 2` discards two of them.
   You do not have to write `shift` yourself.
 - Create an empty array with `array=()`, and add an element with `array+=("$value")`.
-- To put each remaining command-line argument into the array in turn, loop over `"$@"`.
 - Quote your expansions, so that a card containing whitespace or glob characters stays in one piece.
 - `echo` prints all of its arguments on one line, separated by single spaces.
   Since `"${cards[@]}"` expands to the array's values as separate words, `echo "${cards[@]}"` prints the whole stack on one line.
@@ -39,28 +38,22 @@
 ## 5. Remove the top card from the stack
 
 - The number of elements in the array is `${#cards[@]}`, with a `#` before the array name.
-- Indices start at zero, so the bottom card's index is one less than the length.
-- The index may be an arithmetic expression, so `unset "cards[${#cards[@]}-1]"` removes the bottom card.
-- An empty stack has no bottom card.
-  Guard the removal with an `if (( ... ))` test on the length, otherwise `unset` writes a `bad array subscript` error message, which the tests count as output.
+- Indices start at zero, so think about how the top card's index relates to the length.
+- The index may be an arithmetic expression.
+- An empty stack has no top card.
+  Only remove a card when the length is greater than zero, otherwise `unset` writes a `bad array subscript` error message, which the tests count as output.
 
 ## 6. Insert a card at the bottom of the stack
 
 - Bash cannot insert an element at the start of an array, so build a new array instead.
-- Start the new array with the new card: `new_cards=("$parameter")`.
-- Then append each card of the old stack in turn, with a `for` loop over `"${cards[@]}"`.
+- Think about which card has to go into the new array first.
+- Every card of the old stack has to follow it, in the same order.
 
 ## 7. Remove a card from the bottom of the stack
 
-- Start with an empty array: `new_cards=()`.
-- Loop over the _indices_ with an arithmetic `for` loop that starts at index 1, and append each value:
-
-  ```bash
-  size=${#cards[@]}
-  for (( index = 1; index < size; index++ )); do
-      new_cards+=("${cards[index]}")
-  done
-  ```
+- Removing the element at index 0 with `unset` would leave the other cards where they are, so build a new array instead.
+- Start with an empty array, and append every card except the one at index 0.
+- Loop over the _indices_ with an arithmetic `for` loop, and think about which index it should start at.
 
 ## 8. Check the size of the stack
 

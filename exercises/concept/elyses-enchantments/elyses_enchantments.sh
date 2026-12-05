@@ -6,7 +6,7 @@
 # It uses a subcommand interface: the first argument names the operation,
 # and the remaining arguments are that operation's own inputs.
 # The cards of the stack are always the last arguments, ordered from the
-# top card to the bottom card.
+# bottom card to the top card.
 #
 # The `case` structure and the argument handling below are written for you.
 # Add your code above the `;;` that ends each branch: the branch's comment

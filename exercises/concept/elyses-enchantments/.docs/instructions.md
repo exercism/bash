@@ -4,7 +4,7 @@ As a magician-to-be, Elyse needs to practice some basics.
 She has a stack of cards that she wants to manipulate.
 
 To make things a bit easier she only uses the cards 1 to 10, so her stack of cards can be represented by a list of numbers.
-The position of a card corresponds to the index in the array: position 0 is the top card, position 1 is the second card, and the highest position is the bottom card.
+The position of a card corresponds to the index in the array: position 0 is the bottom card, position 1 is the card above it, and the highest position is the top card.
 
 You have eight tasks, one for each operation that Elyse wants to perform.
 Do not print anything other than the requested output.
@@ -15,12 +15,13 @@ The first argument names the operation to perform, and the remaining arguments a
 The starter code selects the operation with a `case` command, which you read about in the [Conditionals][conditionals] concept.
 That structure is already written for you: you only have to fill in the branches.
 
-The cards of the stack are always the last arguments, ordered from the top card to the bottom card.
-When a task asks you to print the stack, print all of its cards on a single line, separated by one space, with the top card first.
+The cards of the stack are always the last arguments, ordered from the bottom card to the top card.
+When a task asks you to print the stack, print all of its cards on a single line, separated by one space, with the bottom card first.
 
 ## 1. Retrieve a card from a stack
 
 Print the card at the given position.
+If there is no card at that position, print an empty line.
 
 In the example below, the given position is the `2` that follows `get_card`, and the stack of cards is `3 2 6 4 8`.
 The `2` inside the stack is just one of Elyse's cards, not a position.

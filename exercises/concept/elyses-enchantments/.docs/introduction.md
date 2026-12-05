@@ -26,7 +26,7 @@ There is no ability to create a two-dimensional array (array of arrays).
 
 ### Declaring and Initializing an Array Variable
 
-You can initialize an array by assigning a parenthesized list of elements (possibly empty) to an variable.
+You can initialize an array by assigning a parenthesized list of elements (possibly empty) to a variable.
 
 ```bash
 myarray=("one" "two" "three")
@@ -137,7 +137,7 @@ To assign to a particular array entry, use this syntax:
 myarray[10]="hello"
 ```
 
-To _append_ to an array, use the `+=` concatenating-assigment operator, and use parentheses:
+To _append_ to an array, use the `+=` concatenating-assignment operator, and use parentheses:
 
 ```bash
 myarray+=("new element 1" "new element 2")
@@ -185,7 +185,7 @@ The `"${myarray[@]}"` form works with sparse arrays, expanding to only defined v
 
 This special expansion, where the index is an "at sign" (`@`), is **only special within double quotes**.
 
-##### Other Special Parameter Expansions
+#### Other Special Parameter Expansions
 
 Here is more special syntax that we use for iterating over an array.
 These are described in the manual in [Shell Parameter Expansion][man-expn].
