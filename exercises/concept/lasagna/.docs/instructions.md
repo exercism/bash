@@ -28,6 +28,7 @@ According to the cookbook, the expected oven time is 40 minutes.
 Store this value in a variable, and print it:
 
 ```text
+$ bash lasagna.sh 18 3
 Expected minutes in oven: 40
 ```
 
@@ -38,6 +39,7 @@ Then calculate how many minutes the lasagna still has to remain in the oven, bas
 Print it on the next line:
 
 ```text
+$ bash lasagna.sh 18 3
 Expected minutes in oven: 40
 Remaining minutes in oven: 22
 ```
@@ -50,6 +52,7 @@ Store the number of layers (the second argument) in a variable, and store the mi
 Print the preparation time on the next line:
 
 ```text
+$ bash lasagna.sh 18 3
 Expected minutes in oven: 40
 Remaining minutes in oven: 22
 Preparation time in minutes: 6
@@ -62,6 +65,7 @@ This is the sum of the preparation time and the time the lasagna has spent in th
 Print it on the last line:
 
 ```text
+$ bash lasagna.sh 18 3
 Expected minutes in oven: 40
 Remaining minutes in oven: 22
 Preparation time in minutes: 6
