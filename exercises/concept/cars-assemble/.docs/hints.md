@@ -25,12 +25,13 @@
 ## 4. Calculate the working cars per minute
 
 - Start with the calculation from the previous task.
-- An hour has 60 minutes.
+- Convert from cars per hour to cars per minute.
 
 ## 5. Load the cars for shipping
 
-- One operator gives the number of times a number fits into another, and a different operator gives what remains.
-  Look for them in the table of operators in the introduction.
+- Division tells you how many times one number fits completely into another, which is the number of full trains.
+- The remainder operator tells you what is left over after that division.
+  Look for both operators in the table of operators in the introduction.
 
 ## 6. Expand the factory
 
