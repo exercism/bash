@@ -45,8 +45,9 @@ All the remaining words become _arguments_ to that command (options, filenames, 
 ~~~~exercism/note
 In the examples below, we'll show you some interactive commands that you can run.
 
-* The `#` character starts a _comment_.
-  Any words following the `#` are ignored by the shell; the comment is meant only for reading.
+* `#` starts a _comment_.
+  The shell ignores everything from the `#` to the end of the line.
+  The exception is a `#` _inside_ a word, which does not start a comment: `echo a#b` prints `a#b`.
 * The `$` character denotes a shell prompt. 
   If you're copying the command, do not include the prompt.
 ~~~~

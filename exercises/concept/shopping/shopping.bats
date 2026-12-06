@@ -15,7 +15,7 @@ test_print_shopping_list_name() { # @test
 
 # bats test_tags=task:1
 test_read_shopping_list_name_from_file() { # @test
-    list_file="${BATS_TEST_TMPDIR}/different-shopping-list.txt"
+    list_file="${BATS_TEST_TMPDIR}/different shopping list.txt"
     printf 'A different shopping list\n' > "$list_file"
 
     run --keep-empty-lines bash shopping.sh "$list_file"
@@ -33,6 +33,17 @@ test_count_shopping_list_lines() { # @test
     # `wc` output formatting (padding of the count) varies between
     # implementations (e.g. GNU vs BSD/macOS), so match loosely.
     assert_line --index 2 --regexp '^[[:space:]]*21[[:space:]]+shopping-list\.txt$'
+}
+
+# bats test_tags=task:2
+test_count_lines_of_given_file() { # @test
+    list_file="${BATS_TEST_TMPDIR}/different shopping list.txt"
+    printf '%s\n' 'A different shopping list' 'eggs' 'milk' > "$list_file"
+
+    run --keep-empty-lines bash shopping.sh "$list_file"
+
+    assert_success
+    assert_line --index 2 --regexp '^[[:space:]]*3[[:space:]]+.*/different shopping list\.txt$'
 }
 
 # bats test_tags=task:3
