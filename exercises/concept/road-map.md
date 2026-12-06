@@ -13,7 +13,7 @@ Ref: [Syllabus][syllabus]
 | [arrays][arrays] | elyses-enchantments | | looping |
 | [more-arrays][more-arrays] | card-games | | arrays |
 | [associative-arrays][associative-arrays] | inventory-management | | arrays |
-| [pipelines][pipelines] | | | quoting |
+| [pipelines][pipelines] | log-analyzer | | quoting |
 | [functions][functions] | | | pipelines |
 | [redirection][redirection] | | | pipelines |
 | [heredocs][heredocs] | | | redirection  |
