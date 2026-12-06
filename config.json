@@ -103,6 +103,18 @@
           "looping"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "cars-assemble",
+        "name": "Cars Assemble",
+        "uuid": "54e48825-f563-4870-a456-d32a63720157",
+        "concepts": [
+          "arithmetic"
+        ],
+        "prerequisites": [
+          "conditionals"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [

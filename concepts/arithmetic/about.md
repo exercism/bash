@@ -83,7 +83,7 @@ There are a few other places that are arithmetic contexts:
 
 * The offset and length parts of the `${var:offset:length}` expansion.
 * The [`let` builtin command][let].
-  * Note that `(( expression ))` is preferred over `let "expresson"`.
+  * Note that `(( expression ))` is preferred over `let "expression"`.
     Unlike the [arithmetic conditional][arithmetic-conditional] construct, the `let` expression is subject to filename-expansion and word-splitting, and it requires quoting.
 * Variable assignment, when the variable has the "integer attribute".
 
@@ -100,7 +100,7 @@ There are a few other places that are arithmetic contexts:
 
   ~~~~exercism/note
   It is the author's opinion that `declare -i` has limited usage.
-  It's main benefit is to allow "bare" arithmetic (without the arithmetic expression syntax).
+  Its main benefit is to allow "bare" arithmetic (without the arithmetic expression syntax).
   This can cause confusion for readers of your code, where arithmetic expressions are evaluated in unexpected places.
   ~~~~
 
