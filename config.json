@@ -115,6 +115,18 @@
           "conditionals"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "log-analyzer",
+        "name": "Log Analyzer",
+        "uuid": "98697acc-298c-4eb1-9332-f7ac78e42b93",
+        "concepts": [
+          "pipelines"
+        ],
+        "prerequisites": [
+          "quoting"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [

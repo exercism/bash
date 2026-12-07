@@ -1,7 +1,7 @@
 # About Pipelines and Command Lists
 
 We have seen how to write simple commands, where a command is followed by arguments.
-Now we will see how to make more complex commands by composing simple commands.
+Now we will see how to make more complex commands by composing multiple simple commands.
 
 ## Input and Output
 
@@ -13,15 +13,15 @@ Processes have "standard I/O channels".
 * A process can emit _output_ on "stdout".
 * A process can emit _error output_ on "stderr".
 
-The `tr` command is a very pure example of this.
+The `tr` command is an example of this.
 All it does is read text from its input, perform character transliterations, and print the resulting text to its output.
 
 We will see more about manipulating "stdio" channels later in the syllabus.
 
 ## Pipelines
 
-This is one of the "killer features" of shell programming.
-Pipelines allow you create sophisticated transformations on a stream of text.
+This is one of the most powerful features of shell programming.
+Pipelines allow you to create sophisticated transformations on a stream of text.
 
 To produce a sorted list of users:
 
@@ -37,14 +37,13 @@ The pipe symbol (`|`) connects the output of one command to the input of another
   (A subshell is a child process that is a copy of the currently running shell.)
 
 * There is a performance cost to running pipelines.
-  If you find yourself with long pipelines of similar commands, consider combining them in a single command.
+  If you find yourself with long pipelines of similar commands, consider combining them in a single command, though this is typically not an issue.
   For example, pipelines using multiple instances of `grep`, `cut`, `sed`, `awk`, and `tr` can generally be combined into a single `awk` command for efficiency.
 
 * The exit status of a pipeline is the exit status of the last command in the pipeline.
-  That means if some earlier command failed but the last command succeeded, the exit status of the whole pipline is zero.
+  That means if some earlier command failed but the last command succeeded, the exit status of the whole pipeline is zero.
 
-  There is a shell setting that can change this;
-  if the "pipefail" setting is enabled (with `set -o pipefail`) then the pipeline's exit status will be:
+  There is a shell setting that can change this; if the "pipefail" setting is enabled (with `set -o pipefail`) then the pipeline's exit status will be:
   * zero if all commands succeed, otherwise
   * the _**last** non-zero exit status_ of the commands in the pipeline.
 ~~~~
