@@ -19,11 +19,11 @@
 
 - Start by selecting the level of each entry.
 - `uniq` only compares lines that are next to each other, so sort the lines first.
-- `uniq` can count the lines that it combines.
+- `uniq` can print the count of the lines that it combines.
   That puts the count in front of each line, after some spaces.
 - Sort the counted lines again, this time by number, so that the biggest count comes first.
 - `head` takes lines from the start of its input.
-- Take the count off the line.
+- Remove the count from the output.
   `tr` can squeeze repeated spaces into one, and then `cut` can select a field.
 
 ## 3. Show the recent errors
@@ -34,7 +34,8 @@
 
 ## 4. Raise the alarm
 
-- `grep` has an option that makes it print nothing, and only report in its exit status if it found a match.
+- `grep` has an option that makes it print nothing.
+  Its exit status can be used to tell if it found anything.
 - The `&&` operator runs the next command only if the previous one succeeded.
 - The exit status of a list of commands is the exit status of the last command that ran.
   If `grep` finds nothing, its exit status is not zero.
@@ -43,7 +44,8 @@
 
 - Use the same quiet `grep` as in the previous task, with an option that lets one pattern match either word.
 - The `||` operator runs the next command only if the previous one failed.
-- The `exit` command ends the script, and its argument is the exit status.
+- The `exit` command ends the script.
+  It takes an optional argument that sets its exit status, and defaults to the prior exit status.
 
 [pipelines]: https://www.gnu.org/software/bash/manual/html_node/Pipelines.html
 [lists]: https://www.gnu.org/software/bash/manual/html_node/Lists.html
