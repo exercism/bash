@@ -127,6 +127,20 @@
           "quoting"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "ghost-gobble-arcade-game",
+        "name": "Ghost Gobble Arcade Game",
+        "uuid": "b1e5ded6-bfd2-406d-82e8-4771241ab875",
+        "concepts": [
+          "functions"
+        ],
+        "prerequisites": [
+          "pipelines",
+          "looping",
+          "arithmetic"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [

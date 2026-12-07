@@ -1,0 +1,23 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "ghost_gobble_arcade_game.sh"
+    ],
+    "test": [
+      "ghost_gobble_arcade_game.bats"
+    ],
+    "exemplar": [
+      ".meta/exemplar.sh"
+    ],
+    "invalidator": [
+      "bats-extra.bash"
+    ]
+  },
+  "forked_from": [
+    "python/ghost-gobble-arcade-game"
+  ],
+  "blurb": "Learn about functions while writing the rules of an arcade game."
+}
