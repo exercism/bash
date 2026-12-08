@@ -2,7 +2,7 @@
 
 ## General
 
-- Read about [pipelines][pipelines] and [lists of commands][lists] in the bash manual, or the track's pipelines concept page.
+- Read about [pipelines][pipelines] and [lists of commands][lists] in the bash manual.
 - Each command in a pipeline reads the output of the command before it.
 - The commands `grep`, `cut`, `sort`, `uniq`, `head` and `tail` each do one small job.
   Read their manual pages to find the options you need.
