@@ -91,7 +91,7 @@ You can _append_ standard error to a file with `2>>`.
 
 ### Additional Redirections
 
-There are also redirections that can merge both `stdin` and `stderr`.
+There are also redirections that can merge both `stdout` and `stderr`.
 See the [manual][manual] for details.
 
 ## `/dev/null`
@@ -137,6 +137,16 @@ Bash processes redirection instructions strictly from left to right, which means
 # then change stdout to 'output2.txt'
 some_command > output1.txt 2>&1 > output2.txt
 ```
+
+## Writing to standard error
+
+Error messages and other diagnostics belong on standard error, so that they are kept apart from the normal output of a program.
+
+```bash
+echo "Something went wrong" >&2
+```
+
+`>&2` is short for `1>&2`: redirect stdout to _whatever stderr is currently pointing to_.
 
 ~~~~exercism/advanced
 ## File Descriptors

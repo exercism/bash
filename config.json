@@ -141,6 +141,18 @@
           "arithmetic"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "lighthouse-logbook",
+        "name": "Lighthouse Logbook",
+        "uuid": "fb0ff5f4-7c3c-4d8f-8b21-f43957b51f65",
+        "concepts": [
+          "redirection"
+        ],
+        "prerequisites": [
+          "pipelines"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
