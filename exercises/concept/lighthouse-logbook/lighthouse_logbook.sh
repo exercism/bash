@@ -31,8 +31,8 @@ case $task in
         ;;
 
     broadcast)
-        # Task 3: write a copy of the logbook in capital letters.
-        # "$1" is the logbook file, and "$2" is the file for the copy.
+        # Task 3: write the text of the logbook in uppercase to another file.
+        # "$1" is the logbook file, and "$2" is the broadcast file.
 
         ;;
 

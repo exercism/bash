@@ -4,7 +4,7 @@ You are the keeper of a lighthouse, and you want a script to help you with the p
 
 You have seven tasks, and they all belong to the same script.
 The first argument names the task to perform.
-The script you are given already runs the right part of the code for each task, so you only need to fill in each part.
+The script you are given already runs specific blocks of code for each task; your job is to fill in those blocks.
 File names may contain spaces, so remember to quote them.
 
 Do not print anything unless a task asks for it.
@@ -35,11 +35,12 @@ ship sighted
 
 ## 3. Prepare the radio broadcast
 
-The radio operator wants the logbook in capital letters.
-The arguments are the logbook file and the name of a file for the copy.
-Write the copy to that file, replacing its old contents, and leave the logbook unchanged.
+The radio operator wants the text of the logbook in uppercase.
+The arguments are the name of the logbook file and the name of the broadcast file.
+Take the text inside the logbook file, change its letters to uppercase, and write the result to the broadcast file, replacing anything already there.
+Do not change the logbook file.
 
-The `tr` command can change the letters, but it does not accept file names: it only reads its standard input.
+The `tr` command can change the letters, but it does not accept file names: it reads from standard input.
 
 ```text
 $ bash lighthouse_logbook.sh broadcast logbook.txt radio.txt
@@ -56,7 +57,7 @@ The arguments are a report file, a faults file, and then any number of station f
 Write the contents of the station files to the report file, replacing its old contents.
 Add any error messages to the end of the faults file, keeping what is already there.
 
-The `cat` command prints the files that it can read, and writes an error message for each file that it cannot.
+The `cat` command prints the content of files, and writes an error message if it cannot read a file.
 The exit status of this task is not checked.
 
 ```text

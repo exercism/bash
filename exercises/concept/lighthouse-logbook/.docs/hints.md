@@ -3,7 +3,7 @@
 ## General
 
 - Read about [redirections][redirections] in the bash manual.
-- A redirection belongs to a command: write the operator and the file name after the command and its arguments.
+- A redirection belongs to a command, and is usually written after the command and its arguments.
 - Standard output and standard error are separate streams, and each can be redirected on its own.
 
 ## 1. Start a new day
@@ -13,13 +13,13 @@
 
 ## 2. Record an entry
 
-- This is much like the first task, with an operator that adds to the end of a file instead.
+- This is much like the first task, but appending to the end of a file instead of replacing its prior contents.
 
 ## 3. Prepare the radio broadcast
 
 - `tr` takes two sets of characters, and replaces characters from the first set with those in the second.
   The sets can be ranges or character classes, such as the ones for lowercase and uppercase letters.
-- One operator makes a command read its standard input from a file.
+- One of the operators makes a command read its standard input from a file.
 - A command can have more than one redirection.
 
 ## 4. Collect the station reports
@@ -27,7 +27,7 @@
 - `"$@"` expands to all of the remaining arguments, which suits `cat`.
 - Standard error is file descriptor 2.
   Put that number in front of an operator to redirect it.
-- The faults file needs the operator that adds to the end of a file.
+- You need to append to the end of the faults file.
 
 ## 5. Keep a transcript of an inspection
 
