@@ -3,7 +3,7 @@
 ## General
 
 - Inside a function, `$1`, `$2` and so on are the arguments of the function.
-- Giving those arguments names, with local variables, makes a function easier to read.
+- Using local variables to give those arguments names makes a function easier to read.
 
 ## 1. Eat a ghost
 
@@ -25,7 +25,7 @@
 ## 4. Win the game
 
 - This is similar to the previous task.
-- Pass on to `lost` only the arguments that it needs.
+- Pass `lost` only the arguments that it needs.
 
 ## 5. Count the points
 
