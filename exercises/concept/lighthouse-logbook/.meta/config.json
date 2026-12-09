@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "lighthouse_logbook.sh"
+    ],
+    "test": [
+      "lighthouse_logbook.bats"
+    ],
+    "exemplar": [
+      ".meta/exemplar.sh"
+    ],
+    "invalidator": [
+      "bats-extra.bash"
+    ]
+  },
+  "blurb": "Learn about redirection while keeping the logbook of a lighthouse."
+}

@@ -2,7 +2,7 @@
 
 ## General
 
-- Read about [looping constructs][looping-constructs] in the bash manual, or the track's looping concept page.
+- Read about [looping constructs][looping-constructs] in the bash manual.
 - Add to a number with [arithmetic expansion][arithmetic]: `total=$(( total + 1 ))`.
 - Set your totals and counters to their starting values before a loop begins.
 - Quote your parameter expansions: `"$@"`.

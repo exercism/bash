@@ -2,7 +2,7 @@
 
 ## General
 
-- Read about [shell arithmetic][arithmetic] in the bash manual, or the track's arithmetic concept page.
+- Read about [shell arithmetic][arithmetic] in the bash manual.
 - Use [arithmetic expansion][expansion], `$(( ... ))`, to get the value of a calculation.
 - Inside an arithmetic context, variables you have named do not need a `$`, but positional parameters such as `$1` do.
 - Division discards the fractional part of the result.

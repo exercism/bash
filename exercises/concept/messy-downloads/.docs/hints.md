@@ -4,7 +4,7 @@
 
 - Quote your parameter expansions: `"$name"`.
 - Double quotes allow expansions; single quotes do not.
-- Read the [Quoting][quoting] section of the Bash manual, or the track's quoting concept page.
+- Read the [Quoting][quoting] section of the Bash manual.
 
 ## 1. Print the name of the file you are looking at
 
