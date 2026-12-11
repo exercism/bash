@@ -130,7 +130,7 @@ The current date is Thu Apr 24 13:47:32 EDT 2025
 Two plus two is 4
 ```
 
-When the delimiter is quoting (using single or double quotes), these expansions are prevented.
+When the delimiter is quoted (using single or double quotes), these expansions are prevented.
 The content is taken literally.
 This is like single quoted strings.
 
@@ -161,7 +161,7 @@ This is useful for indenting the heredoc content within your script without affe
 cat <<- END
 	This line has 1 leading tab.
 	  This line has a leading tab and some spaces.
-		This line 2 leading tabs.
+		This line has 2 leading tabs.
 	END
 ```
 
@@ -169,8 +169,8 @@ The output is printed with all the leading tabs removed:
 
 ```plaintext
 This line has 1 leading tab.
-    This line has a leading tab and some spaces.
-This line 2 leading tabs.
+  This line has a leading tab and some spaces.
+This line has 2 leading tabs.
 ```
 
 ~~~~exercism/caution
@@ -256,7 +256,7 @@ some_long_running_calculation | first_command
 some_long_running_calculation | second_command
 ```
 
-A more efficient approach is to capture the output of the computation (using command substutition), and use here strings to provide input to the two subsequent commands:
+A more efficient approach is to capture the output of the computation (using command substitution), and use here strings to provide input to the two subsequent commands:
 
 ```bash
 result=$( some_long_running_calculation )
@@ -274,7 +274,7 @@ Here's a real-world application of that example:
 # initialize the output CSV file
 echo "ID,VALUE" > data.csv
 
-url='https//example.com/api/query?page=1'
+url='https://example.com/api/query?page=1'
 
 while true; do
   json=$( curl "$url" )
@@ -298,7 +298,7 @@ All output from the while loop will be appended to the file `data.csv`.
 Because these are just forms of redirection, they can be combined with other redirection operations:
 
 ```bash
-cat <<< END_OF_TEXT > output.txt
+cat << END_OF_TEXT > output.txt
 This is my important text.
 END_OF_TEXT
 

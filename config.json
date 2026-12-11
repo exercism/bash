@@ -153,6 +153,18 @@
           "pipelines"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "party-invitations",
+        "name": "Party Invitations",
+        "uuid": "a089a46b-ceb1-45e3-a6e0-e616a40863de",
+        "concepts": [
+          "heredocs"
+        ],
+        "prerequisites": [
+          "redirection"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
