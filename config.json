@@ -105,6 +105,18 @@
         "status": "wip"
       },
       {
+        "slug": "card-games",
+        "name": "Card Games",
+        "uuid": "32f458b9-06e9-4c33-892f-9b47ea164e48",
+        "concepts": [
+          "more-arrays"
+        ],
+        "prerequisites": [
+          "arrays"
+        ],
+        "status": "wip"
+      },
+      {
         "slug": "cars-assemble",
         "name": "Cars Assemble",
         "uuid": "54e48825-f563-4870-a456-d32a63720157",
