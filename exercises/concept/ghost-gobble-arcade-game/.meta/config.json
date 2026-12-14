@@ -19,5 +19,6 @@
   "forked_from": [
     "python/ghost-gobble-arcade-game"
   ],
+  "icon": "pacman-rules",
   "blurb": "Learn about functions while writing the rules of an arcade game."
 }
