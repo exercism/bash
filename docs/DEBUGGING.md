@@ -10,7 +10,11 @@ echo 'debug message' >&3
 
 Bats shows output written to fd 3 during the test run, but it does not include that output in assertions such as `assert_output`.
 
-Example run:
+## Finding your debug output
+
+### Locally
+
+When running `bats` in your terminal, fd 3 output is printed directly in the test output during the run:
 
 ```none
 $ bats hello_world.bats
@@ -20,4 +24,6 @@ debug message
 1 test, 0 failures
 ```
 
-This works both locally with `bats` and in the Exercism online editor.
+### Exercism online editor
+
+When you run tests in the Exercism online editor, the test runner captures output written to fd 3 and includes it in the test output for each test in the test results panel.
