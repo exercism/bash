@@ -1,10 +1,6 @@
-# Debugging Locally
+# Debugging with `bats`
 
 When you run Bash track tests with [Bats](https://github.com/bats-core/bats-core), Bats captures both STDOUT and STDERR for output assertions.
-
-```exercism/caution
-This works locally with `bats`, but **not** in the Exercism online editor.
-```
 
 If you want to print debug output without affecting the test result, write it to file descriptor (fd) 3.
 
@@ -14,7 +10,11 @@ echo 'debug message' >&3
 
 Bats shows output written to fd 3 during the test run, but it does not include that output in assertions such as `assert_output`.
 
-Example run:
+## Finding your debug output
+
+### Locally
+
+When running `bats` in your terminal, fd 3 output is printed directly in the test output during the run:
 
 ```none
 $ bats hello_world.bats
@@ -24,4 +24,6 @@ debug message
 1 test, 0 failures
 ```
 
-This is useful when you are running the tests locally.
+### Exercism online editor
+
+When you run tests in the Exercism online editor, the test runner captures output written to fd 3 and includes it in the test output for each test in the test results panel.
