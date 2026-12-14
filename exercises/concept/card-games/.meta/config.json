@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "card_games.sh"
+    ],
+    "test": [
+      "card_games.bats"
+    ],
+    "exemplar": [
+      ".meta/exemplar.sh"
+    ],
+    "invalidator": [
+      "bats-extra.bash"
+    ]
+  },
+  "blurb": "Learn more about Bash arrays -- joining, slicing, and passing arrays to functions -- while helping Elyse play card games."
+}
