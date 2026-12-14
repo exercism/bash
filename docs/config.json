@@ -24,7 +24,7 @@
     {
       "uuid": "14a9f11d-ada7-4f5f-a9f5-2094b3e2e659",
       "slug": "debugging",
-      "path": "docs/DEBUGGING_LOCALLY.md",
+      "path": "docs/DEBUGGING.md",
       "title": "Debugging with `bats`",
       "blurb": "Debugging your Bash code while testing with bats."
     },

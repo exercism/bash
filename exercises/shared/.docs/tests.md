@@ -10,7 +10,7 @@ Run the tests using the `bats` program.
 bats hello_world.bats
 ```
 
-If you need to print debug output while running tests locally, see [Debugging Locally][debugging].
+If you need to print debug output while running tests, see [Debugging with `bats`][debugging].
 
 `bats` will need to be installed.
 See the [Testing on the Bash track][tests] page for instructions to install `bats` for your system.

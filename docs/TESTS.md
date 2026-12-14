@@ -47,7 +47,7 @@ cd /path/to/your/exercise_workspace/bash/whatever
 bats whatever.bats
 ```
 
-If you want to print debug output while running the tests locally, see [Debugging Locally][debugging].
+If you want to print debug output while running the tests, see [Debugging with `bats`][debugging].
 
 ## Installing `bats-core`
 
