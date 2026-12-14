@@ -2,14 +2,14 @@
 
 ## General
 
-- Always quote array expansions (`"${array[@]}"` and `"${array[*]}"`) so elements containing spaces are preserved.
+- Always quote array expansions: `"${array[@]}"` preserves each element as a separate word, and `"${array[*]}"` joins all elements into a single string without further word-splitting or globbing.
 - See the [GNU Bash Manual on Arrays][bash-arrays] for full details.
 
 ## 1. Format a hand as a separated string
 
 - `"${array[*]}"` joins all elements of `array` using the first character of `IFS`.
 - You can set `IFS` inside a subshell `( ... )` or locally inside a function (`local IFS=...`) so the change does not affect the rest of the script.
-- See the [GNU Bash Manual on Word Splitting / IFS][bash-ifs].
+- See the [GNU Bash Manual on Word Splitting/IFS][bash-ifs].
 
 ## 2. Deal a slice of cards from a deck
 

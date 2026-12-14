@@ -65,7 +65,10 @@ bash card_games.sh preview_bonus 11 2 4 6
 
 ## 5. Draw a card into the hand in place
 
-Given a `new_card` and a list of cards in `hand`, complete the `draw_in_place` function so it receives the **name** of the `hand` array and `new_card`, appends `new_card` to the caller's array using a nameref, and then let the `draw_card` branch print the updated `hand`.
+Given a `new_card` and a list of cards in `hand`, complete the `draw_in_place` function.
+`draw_in_place` receives the **name** of the `hand` array and `new_card`.
+It appends `new_card` to the caller's array using a nameref.
+Then let the `draw_card` branch print the updated `hand`.
 
 ```bash
 bash card_games.sh draw_card 11 2 4 6
