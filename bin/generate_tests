@@ -150,8 +150,11 @@ def jinja_env(exercise: pathlib.Path) -> jinja2.Environment:
     return env
 
 
-def generate(specs: pathlib.Path, exercise: pathlib.Path) -> None:
-    """Generate and write test file for a given spec and exercise."""
+def generate(specs: pathlib.Path, exercise: pathlib.Path, check_only: bool) -> bool:
+    """Generate and write test file for a given spec and exercise.
+
+    Return if new content was generated.
+    """
     config = json.loads((exercise / ".meta/config.json").read_text())
     timestamp = datetime.datetime.now(tz=datetime.UTC).replace(microsecond=0).isoformat()
     header = textwrap.dedent(f"""\
@@ -181,10 +184,12 @@ def generate(specs: pathlib.Path, exercise: pathlib.Path) -> None:
         old_content = [i for i in test_file.read_text().strip().splitlines() if "generated on" not in i]
         new_content = [i for i in out.splitlines() if "generated on" not in i]
         if old_content == new_content:
-            return
+            return False
 
     # Write the test file.
-    test_file.write_text(out + "\n")
+    if not check_only:
+        test_file.write_text(out + "\n")
+    return True
 
 
 def argparser() -> argparse.ArgumentParser:
@@ -192,8 +197,12 @@ def argparser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--pull",
         action="store_true",
-        dest="pull",
         help="Run `git pull` on the problem specs repo",
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Check if the generated tests are up-to-date",
     )
     parser.add_argument(
         "exercises",
@@ -229,11 +238,16 @@ def main():
             out.append(path)
         exercises = out
 
+    new_content = False
     for exercise in exercises:
         exercise_path = pathlib.Path(exercise)
         if not exercise_path.exists():
             raise ValueError(f"Exercise {exercise_path} does not exist")
-        generate(specs, exercise_path)
+        is_new = generate(specs, exercise_path, args.check)
+        new_content = new_content or is_new
+
+    if args.check and new_content:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
