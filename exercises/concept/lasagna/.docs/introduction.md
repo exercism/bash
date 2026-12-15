@@ -116,11 +116,11 @@ To discard multiple parameters at once, pass a count such as `shift 2` to discar
 A common idiom is to read the leading arguments you need, `shift` past them, and then use `"$@"` for the rest:
 
 ```bash
-first=$1
-shift
+first=$1 second=$2
+shift 2
 
 for arg in "$@"; do
-    do_something_with "$first" "$arg"
+    do_something_with "$first" "$second" "$arg"
 done
 ```
 
