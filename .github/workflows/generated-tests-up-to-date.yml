@@ -35,7 +35,7 @@ jobs:
           pip install jinja
 
       - name: Run check
-	    id: run_check
+        id: run_check
         run: |
           python bin/generate_tests --check
 
