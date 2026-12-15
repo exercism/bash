@@ -17,7 +17,7 @@ jobs:
       - name: Checkout problem specs
         uses: actions/checkout@v4
         with:
-          repository: exercism/problem-specs
+          repository: exercism/problem-specifications
           ref: main
 
       - name: Move problem-specifications to configlet cache
