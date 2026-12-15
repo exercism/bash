@@ -106,6 +106,22 @@ done
 
 In practice, `"$@"` is used more often than `"$*"`.
 
+You can also consume positional parameters with the [`shift` builtin][shift-builtin].
+Calling `shift` discards `$1` and renumbers the remaining positional parameters, so `$2` becomes `$1`, `$3` becomes `$2`, and so on.
+The count in `$#` decreases by `1`.
+To discard multiple parameters at once, pass a count such as `shift 2` to discard the first `2` parameters.
+
+A common idiom is to read the leading arguments you need, `shift` past them, and then use `"$@"` for the rest:
+
+```bash
+first=$1
+shift
+
+for arg in "$@"; do
+    do_something_with "$first" "$arg"
+done
+```
+
 ## Command Substitution
 
 A very frequent operation you will do in bash scripts is to capture the output of a command and store it in a variable.
@@ -214,3 +230,4 @@ Read about them [in the manual][param-exp].
 [google-style-guide]: https://google.github.io/styleguide/shellguide.html
 [cmds-args]: https://exercism.org/tracks/bash/concepts/commands-and-arguments
 [param-exp]: https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameter-Expansion
+[shift-builtin]: https://www.gnu.org/software/bash/manual/bash.html#Bourne-Shell-Builtins
