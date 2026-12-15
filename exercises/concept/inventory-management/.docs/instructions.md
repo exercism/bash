@@ -1,7 +1,7 @@
 # Instructions
 
 You are managing the inventory for a small workshop.
-Each entry in the inventory maps an `item` (the key) to a `value` (its status or count), stored in a Bash associative array.
+Each entry in the inventory maps an `item` (the key) to a `value` (its status or count), stored in an associative array.
 
 You have five tasks, one for each operation.
 Do not print anything other than the requested output.

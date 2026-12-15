@@ -7,7 +7,8 @@
 
 ## 1. Create an inventory and count its items
 
-- Collect the arguments into an indexed array (`pairs=("$@")`), declare an empty associative array, and use an arithmetic `for` loop stepping by 2 (`for ((i = 0; i < ${#pairs[@]}; i += 2))`) to assign each key-value pair.
+- First, collect the arguments into an indexed array (`pairs=("$@")`).
+  Then declare an empty associative array, and use an arithmetic `for` loop stepping by 2 (`for ((i = 0; i < ${#pairs[@]}; i += 2))`) to assign each key-value pair.
 - Use `"${#array[@]}"` to get the number of keys in the associative array.
 - See the [GNU Bash Manual on Arrays][bash-arrays].
 
