@@ -117,6 +117,18 @@
         "status": "wip"
       },
       {
+        "slug": "inventory-management",
+        "name": "Inventory Management",
+        "uuid": "0d861bb3-b454-4e23-9d43-a5fa1a851b1d",
+        "concepts": [
+          "associative-arrays"
+        ],
+        "prerequisites": [
+          "arrays"
+        ],
+        "status": "wip"
+      },
+      {
         "slug": "cars-assemble",
         "name": "Cars Assemble",
         "uuid": "54e48825-f563-4870-a456-d32a63720157",

@@ -49,6 +49,20 @@ In recent Bash versions, the initialization can use a `(key value key value ...)
 declare -A mymap=(first foo second bar third baz)
 ```
 
+~~~~exercism/caution
+This `(key value ...)` syntax requires separate words in the compound assignment, so expanding another array directly does **not** work as expected in Bash 5.3+:
+
+```bash
+kv=(first foo second bar)
+declare -A m=("${kv[@]}")
+declare -p m
+# => declare -A m=(["first foo second bar"]="")
+```
+
+Instead of splitting `"${kv[@]}"` into alternating keys and values, Bash treats the entire expansion as a single key with an empty value (and fails with `bad array subscript` if `kv` is empty).
+To populate an associative array from an indexed array, loop over its indices two at a time and assign each pair explicitly.
+~~~~
+
 ## Accessing Values
 
 The same syntax as for numerically-indexed arrays is used to access elements: `${mymap[$key]}`.
