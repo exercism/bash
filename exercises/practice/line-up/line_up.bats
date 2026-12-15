@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-11-07T00:51:50+00:00
+# generated on 2026-12-14T23:31:35+00:00
 
 test_format_smallest_non_exceptional_ordinal_numeral_4() { # @test
     # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
@@ -147,7 +147,7 @@ test_format_exceptional_ordinal_numeral_62() { # @test
     assert_output "Nayra, you are the 62nd customer we serve today. Thank you!"
 }
 
-test_format_non_exceptional_ordinal_numeral_72_ending_in_nd_even_though_it_is_a_multiple_of_12() { # @test
+test_format_exceptional_ordinal_numeral_72_ending_in_nd_even_though_it_is_a_multiple_of_12() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash line_up.sh "Ugo" 72
 
@@ -163,7 +163,7 @@ test_format_exceptional_ordinal_numeral_91_ending_in_st_even_though_it_is_a_mult
     assert_output "Boris, you are the 91st customer we serve today. Thank you!"
 }
 
-test_format_exceptional_ordinal_numeral_100() { # @test
+test_format_non_exceptional_ordinal_numeral_100() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash line_up.sh "John" 100
 

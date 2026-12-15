@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-11-16T03:45:11+00:00
+# generated on 2026-12-14T23:31:35+00:00
 
 test_empty_rna_sequence_results_in_no_proteins() { # @test
     # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
@@ -199,7 +199,7 @@ test_non_existing_codon_can_t_translate() { # @test
     assert_output "Invalid codon"
 }
 
-test_unknown_amino_acids_not_part_of_a_codon_can_t_translate() { # @test
+test_unknown_nucleotides_not_part_of_a_codon_can_t_translate() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash protein_translation.sh "XYZ"
     assert_failure
