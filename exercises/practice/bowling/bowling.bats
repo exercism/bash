@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-11-06T16:21:37+00:00
+# generated on 2026-12-14T23:31:35+00:00
 # The canonical cases call for the implementation of
 # _methods_ `score` and `roll`. That's not feasible for a
 # shell script. We'll just pass in all the individual rolls
@@ -155,7 +155,7 @@ test_two_bonus_rolls_after_a_strike_in_the_last_frame_can_score_more_than_10_poi
     assert_output "26"
 }
 
-test_the_second_bonus_rolls_after_a_strike_in_the_last_frame_cannot_be_a_strike_if_the_first_one_is_not_a_strike() { # @test
+test_the_second_bonus_roll_after_a_strike_in_the_last_frame_cannot_be_a_strike_if_the_first_one_is_not_a_strike() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash bowling.sh 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 10 6 10
     assert_failure
