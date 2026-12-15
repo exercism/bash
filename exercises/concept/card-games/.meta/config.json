@@ -16,5 +16,6 @@
       "bats-extra.bash"
     ]
   },
+  "icon": "card-tricks",
   "blurb": "Learn more about Bash arrays -- joining, slicing, and passing arrays to functions -- while helping Elyse play card games."
 }
