@@ -205,6 +205,12 @@ def argparser() -> argparse.ArgumentParser:
         help="Check if the generated tests are up-to-date",
     )
     parser.add_argument(
+        "--problem-specifications",
+        required=False,
+        type=pathlib.Path,
+        help="Path to the problem specifications. Defaults to the configlet's location.",
+    )
+    parser.add_argument(
         "exercises",
         nargs="*",
         help="exercises to generate tests; if none supplied, generate all"
@@ -214,8 +220,8 @@ def argparser() -> argparse.ArgumentParser:
 
 def main():
     """Main entrypoint."""
-    specs = problem_spec_dir()
     args = argparser().parse_args()
+    specs = args.problem_specifications or problem_spec_dir()
     if args.pull:
         subprocess.check_call(["git", "pull"], cwd=specs)
     exercises = args.exercises
