@@ -12,13 +12,14 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Checkout problem specs
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           repository: exercism/problem-specifications
           ref: main
+          path: problem-specifications
 
       - name: Move problem-specifications to configlet cache
         run: |
@@ -26,13 +27,13 @@ jobs:
           mv "$GITHUB_WORKSPACE/problem-specifications" "$HOME/.cache/exercism/configlet/problem-specifications"
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.12'
+          python-version: '3.14'
 
       - name: Install dependencies
         run: |
-          pip install jinja
+          pip install jinja2
 
       - name: Run check
         id: run_check

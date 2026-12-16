@@ -244,6 +244,8 @@ def main():
         if not exercise_path.exists():
             raise ValueError(f"Exercise {exercise_path} does not exist")
         is_new = generate(specs, exercise_path, args.check)
+        if args.check and is_new:
+            print(f"Generated test for {exercise_path.name!r} are not up to date.")
         new_content = new_content or is_new
 
     if args.check and new_content:
