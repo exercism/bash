@@ -21,11 +21,6 @@ jobs:
           ref: main
           path: problem-specifications
 
-      - name: Move problem-specifications to configlet cache
-        run: |
-          mkdir -p "$HOME/.cache/exercism/configlet"
-          mv "$GITHUB_WORKSPACE/problem-specifications" "$HOME/.cache/exercism/configlet/problem-specifications"
-
       - name: Set up Python
         uses: actions/setup-python@v7.1.0
         with:
@@ -38,7 +33,7 @@ jobs:
       - name: Run check
         id: run_check
         run: |
-          python bin/generate_tests --check
+          python bin/generate_tests --check --problem-specifications problem-specifications
 
       - name: Open GitHub issue on failure
         if: failure() && steps.run_check.outcome == 'failure'
