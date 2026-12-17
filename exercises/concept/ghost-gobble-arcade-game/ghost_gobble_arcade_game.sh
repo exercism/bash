@@ -4,11 +4,12 @@
 #
 # Write one function for each task in the instructions.
 #
-# The last line of this script runs its arguments as a command, so
+# The code at the bottom of this script checks that the requested function
+# exists and runs it with the remaining arguments, so
 #     bash ghost_gobble_arcade_game.sh eat_ghost true false
 # calls your `eat_ghost` function with the arguments "true" and "false".
 #
-# Write your functions above that line, and keep it as the last line.
+# Write your functions above that code, and keep it at the end of the script.
 
 # Task 1: Implement the "eat_ghost" function.
 # Succeed if Pac-Man can eat the ghost; print nothing.
@@ -29,4 +30,10 @@
 # Print "Score: " followed by the total number of points.
 
 
-"$@"
+# Do not change anything below this line.
+if declare -F "$1" > /dev/null; then
+    "$@"
+else
+    echo "Function '$1' is not implemented" >&2
+    exit 2
+fi
