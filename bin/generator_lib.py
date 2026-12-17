@@ -4,7 +4,10 @@ import collections.abc
 import json
 import os
 import pathlib
+import re
 import tomllib
+
+import jinja2
 
 
 def problem_spec_dir() -> pathlib.Path:
@@ -86,6 +89,36 @@ def get_grouped_cases(
     for groups, case in flatten_cases(cases, get_test_uuids(exercise)):
         update_func(case, groups)
     return cases
+
+
+def tojson(data, separators=(',', ':'), indent=None) -> str:
+    """Filter `tojson` that JSON encodes a string with flexible settings."""
+    return json.dumps(data, separators=separators, indent=indent)
+
+
+def camel_to_kebab(name: str) -> str:
+    """Filter `camel_to_kebab` that converts a camel case string to snake case."""
+    return re.sub(r"([a-z])([A-Z])", (lambda m: f"{m.group(1)}-{m.group(2).lower()}"), name)
+
+
+def camel_to_screaming(name: str) -> str:
+    """Filter `camel_to_screaming` that converts a camel case string to screaming case."""
+    return name[0].upper() + name[1:]
+
+
+def camel_to_snake(name: str) -> str:
+    """Filter `camel_to_snake` that converts a camel case string to snake case."""
+    return re.sub(r"([a-z])([A-Z])", (lambda m: f"{m.group(1)}_{m.group(2).lower()}"), name)
+
+
+def jinja_env(exercise: pathlib.Path) -> jinja2.Environment:
+    """Return a configured Jinja env with filters added."""
+    env = jinja2.Environment(loader=jinja2.FileSystemLoader(["bin", exercise / ".meta"]))
+    env.filters["tojson"] = tojson
+    env.filters["camel_to_kebab"] = camel_to_kebab
+    env.filters["camel_to_screaming"] = camel_to_screaming
+    env.filters["camel_to_snake"] = camel_to_snake
+    return env
 
 
 def argparser() -> argparse.ArgumentParser:
