@@ -10,6 +10,23 @@ echo 'debug message' >&3
 
 Bats shows output written to fd 3 during the test run, but it does not include that output in assertions such as `assert_output`.
 
+Typically, while debugging, you want to inspect the contents of variables.
+Use the [`declare` builtin][declare] with the `-p` option.
+
+```bash
+item=shirt
+declare -A details=([color]=blue [size]=medium [quantity]=100)
+# and then, to inspect them:
+declare -p item details >&3
+```
+
+That will show you:
+
+```bash
+declare -- item="shirt"
+declare -A details=([quantity]="100" [color]="blue" [size]="medium" )
+```
+
 ## Finding your debug output
 
 ### Locally
@@ -27,3 +44,5 @@ debug message
 ### Exercism online editor
 
 When you run tests in the Exercism online editor, the test runner captures output written to fd 3 and includes it in the test output for each test in the test results panel.
+
+[declare]: https://www.gnu.org/software/bash/manual/bash.html#index-declare
