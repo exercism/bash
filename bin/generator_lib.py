@@ -5,6 +5,8 @@ import json
 import os
 import pathlib
 import re
+import subprocess
+import sys
 import tomllib
 
 import jinja2
@@ -147,15 +149,17 @@ def argparser() -> argparse.ArgumentParser:
     return parser
 
 
-def get_exercises(default: list[str]) -> list[pathlib.Path]:
+def get_exercises(default: list[str], template_pattern: str | None = None) -> list[pathlib.Path]:
     """Return the exercises which have a template."""
     exercises = default
+    if not template_pattern:
+        template_pattern = "*/.meta/template.j2"
     # Generate all exercises with templates if none are specified as args.
     if not exercises:
         exercises = sorted(
             {
                 i.parent.parent
-                for i in pathlib.Path("exercises/practice").glob("*/.meta/template.j2")
+                for i in pathlib.Path("exercises/practice").glob(template_pattern)
             }
         )
     else:
@@ -172,7 +176,10 @@ def get_exercises(default: list[str]) -> list[pathlib.Path]:
     return exercises
 
 
-def generator_loop(generate_func: collections.abc.Callable[[pathlib.Path, pathlib.Path, bool], bool]) -> None:
+def generator_loop(
+    generate_func: collections.abc.Callable[[pathlib.Path, pathlib.Path, bool], bool],
+    template_pattern: str | None = None,
+) -> None:
     """Main generator loop; call generate for each exercise."""
     args = argparser().parse_args()
     specs = args.problem_specifications or problem_spec_dir()
@@ -180,7 +187,7 @@ def generator_loop(generate_func: collections.abc.Callable[[pathlib.Path, pathli
         subprocess.check_call(["git", "pull"], cwd=specs)
 
     new_content = False
-    for exercise in get_exercises(args.exercises):
+    for exercise in get_exercises(args.exercises, template_pattern):
         exercise_path = pathlib.Path(exercise)
         if not exercise_path.exists():
             raise ValueError(f"Exercise {exercise_path} does not exist")
