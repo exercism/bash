@@ -1,9 +1,9 @@
 # Introduction to Option Parsing with getopts
 
-Writing a shell script that relies only on positional arguments gives it a different look-and-feel from external commands: users have to remember which arguments the script takes and in which exact order.
+Writing a shell script that relies only on positional arguments is not very user friendly; users have to remember which arguments the script takes and in which exact order.
 
 `getopts` is a shell builtin to parse short options (also called flags) such as `-v` or `-o file`.
-With it, your scripts and functions can look and behave like familiar external commands such as `grep`, without you having to write your own argument-parsing loop.
+With it, your scripts and functions can look and behave like familiar commands such as `grep`, without you having to write your own argument-parsing loop.
 
 ## Basic Syntax
 
@@ -19,7 +19,7 @@ done
 
 Each call to `getopts` reads the next option from the positional parameters (`$@`):
 
-- The first argument is the **optstring**, which lists the valid option letters.
+- The first argument is the _optstring_, which lists the valid option letters.
 - A plain letter (like `v`) is a boolean flag that takes no argument.
 - A letter followed by a colon (like `f:`) requires an argument, which `getopts` stores in the special `OPTARG` variable.
 - The second argument (`name`) is a variable name you choose to receive the option letter on each iteration.
@@ -56,7 +56,7 @@ while getopts ':vo:' opt; do
             printf 'Error: option -%s requires an argument.\n' "$OPTARG" >&2
             exit 1
             ;;
-        \?)
+        '?')
             printf 'Error: unknown option -%s.\n' "$OPTARG" >&2
             exit 1
             ;;
@@ -64,7 +64,7 @@ while getopts ':vo:' opt; do
 done
 ```
 
-Note that `\?` is escaped with a backslash so `case` matches a literal `?` character rather than treating `?` as a wildcard that matches anything.
+Note that `'?'` is quoted so `case` matches a literal `?` character rather than treating `?` as a wildcard that matches any single character.
 
 ### Default (Verbose) Mode
 
@@ -74,7 +74,7 @@ If you omit the leading colon (for example, `getopts 'vo:' opt`), `getopts` uses
 - For both unknown options and missing arguments, `name` is set to `?`, and `OPTARG` is unset.
 
 You can suppress those built-in diagnostic messages in default mode by setting the special `OPTERR` variable (which defaults to `1`) to `0`.
-However, silent mode (leading `:`) is usually clearer because it distinguishes unknown options (`?`) from missing arguments (`:`) and always preserves the offending option letter in `OPTARG`.
+However, silent mode (leading `:`) is usually more clear because it distinguishes unknown options (`?`) from missing arguments (`:`) and always preserves the offending option letter in `OPTARG`.
 
 ## Bundled Options and Argument Attachment
 
@@ -90,10 +90,10 @@ However, silent mode (leading `:`) is usually clearer because it distinguishes u
 After the loop completes, discard the parsed options with `shift`:
 
 ```bash
-shift $((OPTIND - 1))
+shift "$((OPTIND - 1))"
 ```
 
-For example, if two option arguments were parsed, `OPTIND` is `3` (pointing at the third argument), so `shift $((3 - 1))` removes the first two arguments and leaves the rest in `$@`.
+For example, if two option arguments were parsed, `OPTIND` is `3` (pointing at the third argument), so `shift "$((3 - 1))"` removes the first two arguments and leaves the rest in `$@`.
 
 In bash, `getopts` follows these stopping rules:
 
@@ -132,13 +132,13 @@ greet() {
                 printf 'greet: option -%s requires an argument.\n' "$OPTARG" >&2
                 return 1
                 ;;
-            \?)
+            '?')
                 printf 'greet: unknown option -%s.\n' "$OPTARG" >&2
                 return 1
                 ;;
         esac
     done
-    shift $((OPTIND - 1))
+    shift "$((OPTIND - 1))"
 
     local message="$prefix, $1!"
     if [[ $loud == true ]]; then
@@ -174,7 +174,7 @@ On invalid options, redirect that output to standard error and exit with a non-z
 
 usage() {
     cat <<END_USAGE
-Usage: ${0##*/} [-h] [-v] [-o FILE] [ARGS...]
+Usage: $0 [-h] [-v] [-o FILE] [ARGS...]
 
 Options:
   -h        Show this help message and exit
@@ -203,18 +203,17 @@ while getopts ':hvo:' opt; do
             usage >&2
             exit 1
             ;;
-        \?)
+        '?')
             printf 'Error: unknown option -%s.\n' "$OPTARG" >&2
             usage >&2
             exit 1
             ;;
     esac
 done
+shift "$((OPTIND - 1))"
 
 # ... rest of script ...
 ```
-
-`${0##*/}` expands to the script's filename without its leading directory path.
 
 ## Limitations
 
