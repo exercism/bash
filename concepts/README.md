@@ -9,16 +9,21 @@ erDiagram
 "Commands and Arguments" ||--|| Variables : ""
 Variables ||--|| "The Importance of Quoting" : ""
 "The Importance of Quoting" ||--|| Conditionals : ""
-Looping ||--|| Arrays : ""
 "The Importance of Quoting" ||--|| "Pipelines and Command Lists" : ""
-Conditionals ||--|| Arithmetic : ""
 Conditionals ||--|| Looping : ""
-Arrays ||--|| "More About Arrays" : ""
-"Pipelines and Command Lists" ||--|| Functions : ""
-Functions ||--|| Redirection : ""
-Redirection ||..|| "Command Substitution" : TODO
+Conditionals ||--|| Arithmetic : ""
+"Pipelines and Command Lists" ||--|| Redirection : ""
+Looping ||--|| Arrays : ""
+Looping ||--|| Functions : ""
+Arithmetic ||--|| Functions : ""
 Redirection ||--|| "Here Documents" : ""
-"Command Substitution" ||..|| "Process Substitution" : TODO
+Arrays ||--|| "More about Arrays" : ""
+Arrays ||--|| "Associative Arrays" : ""
+Functions ||--|| "Option Parsing with getopts" : ""
+"Here Documents" ||--|| "Option Parsing with getopts" : ""
+"Option Parsing with getopts" ||..|| "set and Strict Mode" : TODO
+"set and Strict Mode" ||..|| "Signals and trap" : TODO
+"set and Strict Mode" ||..|| "Sourcing and Libraries" : TODO
 ```
 
 1. Basic syntax: commands and arguments
@@ -71,7 +76,7 @@ Redirection ||--|| "Here Documents" : ""
 7. functions
 
 8. arrays
-    - numeric and associative
+    - numeric (indexed) arrays
     - iteration
 
 9. arithmetic
@@ -90,16 +95,6 @@ Redirection ||--|| "Here Documents" : ""
             }
             myfunc "${ary[@]}"
             ```
-        - indirect variable syntax
-            ```bash
-            myfunc() {
-                local varname=$1
-                local tmp="${1}[@]"
-                local copy=( "${!tmp}" )
-                ...
-            }
-            myfunc "ary"
-            ```
         - namerefs
             ```bash
             myfunc() {
@@ -110,41 +105,107 @@ Redirection ||--|| "Here Documents" : ""
             ```
     - sublist syntax `${ary[@]:offset:length}`
 
-11. Redirection
+11. associative arrays
+
+    - `declare -A` (required; `local -A` in a function)
+    - initializing key-value pairs (`([k]=v ...)`)
+    - unordered keys
+    - checking keys (`[[ -v map[$key] ]]`) and removing keys (`unset 'map[$key]'`)
+    - counting (`"${#map[@]}"`) and iterating keys (`"${!map[@]}"`)
+
+12. Redirection
    - file descriptors, stdin, stdout, stderr
    - redirection
 
-12. Here Documents
+13. Here Documents
    - here-docs and here-strings
 
+14. Option Parsing with getopts
+
+    - optstring syntax: flags vs options requiring arguments (`:`)
+    - silent error reporting (leading `:`), `?` and `:` handling, `OPTARG`
+    - remaining positional arguments with `shift $((OPTIND - 1))` and `--`
+    - using `getopts` in a function with `local OPTIND=1 OPTARG`
+
 ## More Concepts to Add
+
+- script-level concepts (third branch, starting from Functions and Option Parsing with getopts)
+
+    - `set` command and "strict mode"
+        - pros and cons of
+            - `set -e`
+            - `set -u`
+            - `set -o pipefail`
+        - `$-` variable
+        - `-opt` versus `+opt`
+        - debugging with `-x` and `-v`
+        - shellcheck
+        - https://mywiki.wooledge.org/BashFAQ/105
+        - http://redsymbol.net/articles/unofficial-bash-strict-mode/
+        - https://www.shellcheck.net
+            - https://www.shellcheck.net/wiki/
+
+    - signals and `trap`
+        - `EXIT` traps for cleanup (for example, `mktemp` files and restoring state)
+        - signal traps (`INT`, `TERM`) and why cleanup should be deterministic and idempotent
+        - pairing `trap` with `set` / early exits
+        - `ERR` trap caveats (interactions with `set -e`, subshells, and command lists)
+        - testing note: keep Bats tests focused on `EXIT` traps to avoid flaky signal timing
+
+    - `source` and building libraries
+        - `source` (`.`) vs executing a script in a subprocess
+        - `BASH_SOURCE[0]` vs `$0` for resolving paths relative to the library
+        - library conventions: `return` instead of `exit`, no top-level side effects, avoid changing caller shell options (`set -e`/`-u`)
+        - include guards and avoiding accidental re-sourcing issues
+        - structuring reusable scripts with sourced helpers (and testing them with Bats)
 
 - I/O continued
    - command substitution
         - capturing stdout and stderr
         - capturing stdout and stderr **into separate variables**
+            ```bash
+            eval "$(
+                {                               # 1. fd 3 is opened here, pointing to outer $(...) stdout
+                    err=$(
+                        {                       # 2. fd 1 is now err=$(...) stdout; fd 2 points to it too
+                            out=$(cmd)          # 3. fd 1 is now out=$(...) stdout; fd 2 still goes to err
+                            rc=$?
+                            declare -p out rc >&3   # 4. writes directly to outer $(...) stdout
+                        } 2>&1
+                    )
+                    declare -p err              # 5. also writes to outer $(...) stdout
+                } 3>&1                          # 6. fd 3 is automatically closed here
+            )"
+            ```
+            - `{ ... } 3>&1` opens fd 3 scoped to that block (instead of leaving it open like `exec 3>&1`)
+            - caveats: `$(...)` strips trailing newlines and cannot store NUL bytes; `declare` inside a function creates local variables (unless `-g` is passed); close fd 3 for `cmd` (`3>&-`) if it might collide; writing to temp files (`mktemp` + `trap`) is less performant, but much easier to understand in real scripts
    - process substitutions
 
 - brace expansions and how it's different from patterns `/path/to/{foo,bar,baz}.txt`
 
-- option parsing with getopts
-
 - advanced topics expanding on previous topics (see the "advanced-*.md" files):
     - word splitting
+        - `set -f`
+        - manipulating `IFS`
     - filename expansion
+        - [extended patterns](https://www.gnu.org/software/bash/manual/bash.html#Pattern-Matching)
     - globbing
-
-- `set` command and "strict mode"
-
-   - pros and cons of
-        - `set -e`
-        - `set -u`
-   - `$-` variable
-   - `-opt` versus `+opt`
-   - debugging with `-x` and `-v`
-   - shellcheck
-
-   - https://mywiki.wooledge.org/BashFAQ/105
-   - http://redsymbol.net/articles/unofficial-bash-strict-mode/
-   - https://www.shellcheck.net
-      - https://www.shellcheck.net/wiki/
+        - `shopt` options:
+            - `nullglob` -- unmatched patterns expand to nothing
+            - `failglob` -- unmatched patterns cause an error
+            - `dotglob` -- include dotfiles (leading `.`)
+            - `extglob` -- extended pattern matching (`?(...)`, `*(...)`, `+(...)`, `@(...)`, `!(...)`)
+            - `globstar` -- recursive matching with `**`
+            - `nocaseglob` -- case-insensitive matching
+            - `globasciiranges` -- C locale ordering for bracket ranges like `[a-z]`
+            - `globskipdots` -- skip `.` and `..` (Bash 5.2+)
+    - indirect variable syntax
+        ```bash
+        myfunc() {
+            local varname=$1
+            local tmp="${1}[@]"
+            local copy=( "${!tmp}" )
+            ...
+        }
+        myfunc "ary"
+        ```
