@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#index-getopts",
+    "description": "getopts in the Bash Reference Manual"
+  },
+  {
+    "url": "https://mywiki.wooledge.org/BashFAQ/035",
+    "description": "How can I handle command-line arguments (options) to my script easily? (BashFAQ/035)"
+  },
+  {
+    "url": "https://www.shellcheck.net/wiki/SC2213",
+    "description": "ShellCheck SC2213: getopts specified -n, but it's not handled by this 'case'"
+  }
+]

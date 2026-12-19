@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Parse short command-line options and arguments reliably in bash scripts and functions using the getopts builtin."
+}
