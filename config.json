@@ -1544,6 +1544,11 @@
       "uuid": "8fd35df1-bb19-4d0f-ad4c-af6b21253348",
       "slug": "getopts",
       "name": "Option Parsing with getopts"
+    },
+    {
+      "uuid": "faf4b1cd-c66c-4e89-a012-3af265bdbcc8",
+      "slug": "set",
+      "name": "set and Strict Mode"
     }
   ],
   "key_features": [

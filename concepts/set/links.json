@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html",
+    "description": "The Set Builtin in the Bash Reference Manual"
+  },
+  {
+    "url": "https://mywiki.wooledge.org/BashFAQ/105",
+    "description": "Why doesn't set -e (or set -o errexit, or trap ERR) do what I expected? (BashFAQ/105)"
+  },
+  {
+    "url": "http://redsymbol.net/articles/unofficial-bash-strict-mode/",
+    "description": "Use the Unofficial Bash Strict Mode (Unless You Looove Debugging)"
+  },
+  {
+    "url": "https://www.shellcheck.net/wiki/",
+    "description": "ShellCheck wiki -- explanations and fixes for common shell scripting pitfalls"
+  }
+]

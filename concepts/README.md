@@ -21,7 +21,7 @@ Arrays ||--|| "More about Arrays" : ""
 Arrays ||--|| "Associative Arrays" : ""
 Functions ||--|| "Option Parsing with getopts" : ""
 "Here Documents" ||--|| "Option Parsing with getopts" : ""
-"Option Parsing with getopts" ||..|| "set and Strict Mode" : TODO
+"Option Parsing with getopts" ||--|| "set and Strict Mode" : ""
 "set and Strict Mode" ||..|| "Signals and trap" : TODO
 "set and Strict Mode" ||..|| "Sourcing and Libraries" : TODO
 ```
@@ -127,23 +127,21 @@ Functions ||--|| "Option Parsing with getopts" : ""
     - remaining positional arguments with `shift $((OPTIND - 1))` and `--`
     - using `getopts` in a function with `local OPTIND=1 OPTARG`
 
+15. `set` and Strict Mode
+
+    - `-opt` versus `+opt`, `-o` named options, `$-` variable
+    - debugging with `-x` and `-v`
+    - disabling globbing with `-f`
+    - protecting files from overwrite with `-C` (`noclobber`) and `>|`
+    - pros and cons of `set -e`, `set -u`, `set -o pipefail`
+    - ShellCheck
+    - interactive line editing (`emacs` and `vi`)
+    - other popular options (`-n`, `-a`, `ignoreeof`, `posix`, `-E`, `-H`)
+    - positional parameters with `set --`
+
 ## More Concepts to Add
 
 - script-level concepts (third branch, starting from Functions and Option Parsing with getopts)
-
-    - `set` command and "strict mode"
-        - pros and cons of
-            - `set -e`
-            - `set -u`
-            - `set -o pipefail`
-        - `$-` variable
-        - `-opt` versus `+opt`
-        - debugging with `-x` and `-v`
-        - shellcheck
-        - https://mywiki.wooledge.org/BashFAQ/105
-        - http://redsymbol.net/articles/unofficial-bash-strict-mode/
-        - https://www.shellcheck.net
-            - https://www.shellcheck.net/wiki/
 
     - signals and `trap`
         - `EXIT` traps for cleanup (for example, `mktemp` files and restoring state)

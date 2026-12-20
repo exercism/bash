@@ -1,0 +1,289 @@
+# Introduction to set and Strict Mode
+
+By default, bash is very permissive.
+If a command fails inside a script, bash keeps running the next line anyway.
+If you misspell a variable name, bash silently expands the reference to an empty string.
+If you redirect output to a file that already exists, bash overwrites it without warning.
+And when a script misbehaves, bash does not show you which commands it actually ran.
+
+The `set` builtin lets you change these shell behaviors.
+With it, you can trace scripts while debugging, protect files from accidental overwrites, catch common bugs earlier, and even customize how your interactive command line behaves.
+
+## Enabling, Disabling, and Inspecting Options
+
+`set` uses a counterintuitive sign convention:
+
+- `-` turns an option **on** (for example, `set -x`).
+- `+` turns an option **off** (for example, `set +x`).
+
+It helps to think of `-` as passing a flag to activate a setting, and `+` as passing the opposite to deactivate it.
+
+You can combine multiple single-letter flags together:
+
+```bash
+set -eu    # same as: set -e; set -u
+```
+
+Long option names are passed with `-o` (on) and `+o` (off):
+
+```bash
+set -o xtrace    # same as: set -x
+set +o xtrace    # same as: set +x
+```
+
+Some options, such as `pipefail`, `emacs`, and `vi`, do not have single-letter equivalents and must be used with `-o`.
+
+To see what is currently turned on:
+
+- The special variable `$-` holds the letters of all currently enabled single-letter options.
+- Running `set -o` with no option name prints every named option along with `on` or `off`.
+- Running `set` with no arguments at all prints all shell variables and functions.
+
+```bash
+echo "$-"
+# hB
+
+set -x
+echo "$-"
+# + echo hxB
+# hxB
+set +x
+```
+
+You can also pass these flags directly when starting bash, which is handy for debugging a script without editing it:
+
+```bash
+bash -x myscript.sh
+```
+
+## Debugging with `-x` and `-v`
+
+When a script produces surprising output, two `set` options help you see what bash is doing.
+
+### Trace Executed Commands with `-x` (`xtrace`)
+
+`set -x` prints each command and its arguments **after** variable and filename expansions, right before executing it.
+Each traced line starts with the value of `PS4` (which defaults to `+ `).
+
+```bash
+name="Alice"
+
+set -x
+printf 'Hello, %s!\n' "$name"
+set +x
+```
+
+Output (trace lines go to standard error):
+
+```text
++ printf 'Hello, %s!\n' Alice
+Hello, Alice!
++ set +x
+```
+
+You can customize `PS4` to include line numbers while tracing (continuing from the previous example):
+
+```bash
+# $LINENO expands to the current line number
+PS4='+ $LINENO: '
+set -x
+printf 'Hello, %s!\n' "$name"
+# + 4: printf 'Hello, %s!\n' Alice
+set +x
+```
+
+Use **single quotes** around `PS4` so `$LINENO` is expanded each time a command is traced; double quotes would expand it once when `PS4` is assigned and repeat the same line number everywhere.
+
+### Print Input Lines with `-v` (`verbose`)
+
+`set -v` prints shell input lines **as they are read**, before any expansions happen.
+Unlike `-x`, it shows comments and the raw source text you wrote.
+
+```bash
+name="Alice"
+
+set -v
+# greet the user
+printf 'Hello, %s!\n' "$name"
+set +v
+```
+
+Output:
+
+```text
+# greet the user
+printf 'Hello, %s!\n' "$name"
+Hello, Alice!
+set +v
+```
+
+Wrapping only the suspicious section with `set -x` (or `set -vx`) and `set +x` (or `set +vx`) keeps the output focused instead of flooding your terminal.
+
+## Disabling Globbing with `-f`
+
+With `set -f` (`noglob`), bash disables filename expansion (globbing).
+Pattern characters such as `*`, `?`, and `[...]` are treated as literal characters even when unquoted.
+
+```bash
+set -f
+echo *.txt
+# *.txt
+
+set +f
+```
+
+In most scripts, quoting variables and patterns (`"*.txt"`) already prevents globbing and is the preferred habit.
+`set -f` is useful when quoting is impractical, such as when you deliberately want unquoted word splitting on a string that happens to contain `*` or `?`.
+
+## Protecting Files with `-C`
+
+With `set -C` (`noclobber`), bash refuses to overwrite an existing regular file (special files like `/dev/null` are still allowed) with output redirection (`>`).
+
+```bash
+echo "important data" > notes.txt
+
+set -C
+echo "oops" > notes.txt
+# bash: notes.txt: cannot overwrite existing file
+```
+
+If you really do want to overwrite an existing file while `noclobber` is enabled, use the `>|` operator:
+
+```bash
+echo "replacement" >| notes.txt
+```
+
+Many users put `set -o noclobber` in their shell startup file (`~/.bashrc`) as a safety net against accidental typos.
+
+## "Strict Mode": `-e`, `-u`, and `-o pipefail`
+
+A very common line near the top of bash scripts is:
+
+```bash
+set -euo pipefail
+```
+
+This combination is widely known as [unofficial bash strict mode][strict-mode].
+Each option addresses a different class of silent failure, and each comes with tradeoffs.
+
+### `-e` (`errexit`): Exit on Error
+
+`set -e` tells bash to exit immediately if a command returns a non-zero exit status.
+
+- **Pros:** catches unexpected failures right away instead of continuing with broken or missing state.
+- **Cons:** bash only sees exit codes, not intent.
+  Some commands return non-zero for normal, non-fatal outcomes (for example, `grep` returns `1` when it finds no matching lines).
+  To prevent unwanted exits, bash has a complex set of exceptions where `-e` is ignored:
+  - commands used as the condition of `if`, `while`, or `until`
+  - commands followed by `&&` or `||` (except the last command in the list)
+  - commands negated with `!`
+  - every command in a pipeline except the last (unless `pipefail` is also set)
+
+In addition, standalone arithmetic commands like `(( x++ ))` exit with a non-zero status when the expression evaluates to `0` (for example, when `x` starts at `0`), which terminates the script under `set -e`.
+
+When a command is allowed to fail under `set -e`, you can handle it explicitly with `|| true` or an `if` statement:
+
+```bash
+set -e
+grep -q "needle" haystack.txt || true    # -q: quiet, only set exit status
+```
+
+For a thorough breakdown of why `-e` behaves unexpectedly in edge cases, see [BashFAQ/105][bashfaq-105].
+
+### `-u` (`nounset`): Error on Unset Variables
+
+`set -u` treats references to unset variables as an error instead of expanding them to an empty string.
+
+```bash
+set -u
+output="report.txt"
+printf 'Saving to %s\n' "$ouput"
+# bash: ouput: unbound variable
+```
+
+- **Pros:** catches misspelled variable names and missing arguments immediately.
+- **Cons:** any intentionally optional variable must use a parameter expansion with a default value, such as `${var:-}` or `${1:-default}`, to avoid triggering an error.
+
+### `-o pipefail`: Fail on Any Pipeline Error
+
+Normally, the exit status of a pipeline is the exit status of its **last** command.
+With `set -o pipefail`, a pipeline's exit status is the exit status of the **last non-zero** command in the pipeline (or `0` if every command succeeded).
+
+```bash
+false | cat
+echo $?
+# 0
+
+set -o pipefail
+false | cat
+echo $?
+# 1
+```
+
+- **Pros:** prevents silent failures in earlier pipeline stages from being masked by a succeeding final stage.
+- **Cons:** a downstream command that stops reading early (such as `head` in `yes | head -n 1`) closes the pipe.
+  The upstream command then exits with a broken-pipe error (status `141`), making the whole pipeline report failure even though it worked as intended.
+
+~~~~exercism/caution
+`set -euo pipefail` is helpful when you understand its rules, but it is not a replacement for explicit error handling.
+For critical steps, checking failures directly is often clearer and more predictable:
+
+```bash
+if ! cd "$target_dir"; then
+    printf 'Error: cannot enter %s\n' "$target_dir" >&2
+    exit 1
+fi
+```
+
+Consider also running [ShellCheck][shellcheck] on your scripts.
+It catches many subtle mistakes -- such as typos, missing quotes, and `set -e` pitfalls -- before you even execute the script.
+
+[shellcheck]: https://www.shellcheck.net
+~~~~
+
+## Interactive Line Editing: `emacs` and `vi`
+
+When you use bash interactively in a terminal, `set` controls how you edit the command line before pressing Enter:
+
+- `set -o emacs` (the default) enables Emacs-style shortcuts such as `Ctrl-a` (start of line), `Ctrl-e` (end of line), and `Ctrl-r` (reverse history search).
+- `set -o vi` enables modal vi-style editing.
+  Press `Esc` to enter command mode (navigate with `h`, `j`, `k`, and `l`, or search history with `/`), and press `i` to return to insert mode.
+
+Because these affect interactive typing, they belong in your interactive shell startup file (`~/.bashrc`) rather than inside scripts.
+
+## Other Popular Options
+
+Here are several other `set` options you might encounter:
+
+| Short | Long (`-o`) | Purpose |
+| ----- | ----------- | ------- |
+| `-n` | `noexec` | Read commands and check for syntax errors without executing them (`bash -n script.sh`). |
+| `-a` | `allexport` | Automatically mark every created or modified variable for export to child processes; handy when loading a file of `KEY=value` settings (turn it off afterward with `set +a`). |
+| (none) | `ignoreeof` | Prevent `Ctrl-D` (end of file) from accidentally closing an interactive shell. |
+| (none) | `posix` | Adjust bash behavior to match the POSIX standard where its defaults differ. |
+| `-E` | `errtrace` | Inherit error-handling traps inside shell functions and subshells (covered in the later `trap` concept). |
+| `-H` | `histexpand` | Enable `!`-style history expansion (on by default in interactive shells; turn off with `set +H` if literal `!` characters get in the way, such as echoing `"hello!"` inside double quotes). |
+
+~~~~exercism/advanced
+`set` can also replace the current positional parameters (`$1`, `$2`, ...).
+Using `--` tells `set` to stop parsing options and assign the remaining arguments to the positional parameters:
+
+```bash
+set -- apple banana cherry
+echo "$2"
+# banana
+```
+
+In general, arrays are preferable to manipulating positional parameters directly, since named arrays are easier to read and maintain.
+Still, `set --` can be handy for quick adjustments such as inserting a new value to become `$1` and shifting the existing arguments down:
+
+```bash
+set -- "first" "$@"
+```
+
+A single `-` (instead of `--`) additionally turns off `-x` and `-v` before assigning the remaining arguments.
+This is easy to miss if you have not seen it before, so `--` is usually the clearer choice.
+~~~~
+
+[strict-mode]: http://redsymbol.net/articles/unofficial-bash-strict-mode/
+[bashfaq-105]: https://mywiki.wooledge.org/BashFAQ/105
