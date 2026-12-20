@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "coffee_order.sh"
+    ],
+    "test": [
+      "coffee_order.bats"
+    ],
+    "exemplar": [
+      ".meta/exemplar.sh"
+    ],
+    "invalidator": [
+      "bats-extra.bash"
+    ]
+  },
+  "blurb": "Build a café order CLI script by parsing short options, arguments, errors, and help text with getopts."
+}

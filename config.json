@@ -189,6 +189,19 @@
           "redirection"
         ],
         "status": "beta"
+      },
+      {
+        "slug": "coffee-order",
+        "name": "Coffee Order",
+        "uuid": "1b049ed6-4b86-46de-8e43-b13b26a3e409",
+        "concepts": [
+          "getopts"
+        ],
+        "prerequisites": [
+          "functions",
+          "heredocs"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
