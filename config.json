@@ -1526,6 +1526,11 @@
       "uuid": "701334b1-a9ad-4774-8c05-f681b2319b53",
       "slug": "heredocs",
       "name": "Here Documents"
+    },
+    {
+      "uuid": "8fd35df1-bb19-4d0f-ad4c-af6b21253348",
+      "slug": "getopts",
+      "name": "Option Parsing with getopts"
     }
   ],
   "key_features": [
