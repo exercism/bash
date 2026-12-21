@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "safe_notes.sh"
+    ],
+    "test": [
+      "safe_notes.bats"
+    ],
+    "exemplar": [
+      ".meta/exemplar.sh"
+    ],
+    "invalidator": [
+      "bats-extra.bash"
+    ]
+  },
+  "blurb": "Practice individual bash set options including -C, -f, set --, -x, $-, -e, and -o pipefail."
+}
