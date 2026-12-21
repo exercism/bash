@@ -76,7 +76,9 @@ I don't use the strict mode settings.
 
 In my opinion, consistent use of [ShellCheck][shellcheck] is a much more robust way to find errors using static analysis, before your code is actually executed.
 
-Further topics of this document include techniques I do use regularly.
+The rest of this document covers techniques I do use regularly.
+
+[shellcheck]: https://www.shellcheck.net
 ~~~~
 
 ### `-e` (`errexit`): Exit on Error
@@ -161,6 +163,8 @@ fi
 
 Run [ShellCheck][shellcheck] on your scripts, whether or not you use strict mode.
 It catches many subtle mistakes -- such as typos, missing quotes, and `set -e` pitfalls -- before you even execute the script.
+
+[shellcheck]: https://www.shellcheck.net
 ~~~~
 
 ## Debugging with `-x` (`xtrace`)
@@ -253,6 +257,8 @@ Here are some other `set` options you might encounter:
 | `-E` | `errtrace` | Inherit error-handling traps inside shell functions and subshells (covered in the later `trap` concept). |
 | `-H` | `histexpand` | Enable `!`-style history expansion (on by default in interactive shells; turn off with `set +H` if literal `!` characters get in the way, such as echoing `"hello!"` inside double quotes). |
 
+Because `emacs` and `vi` affect interactive typing, they belong in your interactive shell startup file (`~/.bashrc`) rather than inside scripts.
+
 ~~~~exercism/advanced
 `set` can also replace the current positional parameters (`$1`, `$2`, ...).
 Using `--` tells `set` to stop parsing options and assign the remaining arguments to the positional parameters:
@@ -276,4 +282,3 @@ This is easy to miss if you have not seen it before, so `--` is usually the clea
 
 [strict-mode]: http://redsymbol.net/articles/unofficial-bash-strict-mode/
 [bashfaq-105]: https://mywiki.wooledge.org/BashFAQ/105
-[shellcheck]: https://www.shellcheck.net
