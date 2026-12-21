@@ -56,11 +56,116 @@ You can also pass these flags directly when starting bash, which is handy for de
 bash -x myscript.sh
 ```
 
-## Debugging with `-x` and `-v`
+## "Strict Mode": `-e`, `-u`, and `-o pipefail`
 
-When a script produces surprising output, two `set` options help you see what bash is doing.
+A very common line near the top of bash scripts is:
 
-### Trace Executed Commands with `-x` (`xtrace`)
+```bash
+set -euo pipefail
+```
+
+This combination is widely known as [unofficial bash strict mode][strict-mode].
+Each option addresses a different class of silent failure, and each comes with tradeoffs.
+
+~~~~exercism/note
+Before the details, a note on the author's own view.
+
+I think that each component of "strict mode" has more drawbacks than benefits.
+The drawbacks are listed below.
+I don't use the strict mode settings.
+
+In my opinion, consistent use of [ShellCheck][shellcheck] is a much more robust way to find errors using static analysis, before your code is actually executed.
+
+Further topics of this document include techniques I do use regularly.
+~~~~
+
+### `-e` (`errexit`): Exit on Error
+
+`set -e` tells bash to exit immediately if a command returns a non-zero exit status.
+
+- **Pros:** catches unexpected failures right away instead of continuing with broken or missing state.
+- **Cons:** bash only sees exit codes, not intent.
+  Some commands return non-zero for normal, non-fatal outcomes (for example, `grep` returns `1` when it finds no matching lines).
+  To prevent unwanted exits, bash has a complex set of exceptions where `-e` is ignored:
+  - commands used as the condition of `if`, `while`, or `until`
+  - commands followed by `&&` or `||` (except the last command in the list)
+  - commands negated with `!`
+  - every command in a pipeline except the last (unless `pipefail` is also set)
+
+In addition, standalone arithmetic commands like `(( x++ ))` exit with a non-zero status when the expression evaluates to `0` (for example, when `x` starts at `0`), which terminates the script under `set -e`.
+
+When a command is allowed to fail under `set -e`, you can handle it explicitly with `|| true` or an `if` statement:
+
+```bash
+set -e
+grep -q "needle" haystack.txt || true    # -q: quiet, only set exit status
+```
+
+For a thorough breakdown of why `-e` behaves unexpectedly in edge cases, including how its behavior differs between bash versions, see [BashFAQ/105][bashfaq-105].
+
+### `-u` (`nounset`): Error on Unset Variables
+
+`set -u` treats references to unset variables as an error instead of expanding them to an empty string.
+
+```bash
+set -u
+output="report.txt"
+printf 'Saving to %s\n' "$ouput"
+# bash: ouput: unbound variable
+```
+
+- **Pros:** catches misspelled variable names and missing arguments immediately.
+- **Cons:** any intentionally optional variable must use a parameter expansion with a default value, such as `${var:-}` or `${1:-default}`, to avoid triggering an error.
+
+### `-o pipefail`: Fail on Any Pipeline Error
+
+Normally, the exit status of a pipeline is the exit status of its **last** command.
+With `set -o pipefail`, a pipeline's exit status is the exit status of the **last non-zero** command in the pipeline (or `0` if every command succeeded).
+
+```bash
+false | cat
+echo $?
+# 0
+
+set -o pipefail
+false | cat
+echo $?
+# 1
+```
+
+- **Pros:** prevents silent failures in earlier pipeline stages from being masked by a succeeding final stage.
+- **Cons:** a downstream command that stops reading early (such as `head` in `yes | head -n 1`) closes the pipe.
+  The upstream command then exits with a broken-pipe error (status `141`), making the whole pipeline report failure even though it worked as intended.
+
+Bash also records the exit status of every command in the most recent pipeline in the `PIPESTATUS` array, whether or not `pipefail` is set.
+This lets you see exactly which stage failed, and decide which failures matter, instead of relying on a single combined status.
+Copy the array right away, because the next command overwrites it:
+
+```bash
+false | true | false
+statuses=("${PIPESTATUS[@]}")
+declare -p statuses
+# declare -a statuses=([0]="1" [1]="0" [2]="1")
+```
+
+~~~~exercism/caution
+`set -euo pipefail` is helpful when you understand its rules, but it is not a replacement for explicit error handling.
+For critical steps, checking failures directly is often clearer and more predictable:
+
+```bash
+if ! cd "$target_dir"; then
+    printf 'Error: cannot enter %s\n' "$target_dir" >&2
+    exit 1
+fi
+```
+
+Run [ShellCheck][shellcheck] on your scripts, whether or not you use strict mode.
+It catches many subtle mistakes -- such as typos, missing quotes, and `set -e` pitfalls -- before you even execute the script.
+~~~~
+
+## Debugging with `-x` (`xtrace`)
+
+When a script produces surprising output, `set -x` helps you see what bash is doing.
 
 `set -x` prints each command and its arguments **after** variable and filename expansions, right before executing it.
 Each traced line starts with the value of `PS4` (which defaults to `+ `).
@@ -94,30 +199,7 @@ set +x
 
 Use **single quotes** around `PS4` so `$LINENO` is expanded each time a command is traced; double quotes would expand it once when `PS4` is assigned and repeat the same line number everywhere.
 
-### Print Input Lines with `-v` (`verbose`)
-
-`set -v` prints shell input lines **as they are read**, before any expansions happen.
-Unlike `-x`, it shows comments and the raw source text you wrote.
-
-```bash
-name="Alice"
-
-set -v
-# greet the user
-printf 'Hello, %s!\n' "$name"
-set +v
-```
-
-Output:
-
-```text
-# greet the user
-printf 'Hello, %s!\n' "$name"
-Hello, Alice!
-set +v
-```
-
-Wrapping only the suspicious section with `set -x` (or `set -vx`) and `set +x` (or `set +vx`) keeps the output focused instead of flooding your terminal.
+Wrapping only the suspicious section with `set -x` and `set +x` keeps the output focused instead of flooding your terminal.
 
 ## Disabling Globbing with `-f`
 
@@ -155,112 +237,19 @@ echo "replacement" >| notes.txt
 
 Many users put `set -o noclobber` in their shell startup file (`~/.bashrc`) as a safety net against accidental typos.
 
-## "Strict Mode": `-e`, `-u`, and `-o pipefail`
+## Others
 
-A very common line near the top of bash scripts is:
-
-```bash
-set -euo pipefail
-```
-
-This combination is widely known as [unofficial bash strict mode][strict-mode].
-Each option addresses a different class of silent failure, and each comes with tradeoffs.
-
-### `-e` (`errexit`): Exit on Error
-
-`set -e` tells bash to exit immediately if a command returns a non-zero exit status.
-
-- **Pros:** catches unexpected failures right away instead of continuing with broken or missing state.
-- **Cons:** bash only sees exit codes, not intent.
-  Some commands return non-zero for normal, non-fatal outcomes (for example, `grep` returns `1` when it finds no matching lines).
-  To prevent unwanted exits, bash has a complex set of exceptions where `-e` is ignored:
-  - commands used as the condition of `if`, `while`, or `until`
-  - commands followed by `&&` or `||` (except the last command in the list)
-  - commands negated with `!`
-  - every command in a pipeline except the last (unless `pipefail` is also set)
-
-In addition, standalone arithmetic commands like `(( x++ ))` exit with a non-zero status when the expression evaluates to `0` (for example, when `x` starts at `0`), which terminates the script under `set -e`.
-
-When a command is allowed to fail under `set -e`, you can handle it explicitly with `|| true` or an `if` statement:
-
-```bash
-set -e
-grep -q "needle" haystack.txt || true    # -q: quiet, only set exit status
-```
-
-For a thorough breakdown of why `-e` behaves unexpectedly in edge cases, see [BashFAQ/105][bashfaq-105].
-
-### `-u` (`nounset`): Error on Unset Variables
-
-`set -u` treats references to unset variables as an error instead of expanding them to an empty string.
-
-```bash
-set -u
-output="report.txt"
-printf 'Saving to %s\n' "$ouput"
-# bash: ouput: unbound variable
-```
-
-- **Pros:** catches misspelled variable names and missing arguments immediately.
-- **Cons:** any intentionally optional variable must use a parameter expansion with a default value, such as `${var:-}` or `${1:-default}`, to avoid triggering an error.
-
-### `-o pipefail`: Fail on Any Pipeline Error
-
-Normally, the exit status of a pipeline is the exit status of its **last** command.
-With `set -o pipefail`, a pipeline's exit status is the exit status of the **last non-zero** command in the pipeline (or `0` if every command succeeded).
-
-```bash
-false | cat
-echo $?
-# 0
-
-set -o pipefail
-false | cat
-echo $?
-# 1
-```
-
-- **Pros:** prevents silent failures in earlier pipeline stages from being masked by a succeeding final stage.
-- **Cons:** a downstream command that stops reading early (such as `head` in `yes | head -n 1`) closes the pipe.
-  The upstream command then exits with a broken-pipe error (status `141`), making the whole pipeline report failure even though it worked as intended.
-
-~~~~exercism/caution
-`set -euo pipefail` is helpful when you understand its rules, but it is not a replacement for explicit error handling.
-For critical steps, checking failures directly is often clearer and more predictable:
-
-```bash
-if ! cd "$target_dir"; then
-    printf 'Error: cannot enter %s\n' "$target_dir" >&2
-    exit 1
-fi
-```
-
-Consider also running [ShellCheck][shellcheck] on your scripts.
-It catches many subtle mistakes -- such as typos, missing quotes, and `set -e` pitfalls -- before you even execute the script.
-
-[shellcheck]: https://www.shellcheck.net
-~~~~
-
-## Interactive Line Editing: `emacs` and `vi`
-
-When you use bash interactively in a terminal, `set` controls how you edit the command line before pressing Enter:
-
-- `set -o emacs` (the default) enables Emacs-style shortcuts such as `Ctrl-a` (start of line), `Ctrl-e` (end of line), and `Ctrl-r` (reverse history search).
-- `set -o vi` enables modal vi-style editing.
-  Press `Esc` to enter command mode (navigate with `h`, `j`, `k`, and `l`, or search history with `/`), and press `i` to return to insert mode.
-
-Because these affect interactive typing, they belong in your interactive shell startup file (`~/.bashrc`) rather than inside scripts.
-
-## Other Popular Options
-
-Here are several other `set` options you might encounter:
+Here are some other `set` options you might encounter:
 
 | Short | Long (`-o`) | Purpose |
 | ----- | ----------- | ------- |
 | `-n` | `noexec` | Read commands and check for syntax errors without executing them (`bash -n script.sh`). |
 | `-a` | `allexport` | Automatically mark every created or modified variable for export to child processes; handy when loading a file of `KEY=value` settings (turn it off afterward with `set +a`). |
+| (none) | `emacs` | Interactive command-line editing with Emacs-style shortcuts such as `Ctrl-a` (start of line), `Ctrl-e` (end of line), and `Ctrl-r` (reverse history search); this is the default. |
+| (none) | `vi` | Interactive command-line editing with modal vi-style keys: press `Esc` for command mode (`h`, `j`, `k`, `l` to navigate, `/` to search history) and `i` to return to insert mode. |
 | (none) | `ignoreeof` | Prevent `Ctrl-D` (end of file) from accidentally closing an interactive shell. |
 | (none) | `posix` | Adjust bash behavior to match the POSIX standard where its defaults differ. |
+| `-v` | `verbose` | Print shell input lines as they are read, before any expansions; unlike `-x`, this shows comments and the raw source text (combine as `set -vx` to see both). |
 | `-E` | `errtrace` | Inherit error-handling traps inside shell functions and subshells (covered in the later `trap` concept). |
 | `-H` | `histexpand` | Enable `!`-style history expansion (on by default in interactive shells; turn off with `set +H` if literal `!` characters get in the way, such as echoing `"hello!"` inside double quotes). |
 
@@ -287,3 +276,4 @@ This is easy to miss if you have not seen it before, so `--` is usually the clea
 
 [strict-mode]: http://redsymbol.net/articles/unofficial-bash-strict-mode/
 [bashfaq-105]: https://mywiki.wooledge.org/BashFAQ/105
+[shellcheck]: https://www.shellcheck.net
