@@ -1,4 +1,4 @@
-name: Check generated tests
+name: Update generated tests
 
 on:
   workflow_dispatch:
@@ -7,22 +7,23 @@ on:
     - cron: '0 0 7,21 * *'
 
 jobs:
-  check:
-    runs-on: ubuntu-latest
+  Update:
+    if: github.repository_owner == 'exercism'
+    runs-on: ubuntu-26.04
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Checkout problem specs
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: exercism/problem-specifications
           ref: main
           path: problem-specifications
 
       - name: Set up Python
-        uses: actions/setup-python@v7.1.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.14'
 
@@ -30,17 +31,29 @@ jobs:
         run: |
           pip install jinja2
 
-      - name: Run check
-        id: run_check
+      - name: Run the generator
         run: |
           python bin/generate_tests --check --problem-specifications problem-specifications
 
-      - name: Open GitHub issue on failure
-        if: failure() && steps.run_check.outcome == 'failure'
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Set git author to GitHub Actions bot
         run: |
-          gh issue create \
-            --title "Generated test files are out of date" \
-            --body "The check command failed in workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+      - name: Create pull request if changes
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "🤖 Regenerate the test files"
+          committer: "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+          author: "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+          title: "🤖 Regenerate the test files"
+          body: |
+            This PR was generated automatically by a scheduled workflow.
+
+            It runs the test generator and updates them to the latest version of the problem specifications.
+
+            Please review and merge if everything looks good!
+          branch: regenerate_tests
+          add-paths: exercises/**
+          delete-branch: true
