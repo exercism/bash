@@ -33,7 +33,7 @@ jobs:
 
       - name: Run the generator
         run: |
-          python bin/generate_tests --check --problem-specifications problem-specifications
+          python bin/generate_tests --problem-specifications problem-specifications
 
       - name: Set git author to GitHub Actions bot
         run: |
