@@ -2,6 +2,7 @@
 {% for case in cases %}
 {{ case.test_function_start }}
     {% if loop.first %}# {% endif %}[[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    {%- if not case.expect_error %}
     expected=$(cat <<END
 {{ case.expected | join("\n") }}
 END
@@ -9,14 +10,10 @@ END
     run bash {{ solution }} {{ case.input.startVerse }} {{ case.input.endVerse }}
     assert_success
     assert_output "$expected"
-}
-{% endfor %}
-
-{%- for start, end in [(0, 12), (1, -1), (14, 12), (1, 13)] %}
-test_test_invalid_verse_{{ loop.index }}() { # @test
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run bash {{ solution }} {{ start }} {{ end }}
+    {%- else %}
+    run bash {{ solution }} {{ case.input.startVerse }} {{ case.input.endVerse }}
     assert_failure
     assert_output --partial "invalid"
+    {%- endif %}
 }
 {% endfor %}

@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-11-08T06:49:56+00:00
+# generated on 2026-12-22T21:05:05+00:00
 
 test_orange_and_orange_and_black() { # @test
     # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
@@ -73,22 +73,21 @@ test_ignore_extra_colors() { # @test
     assert_output "650 kiloohms"
 }
 
-
-test_invalid_first_color () { #@test
+test_invalid_first_color() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash resistor_color_trio.sh "foo" "white" "white"
     assert_failure
     assert_output    # there is _some_ output
 }
 
-test_invalid_second_color () { #@test
+test_invalid_second_color() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash resistor_color_trio.sh "white" "bar" "white"
     assert_failure
     assert_output    # there is _some_ output
 }
 
-test_invalid_third_color () { #@test
+test_invalid_third_color() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash resistor_color_trio.sh "white" "white" "baz"
     assert_failure

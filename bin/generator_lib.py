@@ -14,10 +14,15 @@ import jinja2
 
 def problem_spec_dir() -> pathlib.Path:
     """Detect and return the problem specs."""
-    cache_dir = os.getenv("XDG_CACHE_HOME", os.getenv("HOME") + "/.cache")
-    specs = pathlib.Path(cache_dir) / "exercism/configlet/problem-specifications"
-    if specs.exists():
-        return specs
+    cache_dirs = [
+        pathlib.Path(os.getenv("XDG_CACHE_HOME", os.getenv("HOME") + "/.cache")),
+        # configlet on macOS caches under ~/Library/Caches.
+        pathlib.Path.home() / "Library/Caches"
+    ]
+    for cache_dir in cache_dirs:
+        specs = pathlib.Path(cache_dir) / "exercism/configlet/problem-specifications"
+        if specs.exists():
+            return specs
     raise LookupError("Could not find problem specs")
 
 
@@ -28,7 +33,8 @@ def flatten_cases(cases: list[dict], included: list[str]) -> list[tuple[list[str
             for groups, child_case in flatten_cases(case_or_group["cases"], included):
                 yield ([case_or_group["description"]] + groups, child_case)
         else:
-            if case_or_group["uuid"] in included:
+            # Track specific cases may not have a UUID.
+            if "uuid" not in case_or_group or case_or_group["uuid"] in included:
                 yield ([], case_or_group)
 
 
@@ -60,18 +66,30 @@ def update_test_case(case: dict, groups: list[str]) -> None:
         case["given"] = next(iter(case["input"].values()))
 
 
+def raw_cases(specs: pathlib.Path, exercise: pathlib.Path) -> list[dict]:
+    """Return raw data for test cases."""
+    canonical_path = specs / "exercises" / exercise.name / "canonical-data.json"
+    with open(canonical_path, "r", encoding="utf-8") as f:
+        case_data = json.load(f)["cases"]
+
+    additional_path = exercise / ".meta" / "additional_tests.json"
+    if additional_path.exists():
+        with open(additional_path, "r", encoding="utf-8") as f:
+            case_data += json.load(f)
+
+    return case_data
+
+
 def get_cases(
     specs: pathlib.Path,
     exercise: pathlib.Path,
     update_func: collections.abc.Callable[[dict], None],
 ) -> list[dict]:
     """Return flattened, filtered cases with additional metadata attached."""
-    canonical_path = specs / "exercises" / exercise.name / "canonical-data.json"
-    with open(canonical_path, "r", encoding="utf-8") as f:
-        canonical = json.load(f)
+    case_data = raw_cases(specs, exercise)
 
     cases = []
-    for groups, case in flatten_cases(canonical["cases"], get_test_uuids(exercise)):
+    for groups, case in flatten_cases(case_data, get_test_uuids(exercise)):
         update_func(case, groups)
         cases.append(case)
     return cases
@@ -83,11 +101,7 @@ def get_grouped_cases(
     update_func: collections.abc.Callable[[dict], None],
 ) -> list[dict]:
     """Return filtered cases, in the original nested hierarchy, with additional metadata attached."""
-    canonical_path = specs / "exercises" / exercise.name / "canonical-data.json"
-    with open(canonical_path, "r", encoding="utf-8") as f:
-        canonical = json.load(f)
-
-    cases = canonical["cases"]
+    cases = raw_cases(exercise)
     for groups, case in flatten_cases(cases, get_test_uuids(exercise)):
         update_func(case, groups)
     return cases

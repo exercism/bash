@@ -2,29 +2,13 @@
 {% for case in cases %}
 {{ case.test_function_start }}
     {% if loop.first %}# {% endif %}[[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run bash {{ solution }} "{{ case.given | join('" "') }}"
+    run bash {{ solution }} {{ case.given | map("quote") | join(" ") }}
+    {%- if not case.expect_error %}
     assert_success
     assert_output "{{ case.expected.value }} {{ case.expected.unit }}"
+    {%- else %}
+    assert_failure
+    assert_output    # there is _some_ output
+    {%- endif %}
 }
 {% endfor %}
-
-test_invalid_first_color () { #@test
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run bash {{ solution }} "foo" "white" "white"
-    assert_failure
-    assert_output    # there is _some_ output
-}
-
-test_invalid_second_color () { #@test
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run bash {{ solution }} "white" "bar" "white"
-    assert_failure
-    assert_output    # there is _some_ output
-}
-
-test_invalid_third_color () { #@test
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run bash {{ solution }} "white" "white" "baz"
-    assert_failure
-    assert_output    # there is _some_ output
-}

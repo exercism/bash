@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-11-17T21:21:08+00:00
+# generated on 2026-12-22T21:05:05+00:00
 
 test_ay_is_added_to_words_that_start_with_vowels_word_beginning_with_a() { # @test
     # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
@@ -164,10 +164,6 @@ test_phrases_are_translated_a_whole_phrase() { # @test
     assert_success
     assert_output "ywhay oday idssquay enjoyay xraysay"
 }
-
-# bash-specific test: Focus the student's attention on the effects of 
-# word splitting and filename expansion:
-# https://www.gnu.org/software/bash/manual/bash.html#Shell-Expansions
 
 test_shell_globbing() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip

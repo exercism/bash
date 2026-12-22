@@ -12,15 +12,3 @@ declare -a lines
     assert_equal "${{ "{" }}#lines[@]}" {{ case.expected | length }}
 }
 {% endfor %}
-# bash-specific test: Focus the student's attention on the effects of 
-# word splitting and filename expansion:
-# https://www.gnu.org/software/bash/manual/bash.html#Shell-Expansions
-
-test_contains_shell_globbing_character() { $ @test
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run bash {{ solution }} "two * words"
-    assert_success
-    assert_line "two: 1"
-    assert_line "words: 1"
-    assert_equal "${{ "{" }}#lines[@]}" 2
-}

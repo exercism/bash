@@ -1,0 +1,18 @@
+[
+  {
+    "description": "yelling a filename expansion",
+    "property": "response",
+    "input": {
+      "heyBob": "*READ* !"
+    },
+    "expected": "Whoa, chill out!"
+  },
+  {
+    "description": "asking a filename expansion",
+    "property": "response",
+    "input": {
+      "heyBob": "bob???"
+    },
+    "expected": "Sure."
+  }
+]

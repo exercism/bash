@@ -7,24 +7,9 @@
     assert_output "{{ case.expected }}"
 }
 {% endfor %}
-# bash-specific tests
 test_no_input_is_silence() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash {{ solution }}
     assert_success
     assert_output "Fine. Be that way!"
-}
-
-test_yelling_a_filename_expansion() { # @test
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run bash {{ solution }} '*READ* !'
-    assert_success
-    assert_output "Whoa, chill out!"
-}
-
-test_asking_a_filename_expansion() { # @test
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run bash {{ solution }} 'bob???'
-    assert_success
-    assert_output "Sure."
 }

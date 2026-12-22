@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-11-16T03:45:11+00:00
+# generated on 2026-12-22T21:05:05+00:00
 
 test_empty_rna_sequence() { # @test
     # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
@@ -45,23 +45,23 @@ test_rna_complement() { # @test
     assert_output "UGCACCAGAAUU"
 }
 
-test_handles_invalid_character () { #@test
+test_handles_invalid_character_() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run bash rna_transcription.sh ACGTXCTTA
+    run bash rna_transcription.sh "ACGTXCTTA"
     assert_failure
     assert_output "Invalid nucleotide detected."
 }
 
-test_handles_completely_invalid_string () { #@test
+test_handles_completely_invalid_string_() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run bash rna_transcription.sh XXXX
+    run bash rna_transcription.sh "XXXX"
     assert_failure
     assert_output "Invalid nucleotide detected."
 }
 
-test_handles_partially_invalid_string () { #@test
+test_handles_partially_invalid_string_() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run bash rna_transcription.sh ACGTXCTTAA
+    run bash rna_transcription.sh "ACGTXCTTAA"
     assert_failure
     assert_output "Invalid nucleotide detected."
 }

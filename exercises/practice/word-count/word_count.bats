@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-11-17T21:37:57+00:00
+# generated on 2026-12-22T21:05:05+00:00
 
 declare -a lines
 
@@ -162,11 +162,7 @@ test_quotation_for_word_with_apostrophe() { # @test
     assert_equal "${#lines[@]}" 2
 }
 
-# bash-specific test: Focus the student's attention on the effects of 
-# word splitting and filename expansion:
-# https://www.gnu.org/software/bash/manual/bash.html#Shell-Expansions
-
-test_contains_shell_globbing_character() { $ @test
+test_contains_shell_globbing_character() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash word_count.sh "two * words"
     assert_success
