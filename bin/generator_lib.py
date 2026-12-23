@@ -72,7 +72,7 @@ def raw_cases(specs: pathlib.Path, exercise: pathlib.Path) -> list[dict]:
     with open(canonical_path, "r", encoding="utf-8") as f:
         case_data = json.load(f)["cases"]
 
-    additional_path = exercise / ".meta" / "additional_tests.json"
+    additional_path = exercise / ".meta" / "additional-test-cases.json"
     if additional_path.exists():
         with open(additional_path, "r", encoding="utf-8") as f:
             case_data += json.load(f)
