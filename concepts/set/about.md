@@ -41,11 +41,11 @@ To see what is currently turned on:
 
 ```bash
 echo "$-"
-# hB
+# hB    (your exact letters may vary; notice x is absent)
 
 set -x
 echo "$-"
-# + echo hxB
+# + echo hxB    (trace line from -x, covered below)
 # hxB
 set +x
 ```
@@ -76,7 +76,7 @@ I don't use the strict mode settings.
 
 In my opinion, consistent use of [ShellCheck][shellcheck] is a much more robust way to find errors using static analysis, before your code is actually executed.
 
-The rest of this document covers techniques I do use regularly.
+After the strict mode breakdown below, the rest of this document covers techniques I do use regularly.
 
 [shellcheck]: https://www.shellcheck.net
 ~~~~
@@ -94,7 +94,8 @@ The rest of this document covers techniques I do use regularly.
   - commands negated with `!`
   - every command in a pipeline except the last (unless `pipefail` is also set)
 
-In addition, standalone arithmetic commands like `(( x++ ))` exit with a non-zero status when the expression evaluates to `0` (for example, when `x` starts at `0`), which terminates the script under `set -e`.
+In addition, standalone arithmetic commands like `(( x++ ))` exit with a non-zero status when the expression evaluates to `0`, which terminates the script under `set -e`.
+This happens when `x` starts at `0`, because post-increment evaluates to the old value before incrementing.
 
 When a command is allowed to fail under `set -e`, you can handle it explicitly with `|| true` or an `if` statement:
 
@@ -136,10 +137,11 @@ echo $?
 ```
 
 - **Pros:** prevents silent failures in earlier pipeline stages from being masked by a succeeding final stage.
-- **Cons:** a downstream command that stops reading early (such as `head` in `yes | head -n 1`) closes the pipe.
+- **Cons:** a downstream command that stops reading early (such as `head -n 1` reading just one line from `yes`, which prints `y` forever) closes the pipe.
   The upstream command then exits with a broken-pipe error (status `141`), making the whole pipeline report failure even though it worked as intended.
 
-Bash also records the exit status of every command in the most recent pipeline in the `PIPESTATUS` array, whether or not `pipefail` is set.
+~~~~exercism/advanced
+Bash also records the exit status of every command in the most recent pipeline in the `PIPESTATUS` array (covered in the `Arrays` concept), whether or not `pipefail` is set.
 This lets you see exactly which stage failed, and decide which failures matter, instead of relying on a single combined status.
 Copy the array right away, because the next command overwrites it:
 
@@ -149,8 +151,10 @@ statuses=("${PIPESTATUS[@]}")
 declare -p statuses
 # declare -a statuses=([0]="1" [1]="0" [2]="1")
 ```
+~~~~
 
-~~~~exercism/caution
+### Explicit Error Handling and ShellCheck
+
 `set -euo pipefail` is helpful when you understand its rules, but it is not a replacement for explicit error handling.
 For critical steps, checking failures directly is often clearer and more predictable:
 
@@ -163,9 +167,6 @@ fi
 
 Run [ShellCheck][shellcheck] on your scripts, whether or not you use strict mode.
 It catches many subtle mistakes -- such as typos, missing quotes, and `set -e` pitfalls -- before you even execute the script.
-
-[shellcheck]: https://www.shellcheck.net
-~~~~
 
 ## Debugging with `-x` (`xtrace`)
 
@@ -197,7 +198,7 @@ You can customize `PS4` to include line numbers while tracing (continuing from t
 PS4='+ $LINENO: '
 set -x
 printf 'Hello, %s!\n' "$name"
-# + 4: printf 'Hello, %s!\n' Alice
+# + 4: printf 'Hello, %s!\n' Alice   (line number will vary)
 set +x
 ```
 
@@ -223,7 +224,8 @@ In most scripts, quoting variables and patterns (`"*.txt"`) already prevents glo
 
 ## Protecting Files with `-C`
 
-With `set -C` (`noclobber`), bash refuses to overwrite an existing regular file (special files like `/dev/null` are still allowed) with output redirection (`>`).
+With `set -C` (`noclobber`), bash refuses to overwrite an existing regular file with output redirection (`>`).
+Special files like `/dev/null` can still be written to.
 
 ```bash
 echo "important data" > notes.txt
@@ -269,7 +271,7 @@ echo "$2"
 # banana
 ```
 
-In general, arrays are preferable to manipulating positional parameters directly, since named arrays are easier to read and maintain.
+In general, arrays (covered in the `Arrays` concept) are preferable to manipulating positional parameters directly, since named arrays are easier to read and maintain.
 Still, `set --` can be handy for quick adjustments such as inserting a new value to become `$1` and shifting the existing arguments down:
 
 ```bash
@@ -282,3 +284,4 @@ This is easy to miss if you have not seen it before, so `--` is usually the clea
 
 [strict-mode]: http://redsymbol.net/articles/unofficial-bash-strict-mode/
 [bashfaq-105]: https://mywiki.wooledge.org/BashFAQ/105
+[shellcheck]: https://www.shellcheck.net
