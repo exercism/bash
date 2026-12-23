@@ -13,24 +13,3 @@
 {%- endif %}
 }
 {% endfor %}
-test_invalid_color () { #@test
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run bash {{ solution }} foo
-    assert_failure
-    assert_output --partial "invalid color"
-}
-
-test_one_valid_color_and_one_invalid_color () { #@test
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run bash {{ solution }} blue foo
-    assert_failure
-    assert_output --partial "invalid color"
-}
-
-test_one_invalid_color_and_one_valid_color () { #@test
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run bash {{ solution }} foo blue
-    assert_failure
-    assert_output --partial "invalid color"
-}
-

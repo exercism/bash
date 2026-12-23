@@ -1,0 +1,32 @@
+[
+  {
+    "description": "invalid first color",
+    "property": "label",
+    "input": {
+      "colors": ["foo", "white", "white"]
+    },
+    "expected": {
+      "error": "invalid color"
+    }
+  },
+  {
+    "description": "invalid second color",
+    "property": "label",
+    "input": {
+      "colors": ["white", "bar", "white"]
+    },
+    "expected": {
+      "error": "invalid color"
+    }
+  },
+  {
+    "description": "invalid third color",
+    "property": "label",
+    "input": {
+      "colors": ["white", "white", "baz"]
+    },
+    "expected": {
+      "error": "invalid color"
+    }
+  }
+]

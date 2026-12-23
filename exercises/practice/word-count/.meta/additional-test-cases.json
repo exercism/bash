@@ -1,0 +1,13 @@
+[
+  {
+    "description": "contains shell globbing character",
+    "property": "countWords",
+    "input": {
+      "sentence": "two * words"
+    },
+    "expected": {
+      "two": 1,
+      "words": 1
+    }
+  }
+]

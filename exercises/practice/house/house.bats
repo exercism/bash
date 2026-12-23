@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-11-06T16:26:10+00:00
+# generated on 2026-12-22T21:05:05+00:00
 
 test_verse_one_the_house_that_jack_built() { # @test
     # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
@@ -172,28 +172,28 @@ END
     assert_output "$expected"
 }
 
-test_test_invalid_verse_1() { # @test
+test_start_verse_0_is_invalid() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash house.sh 0 12
     assert_failure
     assert_output --partial "invalid"
 }
 
-test_test_invalid_verse_2() { # @test
+test_end_verse_1_is_invalid() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash house.sh 1 -1
     assert_failure
     assert_output --partial "invalid"
 }
 
-test_test_invalid_verse_3() { # @test
+test_start_verse_14_is_invalid() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash house.sh 14 12
     assert_failure
     assert_output --partial "invalid"
 }
 
-test_test_invalid_verse_4() { # @test
+test_end_verse_13_is_invalid() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash house.sh 1 13
     assert_failure

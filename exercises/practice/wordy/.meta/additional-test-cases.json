@@ -1,0 +1,20 @@
+[
+  {
+    "description": "strict left to right, ignores typical order of operations",
+    "property": "answer",
+    "input": {
+      "question": "What is 2 plus 3 multiplied by 4?"
+    },
+    "expected": 20
+  },
+  {
+    "description": "reject problem with no operands",
+    "property": "answer",
+    "input": {
+      "question": "What is plus?"
+    },
+    "expected": {
+      "error": "syntax error"
+    }
+  }
+]

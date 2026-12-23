@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-11-08T06:49:56+00:00
+# generated on 2026-12-22T21:05:05+00:00
 
 test_brown_and_black() { # @test
     # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
@@ -52,21 +52,21 @@ test_black_and_brown_one_digit() { # @test
     assert_output "1"
 }
 
-test_invalid_color () { #@test
+test_invalid_color() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash resistor_color_duo.sh foo
     assert_failure
     assert_output --partial "invalid color"
 }
 
-test_one_valid_color_and_one_invalid_color () { #@test
+test_one_valid_color_and_one_invalid_color() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash resistor_color_duo.sh blue foo
     assert_failure
     assert_output --partial "invalid color"
 }
 
-test_one_invalid_color_and_one_valid_color () { #@test
+test_one_invalid_color_and_one_valid_color() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash resistor_color_duo.sh foo blue
     assert_failure

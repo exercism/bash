@@ -1,0 +1,46 @@
+[
+  {
+    "description": "start verse 0 is invalid",
+    "property": "recite",
+    "input": {
+      "startVerse": 0,
+      "endVerse": 12
+    },
+    "expected": {
+      "error": "invalid verse numbers"
+    }
+  },
+  {
+    "description": "end verse -1 is invalid",
+    "property": "recite",
+    "input": {
+      "startVerse": 1,
+      "endVerse": -1
+    },
+    "expected": {
+      "error": "invalid verse numbers"
+    }
+  },
+  {
+    "description": "start verse 14 is invalid",
+    "property": "recite",
+    "input": {
+      "startVerse": 14,
+      "endVerse": 12
+    },
+    "expected": {
+      "error": "invalid verse numbers"
+    }
+  },
+  {
+    "description": "end verse 13 is invalid",
+    "property": "recite",
+    "input": {
+      "startVerse": 1,
+      "endVerse": 13
+    },
+    "expected": {
+      "error": "invalid verse numbers"
+    }
+  }
+]

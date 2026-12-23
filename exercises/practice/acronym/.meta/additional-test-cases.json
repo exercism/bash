@@ -1,0 +1,10 @@
+[
+  {
+    "description": "contains shell globbing character",
+    "property": "abbreviate",
+    "input": {
+      "phrase": "Two * Words"
+    },
+    "expected": "TW"
+  }
+]

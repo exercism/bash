@@ -1,0 +1,10 @@
+[
+  {
+    "description": "avoid globbing",
+    "property": "reverse",
+    "input": {
+      "value": " a *  b"
+    },
+    "expected": "b  * a "
+  }
+]

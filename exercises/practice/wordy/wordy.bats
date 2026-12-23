@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-11-17T21:37:57+00:00
+# generated on 2026-12-22T21:05:05+00:00
 
 declare output
 
@@ -194,14 +194,10 @@ test_reject_prefix_notation() { # @test
     assert_output "syntax error"
 }
 
-
-# Track specific tests
-
 test_strict_left_to_right_ignores_typical_order_of_operations() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash wordy.sh "What is 2 plus 3 multiplied by 4?"
     assert_success
-    [[ $output != "14" ]]
     assert_output "20"
 }
 

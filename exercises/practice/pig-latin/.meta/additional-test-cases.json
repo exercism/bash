@@ -1,0 +1,10 @@
+[
+  {
+    "description": "shell globbing",
+    "property": "translate",
+    "input": {
+      "phrase": "\"pig*\""
+    },
+    "expected": "ig*pay"
+  }
+]

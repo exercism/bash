@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-11-06T16:21:37+00:00
+# generated on 2026-12-22T21:05:04+00:00
 
 test_asking_a_question() { # @test
     # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
@@ -185,24 +185,23 @@ test_non_question_ending_with_whitespace() { # @test
     assert_output "Whatever."
 }
 
-# bash-specific tests
-test_no_input_is_silence() { # @test
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run bash bob.sh
-    assert_success
-    assert_output "Fine. Be that way!"
-}
-
 test_yelling_a_filename_expansion() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run bash bob.sh '*READ* !'
+    run bash bob.sh $'*READ* !'
     assert_success
     assert_output "Whoa, chill out!"
 }
 
 test_asking_a_filename_expansion() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run bash bob.sh 'bob???'
+    run bash bob.sh $'bob???'
     assert_success
     assert_output "Sure."
+}
+
+test_no_input_is_silence() { # @test
+    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    run bash bob.sh
+    assert_success
+    assert_output "Fine. Be that way!"
 }
