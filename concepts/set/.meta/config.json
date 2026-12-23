@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Control bash shell behavior for debugging, globbing, file safety, interactive editing, and strict mode using the set builtin."
+}
