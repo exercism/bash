@@ -151,6 +151,18 @@ In addition, `[[` provides
 [[ $name == A* ]]         # pattern: starts with "A"
 ```
 
+You can combine quoted and unquoted segments in the same pattern.
+In `*"$part"*`, the unquoted `*` characters act as wildcards, while the quoted `"$part"` is matched literally even if it contains characters like `*` or `?`:
+
+```bash
+name="Alice"
+part="e"
+[[ $name == *"$part"* ]]    # true: "Alice" contains an "e"
+
+part="?"
+[[ $name == *"$part" ]]     # false: "Alice" does not end with a question mark
+```
+
 It is widely held that these special features offer so much benefit that `[[` should be used exclusively.
 (For example, the [Google Shell Style Guide][goog-test].)
 
