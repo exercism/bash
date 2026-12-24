@@ -2,7 +2,7 @@
 
 ## General
 
-- Use a `case "$command" in ... esac` statement after saving and shifting off the subcommand (`$1`).
+- Use a `case "$command" in ... esac` statement after processing the subcommand (`$1`).
 - Remember that `set` uses `-` to turn an option **on** and `+` to turn it **off**.
 - See [The Set Builtin][set-builtin] in the GNU Bash Reference Manual for details on every option.
 
