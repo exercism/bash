@@ -8,3 +8,6 @@
 *.jpg binary
 *.jpeg binary
 *.png binary
+
+# Generated files
+exercises/*/*/bats-extra.bash linguist-generated
