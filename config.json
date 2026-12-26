@@ -240,6 +240,18 @@
           "heredocs"
         ],
         "status": "beta"
+      },
+      {
+        "slug": "stage-manager",
+        "name": "Stage Manager",
+        "uuid": "948ddf43-ab1e-4e94-8147-2b75cfd58747",
+        "concepts": [
+          "environment"
+        ],
+        "prerequisites": [
+          "io-continued"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
