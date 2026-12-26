@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Environment",
+    "description": "Environment in the manual"
+  },
+  {
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Command-Execution-Environment",
+    "description": "Command Execution Environment in the manual"
+  },
+  {
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bash-Variables",
+    "description": "Variables that bash sets or uses"
+  },
+  {
+    "url": "https://mywiki.wooledge.org/Environment",
+    "description": "The environment (Wooledge wiki)"
+  },
+  {
+    "url": "https://mywiki.wooledge.org/SubShell",
+    "description": "Subshells and child processes (Wooledge wiki)"
+  },
+  {
+    "url": "https://mywiki.wooledge.org/BashFAQ/060",
+    "description": "Why a script cannot change its parent shell (BashFAQ)"
+  }
+]

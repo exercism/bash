@@ -1597,6 +1597,11 @@
       "uuid": "293ecca6-2e6e-4b6b-b477-270100a5305b",
       "slug": "io-continued",
       "name": "I/O Continued"
+    },
+    {
+      "uuid": "6d36da16-72ae-4a9b-853c-28000e333e9f",
+      "slug": "environment",
+      "name": "The Environment"
     }
   ],
   "key_features": [

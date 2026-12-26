@@ -23,6 +23,7 @@ Functions ||--|| "More about Arrays" : ""
 Redirection ||--|| "Here Documents" : ""
 "Here Documents" ||--|| "I/O Continued" : ""
 Functions ||--|| "I/O Continued" : ""
+"I/O Continued" ||--|| "The Environment" : ""
 Functions ||--|| "Option Parsing with getopts" : ""
 "Here Documents" ||--|| "Option Parsing with getopts" : ""
 "Option Parsing with getopts" ||--|| "set and Strict Mode" : ""
@@ -161,16 +162,15 @@ Functions ||--|| "Option Parsing with getopts" : ""
     - default values (`:-`, `:=`, `:?`, `:+`, and without the colon)
     - changing case (`^`, `^^`, `,`, `,,`)
 
-## More Concepts to Add
+18. The Environment
 
-- the environment
-    - shell variables vs environment variables (what the environment is and when it is used)
-    - one-way parent-to-child inheritance (child processes receive a copy; contrast with `source`)
-    - exporting and inspecting: `export`, `export -n`, `unset`, `env`, `printenv`, `declare -x`
-    - per-command environment assignments (`VAR=value cmd`) and passing data without quoting gymnastics (for example, `awk` `ENVIRON`)
-    - common environment variables (`PATH`, `HOME`, `PWD`, `IFS`, `LC_*`/`LANG`) and why to avoid ALLCAPS for user variables
-    - `env -i` / `env -u` and `set -a` (`allexport`) for loading `KEY=value` files
-    - subshells (inherit shell + environment variables) vs external commands (environment variables only)
+    - shell variables and environment variables, `export`, `unset`
+    - one-way inheritance, and `source`
+    - subshells compared with child processes
+    - per-command assignments
+    - `env`, `printenv`, common variables such as `PATH`
+
+## More Concepts to Add
 
 - script-level concepts (third branch, starting from Functions and Option Parsing with getopts)
 
