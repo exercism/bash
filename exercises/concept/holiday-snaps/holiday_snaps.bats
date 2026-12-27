@@ -68,6 +68,13 @@ test_tidy_changes_jpeg_only_at_the_end() { # @test
     assert_output "my.jpeg.notes.txt"
 }
 
+# bats test_tags=task:2
+test_tidy_keeps_glob_characters() { # @test
+    run bash holiday_snaps.sh tidy "HOLIDAY *"
+    assert_success
+    assert_output "holiday_*"
+}
+
 # Task 3: Find when a photo was taken
 
 # bats test_tags=task:3
@@ -94,6 +101,20 @@ test_taken_reports_a_date_that_is_too_short() { # @test
 # bats test_tags=task:3
 test_taken_reports_a_date_that_is_too_long() { # @test
     run bash holiday_snaps.sh taken IMG_202507140930_0042.jpg
+    assert_success
+    assert_output "unknown date"
+}
+
+# bats test_tags=task:3
+test_taken_reports_a_date_one_character_short() { # @test
+    run bash holiday_snaps.sh taken IMG_2025714_0042.jpg
+    assert_success
+    assert_output "unknown date"
+}
+
+# bats test_tags=task:3
+test_taken_reports_a_date_one_character_long() { # @test
+    run bash holiday_snaps.sh taken IMG_202507140_0042.jpg
     assert_success
     assert_output "unknown date"
 }
@@ -135,6 +156,13 @@ test_caption_with_only_a_year() { # @test
     assert_output "Unknown place (2025)"
 }
 
+# bats test_tags=task:4
+test_caption_keeps_repeated_spaces_and_glob_characters() { # @test
+    run bash holiday_snaps.sh caption "me  and *"
+    assert_success
+    assert_output "Me  and *"
+}
+
 # Task 5: Remove a tag
 
 # bats test_tags=task:5
@@ -169,6 +197,13 @@ test_untag_leaves_a_tag_that_is_not_at_the_start() { # @test
     assert_output "a copy of pier.jpg"
 }
 
+# bats test_tags=task:5
+test_untag_keeps_repeated_spaces_and_glob_characters() { # @test
+    run bash holiday_snaps.sh untag "copy of " "copy of me  and *.jpg"
+    assert_success
+    assert_output "me  and *.jpg"
+}
+
 # Task 6: Put a photo in an album
 
 # bats test_tags=task:6
@@ -190,4 +225,11 @@ test_store_fails_without_any_arguments() { # @test
     run bash holiday_snaps.sh store
     assert_failure
     assert_output --partial "missing album name"
+}
+
+# bats test_tags=task:6
+test_store_keeps_repeated_spaces_and_glob_characters() { # @test
+    run bash holiday_snaps.sh store "me  and *" "us  and *.jpg"
+    assert_success
+    assert_output "me  and */us  and *.jpg"
 }

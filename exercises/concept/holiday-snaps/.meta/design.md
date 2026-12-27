@@ -20,6 +20,7 @@ The goal of this exercise is to introduce parameter expansion.
 - The forms without a colon, such as `${name-word}`.
 - Negative offsets in substring expansion.
 - Using `&` in a replacement.
+- Changing a whole value to uppercase with `^^`, or its first character to lowercase with `,`.
 
 ## Concepts
 

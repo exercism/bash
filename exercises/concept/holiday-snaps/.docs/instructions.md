@@ -97,7 +97,7 @@ $ bash holiday_snaps.sh store "summer trip" "beach day.jpg"
 summer trip/beach day.jpg
 
 $ bash holiday_snaps.sh store "" beach.jpg
-holiday_snaps.sh: line 41: 1: missing album name
+...: missing album name
 ```
 
 The exact text before the message depends on how you write your script.

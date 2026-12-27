@@ -31,6 +31,8 @@
 
 ## 5. Remove a tag
 
+- Remove the tag as a prefix of the file name.
+  When the pattern does not match at the start, the value is left unchanged.
 - Characters in a pattern that comes from a variable act as wildcards, unless the variable is quoted.
 
 ## 6. Put a photo in an album
