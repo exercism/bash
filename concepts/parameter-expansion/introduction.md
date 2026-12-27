@@ -3,7 +3,7 @@
 You have a variable holding `/home/alice/report.txt`, and you only want `report.txt`.
 Or you want to swap `.txt` for `.bak`, or use a default value when a script is given no argument.
 You could reach for another program, but bash can do all of this itself, while it expands the variable.
-You met a few of these in [Variables][variables]; here is the full set you will use most.
+You met a few of these in [Variables][variables]; here are the ones you will use most.
 
 _Parameter expansion_ is what happens when bash replaces `$name` with a value.
 Written with braces, `${name...}`, it can also change the value on the way out.
@@ -57,7 +57,7 @@ echo "${word:5}"               # => fgh
 ```
 
 A negative offset counts from the end of the value.
-If the value is shorter than the offset asks for, the result is empty.
+Whether the offset is positive or negative, if it reaches beyond the value, the result is empty.
 Put a space before the minus sign, because `:-` means something else, as we will see below.
 
 ```bash
@@ -98,6 +98,16 @@ word="banana"
 echo "${word#na}"              # => banana
 echo "${word%na}"              # => bana
 ```
+
+You can use these to get the directory or the extension from a path.
+
+```bash
+path="/home/alice/report.txt"
+echo "${path%/*}"              # => /home/alice
+echo "${path##*.}"             # => txt
+```
+
+If the value has no `/`, or no `.`, the pattern does not match, and you get the whole value back.
 
 A common use is to split a value at a separator.
 
