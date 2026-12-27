@@ -200,7 +200,20 @@ max_tries=5
 
 Inside a function, `local -r` makes a variable that is both local and read-only.
 `readonly` does not make a local variable: it acts on the nearest variable with that name, which may be a local variable of a caller.
-Use `declare -gr` to be sure of making a global read-only variable.
+`declare` options can be combined: use `declare -gr` to make a global read-only variable.
+
+```bash
+set_limit() { declare -gr limit=10; }
+
+demo() {
+    local limit=3
+    set_limit
+    echo "inside demo: $limit"
+}
+
+demo                           # => inside demo: 3
+echo "outside: $limit"         # => outside: 10
+```
 
 ~~~~exercism/caution
 A function cannot declare a local variable with the same name as a global read-only variable.
