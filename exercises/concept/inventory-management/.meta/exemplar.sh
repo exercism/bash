@@ -21,7 +21,7 @@ case ${subcommand} in
         for ((i = 0; i < ${#pairs[@]}; i += 2)); do
             inventory[${pairs[i]}]=${pairs[i + 1]}
         done
-        if [[ -v inventory[$item] ]]; then
+        if [[ -v 'inventory[$item]' ]]; then
             printf 'found: %s\n' "${inventory[$item]}"
         else
             echo "missing"

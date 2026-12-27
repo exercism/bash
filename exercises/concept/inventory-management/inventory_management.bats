@@ -62,6 +62,13 @@ test_check_item_handles_keys_and_values_with_spaces_and_glob_characters() { # @t
 }
 
 # bats test_tags=task:2
+test_check_item_reports_missing_for_absent_glob_character_key() { # @test
+    run bash inventory_management.sh check_item "*" "gem" 3 "log" 2
+    assert_success
+    assert_output "missing"
+}
+
+# bats test_tags=task:2
 test_check_item_on_empty_initial_inventory_reports_missing() { # @test
     run bash inventory_management.sh check_item "gem"
     assert_success

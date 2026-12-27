@@ -43,14 +43,14 @@ The declaration and initialization can happen in one line.
 declare -A mymap=([first]=foo [second]=bar [third]=baz)
 ```
 
-In recent Bash versions, the initialization can use a `(key value key value ...)` list.
+In bash 5.1 and later, the initialization can use a `(key value key value ...)` list.
 
 ```bash
 declare -A mymap=(first foo second bar third baz)
 ```
 
 ~~~~exercism/caution
-This `(key value ...)` syntax requires separate words in the compound assignment, so expanding another array directly does **not** work as expected in Bash 5.3+:
+This `(key value ...)` syntax requires separate words in the compound assignment, so expanding another array directly does **not** work as expected:
 
 ```bash
 kv=(first foo second bar)
@@ -75,12 +75,23 @@ The usual parameter expansion syntax (the `$`) is required.
 Use the `-v` test, similar to [numerically-indexed arrays][arrays]:
 
 ```bash
-if [[ -v mymap[$key] ]]; then
+if [[ -v 'mymap[$key]' ]]; then
     echo "$key is in the map"
 fi
 ```
 
 This distinguishes a missing key from a key whose value is an empty string.
+
+~~~~exercism/caution
+Keep the single quotes, so that `-v` receives the literal text `mymap[$key]` and expands `$key` itself.
+Without them, bash versions before 5.2 give wrong answers for keys such as `*` or `a]b`, and will run a command substitution found in a key.
+~~~~
+
+~~~~exercism/advanced
+Checking for a key this way needs bash version 4.3 or later.
+Bash 4.2 gives no error, but reports every key as missing.
+The bash that comes with macOS is older.
+~~~~
 
 ## Assigning to an Associative Array
 

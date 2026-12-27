@@ -14,7 +14,8 @@
 
 ## 2. Check an item in the inventory
 
-- Use `[[ -v array[$key] ]]` to check whether a key exists in the associative array, even when its value is an empty string.
+- Use `[[ -v 'array[$key]' ]]` to check whether a key exists in the associative array, even when its value is an empty string.
+  The single quotes keep the check correct for keys containing special characters.
 - Access the value for a key with `${array[$key]}`.
 - See the [GNU Bash Manual on Bash Conditional Expressions][bash-cond].
 

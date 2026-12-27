@@ -7,7 +7,7 @@ The goal of this exercise is to introduce Bash associative arrays: declaring the
 ## Learning objectives
 
 - Declare an associative array with `declare -A` and populate it with key-value pairs.
-- Access a value by key (`${map[$key]}`) and distinguish missing keys from empty-string values using `[[ -v map[$key] ]]`.
+- Access a value by key (`${map[$key]}`) and distinguish missing keys from empty-string values using `[[ -v 'map[$key]' ]]`.
 - Add or update an entry (`map[$key]="$value"`).
 - Remove an entry safely with `unset 'map[$key]'`, including keys with spaces or glob characters.
 - Count entries with `"${#map[@]}"` and iterate over keys and values with `"${!map[@]}"`.
