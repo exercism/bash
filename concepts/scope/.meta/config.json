@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Control where bash variables can be seen and changed, with local variables, dynamic scoping and declare."
+}
