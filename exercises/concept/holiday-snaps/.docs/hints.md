@@ -14,6 +14,7 @@
 ## 2. Tidy up a file name
 
 - Make the changes one step at a time, saving the result in a variable.
+- There are expansions that change the case of letters: one symbol changes only the first letter, and a doubled symbol changes them all.
 - Search and replace can change every match, or only a match at the end of the value.
 - Think about which change to make first, given that the extension may be in uppercase.
 

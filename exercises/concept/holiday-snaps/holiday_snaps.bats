@@ -69,6 +69,13 @@ test_tidy_changes_jpeg_only_at_the_end() { # @test
 }
 
 # bats test_tags=task:2
+test_tidy_leaves_jpeg_without_a_dot() { # @test
+    run bash holiday_snaps.sh tidy "My Jpeg"
+    assert_success
+    assert_output "my_jpeg"
+}
+
+# bats test_tags=task:2
 test_tidy_keeps_glob_characters() { # @test
     run bash holiday_snaps.sh tidy "HOLIDAY *"
     assert_success
