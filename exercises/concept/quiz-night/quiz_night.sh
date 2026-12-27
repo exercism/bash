@@ -29,11 +29,11 @@ crown() {
 }
 
 set_rounds() {
-    # "$1" is the number of rounds. Assign it to the global variable: rounds.
+    # "$1" is the number of rounds. Assign it to the global, read-only variable: rounds.
     :
 }
 
 practice() {
-    # "$@" is the command to run.
+    # "$@" is the command to run. Forget any changes it makes to variables.
     :
 }

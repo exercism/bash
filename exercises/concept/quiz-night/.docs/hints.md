@@ -13,7 +13,7 @@
 ## 2. Read a score card
 
 - The caller has already declared the variables, so think about what `local` would do here.
-- Parameter expansion can remove the part of a string before or after a colon.
+- [Parameter expansion][param-exp] can remove the part of a string before or after a colon.
 
 ## 3. Cheer for a team
 
@@ -37,3 +37,4 @@
 
 [functions]: https://www.gnu.org/software/bash/manual/bash.html#Shell-Functions
 [builtins]: https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins
+[param-exp]: https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameter-Expansion
