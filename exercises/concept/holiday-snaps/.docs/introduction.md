@@ -5,6 +5,7 @@
 You have a variable holding `/home/alice/report.txt`, and you only want `report.txt`.
 Or you want to swap `.txt` for `.bak`, or use a default value when a script is given no argument.
 You could reach for another program, but bash can do all of this itself, while it expands the variable.
+You met a few of these in [Variables][variables]; here is the full set you will use most.
 
 _Parameter expansion_ is what happens when bash replaces `$name` with a value.
 Written with braces, `${name...}`, it can also change the value on the way out.
@@ -24,6 +25,7 @@ Most of these forms also work on positional parameters, such as `${1%.txt}`.
 ### Length
 
 `${#name}` is the number of characters in the value.
+This is different from `$#`, the number of arguments.
 
 ```bash
 word="hello"
@@ -61,6 +63,7 @@ If the value is shorter than the offset asks for, the result is empty.
 Put a space before the minus sign, because `:-` means something else, as we will see below.
 
 ```bash
+word="abcdefgh"
 echo "${word: -3}"             # => fgh
 echo "${word: -3:2}"           # => fg
 ```
@@ -129,6 +132,7 @@ echo "${letters/X*/-}"         # => a-
 Without a replacement, the matches are removed.
 
 ```bash
+text="one two two"
 echo "${text// /}"             # => onetwotwo
 ```
 
@@ -141,7 +145,8 @@ echo "${word/%na/NA}"          # => banaNA
 ```
 
 To match a `/`, put a backslash before it.
-A backslash also makes `*` or `?` match literally, as well as a `#` or `%` at the start of the pattern.
+A backslash also makes `*` or `?` match literally.
+In search and replace, write `\#` or `\%` to match a literal `#` or `%` at the start of a pattern.
 
 ```bash
 date="2025/01/31"
@@ -189,12 +194,13 @@ echo "[${line##"$stars"}]"     # => [ title]
 ### Default Values
 
 These expansions deal with a variable that might not have a value.
+A variable is _unset_ if it was never given a value, and _empty_ if its value is the empty string, as in `name=""`.
 
 | Expansion | If `name` is unset or empty |
 | --- | --- |
 | `${name:-word}` | expands to `word` |
 | `${name:=word}` | assigns `word` to `name`, then expands to it |
-| `${name:?message}` | prints `message` as an error |
+| `${name:?message}` | prints `message` as an error and stops the script |
 
 ```bash
 colour=""
@@ -255,10 +261,8 @@ echo "${shout,}"               # => hELLO
 echo "${shout,,}"              # => hello
 ```
 
-~~~~exercism/advanced
 Changing case needs bash version 4.0 or later.
 The bash that comes with macOS is older.
-~~~~
 
 ### One Expansion at a Time
 
@@ -274,6 +278,7 @@ echo "$stem"                   # => report
 
 The bash manual describes these and more in [Shell Parameter Expansion][param-exp].
 
+[variables]: https://exercism.org/tracks/bash/concepts/variables
 [glob]: https://exercism.org/tracks/bash/concepts/quoting#h-filename-expansion
 [conditionals]: https://exercism.org/tracks/bash/concepts/conditionals
 [param-exp]: https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameter-Expansion
