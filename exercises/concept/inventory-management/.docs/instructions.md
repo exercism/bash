@@ -11,6 +11,9 @@ The first argument names the operation to perform, and the remaining arguments a
 In each task, the inventory's initial entries are passed as alternating `item` and `value` pairs.
 The starter code in `inventory_management.sh` already handles the `case` dispatch and extracts the task-specific arguments for you.
 
+This exercise needs bash 4.3 or later.
+The bash that comes with macOS is older.
+
 ## 1. Create an inventory and count its items
 
 Given alternating `item` and `value` arguments, populate an associative array `inventory` and print the number of distinct items it contains.
