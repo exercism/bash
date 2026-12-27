@@ -213,7 +213,7 @@
         "prerequisites": [
           "getopts"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "museum-audit",
