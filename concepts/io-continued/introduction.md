@@ -35,7 +35,7 @@ You may also see the older backtick form, `` `command` ``.
 Prefer `$(command)`: it is easier to read and much easier to nest.
 
 Remember to [quote][quoting] a command substitution unless you want word splitting and filename expansion applied to the result.
-The exception is a plain assignment such as `today=$(date)`: neither happens there.
+The exception is a plain assignment such as `today=$(date)`; neither happens there, so quoting is optional.
 
 ~~~~exercism/note
 The Bash Reference Manual, section 3.4 [Shell Parameters][parameters], says of assigned values:
@@ -103,7 +103,7 @@ fi
 When you declare a `local` variable and assign it in one step, the exit status is that of `local`, which hides the status of the command.
 
 ```bash
-f() {
+my_function() {
     local first=$(false)
     echo "$?"                  # => 0
 
@@ -124,9 +124,8 @@ See [ShellCheck SC2155][sc2155], a warning from the ShellCheck linting tool.
 Command substitution captures only standard output.
 Error messages still go to the terminal.
 
-This function writes one line to each stream:
-
 ```bash
+# This function writes one line to each stream
 noisy() { echo "result"; echo "warning" >&2; }
 
 output=$(noisy)                # "warning" appears on the terminal
@@ -190,10 +189,10 @@ To compare the output of two commands, you could write each to a temporary file,
 Process substitution does this without the files.
 
 The syntax `<(command)` runs the command and is replaced by a filename.
+There must be no space between `<` and `(`.
 Reading from that file gives you the command's output.
 
 ```bash
-# the files hold the same fruit in a different order, plus one change
 printf '%s\n' cherry apple banana > old.txt
 printf '%s\n' banana apple damson > new.txt
 
@@ -217,11 +216,9 @@ The exact name depends on your system.
 echo <(true)                   # => /dev/fd/63
 ```
 
-There must be no space between `<` and `(`.
-
 ### Feeding a Loop
 
-By default, each command in a pipeline runs in a subshell, so variables set in a `while` loop at the end of a pipeline are lost.
+By default, each command in a pipeline runs in a subshell, so variables set in a `while` loop do not show up outside the pipeline.
 
 ```bash
 count=0
@@ -231,7 +228,8 @@ done
 echo "$count"                  # => 0
 ```
 
-With process substitution, the loop runs in the current shell.
+Redirection, with process substitution, allows you to eliminate that pipeline.
+This way the loop runs in the current shell.
 
 ```bash
 count=0
@@ -285,7 +283,7 @@ while IFS= read -r -d '' -n 1 char; do
 done < <(printf '%s' "$text")
 ```
 
-Here `printf` matters: `done <<< "$text"` would add a newline, and the loop would run a fifth time.
+Using a here string `<<< "$text"` instead of `printf` would add a newline, and the loop would run a fifth time.
 
 The `for` loop lets you use the position of each character, and look at neighbouring characters.
 The `while` loop can also read the output of a command directly, without first storing it in a variable.
@@ -306,12 +304,8 @@ printf '%s\n' 'INFO start' 'ERROR disk full' 'INFO done' |
     tee >(grep 'ERROR' > errors.log) > full.log
 ```
 
-Once both commands have finished, `full.log` contains all three lines, and `errors.log` contains the following.
+Once both commands have finished, `full.log` contains all three lines, and `errors.log` contains the error lines.
 (`grep` may finish slightly after `tee`, because a `>(command)` might still be working when the next line of your script runs.)
-
-```plaintext
-ERROR disk full
-```
 ~~~~
 
 ### Things to Watch For
