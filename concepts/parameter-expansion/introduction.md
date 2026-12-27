@@ -144,7 +144,7 @@ echo "${word/%na/NA}"          # => banaNA
 
 To match a `/`, put a backslash before it.
 A backslash also makes `*` or `?` match literally.
-At the start of a pattern, it does the same for `#` or `%`.
+In search and replace, write `\#` or `\%` to match a literal `#` or `%` at the start of a pattern.
 
 ```bash
 date="2025/01/31"
@@ -192,6 +192,7 @@ echo "[${line##"$stars"}]"     # => [ title]
 ## Default Values
 
 These expansions deal with a variable that might not have a value.
+A variable is _unset_ if it was never given a value, and _empty_ if its value is the empty string, as in `name=""`.
 
 | Expansion | If `name` is unset or empty |
 | --- | --- |
