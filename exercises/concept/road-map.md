@@ -18,7 +18,7 @@ Ref: [Syllabus][syllabus]
 | [redirection][redirection] | lighthouse-logbook | pipelines |
 | [heredocs][heredocs] | party-invitations | redirection |
 
-[syllabus]: https://exercism.org/docs/tracks/bash/syllabus
+[syllabus]: https://exercism.org/tracks/bash/concepts
 [commands-and-arguments]: https://github.com/exercism/bash/tree/main/concepts/commands-and-arguments
 [variables]: https://exercism.org/docs/building/tracks/stories/basics-lasagna
 [lasagna]: https://github.com/glennj/exercism-bash/tree/concept-exercise-lasagna

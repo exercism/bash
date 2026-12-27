@@ -213,6 +213,19 @@
         "prerequisites": [
           "getopts"
         ],
+        "status": "beta"
+      },
+      {
+        "slug": "museum-audit",
+        "name": "Museum Audit",
+        "uuid": "d9b03400-2aaf-4cef-b547-b7e5bbe87421",
+        "concepts": [
+          "io-continued"
+        ],
+        "prerequisites": [
+          "functions",
+          "heredocs"
+        ],
         "status": "wip"
       }
     ],
