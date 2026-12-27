@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Command-Substitution",
+    "description": "Command Substitution in the manual"
+  },
+  {
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Process-Substitution",
+    "description": "Process Substitution in the manual"
+  },
+  {
+    "url": "https://mywiki.wooledge.org/CommandSubstitution",
+    "description": "Command Substitution (Wooledge wiki)"
+  },
+  {
+    "url": "https://mywiki.wooledge.org/ProcessSubstitution",
+    "description": "Process Substitution (Wooledge wiki)"
+  },
+  {
+    "url": "https://mywiki.wooledge.org/BashFAQ/002",
+    "description": "How to capture the output and exit status of a command (BashFAQ)"
+  },
+  {
+    "url": "https://mywiki.wooledge.org/BashFAQ/024",
+    "description": "Why variables set in a pipeline are lost (BashFAQ)"
+  }
+]

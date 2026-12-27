@@ -1561,6 +1561,11 @@
       "uuid": "faf4b1cd-c66c-4e89-a012-3af265bdbcc8",
       "slug": "set",
       "name": "set and Strict Mode"
+    },
+    {
+      "uuid": "293ecca6-2e6e-4b6b-b477-270100a5305b",
+      "slug": "io-continued",
+      "name": "I/O Continued"
     }
   ],
   "key_features": [

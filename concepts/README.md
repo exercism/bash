@@ -17,6 +17,8 @@ Looping ||--|| Arrays : ""
 Looping ||--|| Functions : ""
 Arithmetic ||--|| Functions : ""
 Redirection ||--|| "Here Documents" : ""
+"Here Documents" ||--|| "I/O Continued" : ""
+Functions ||--|| "I/O Continued" : ""
 Arrays ||--|| "More about Arrays" : ""
 Arrays ||--|| "Associative Arrays" : ""
 Functions ||--|| "Option Parsing with getopts" : ""
@@ -139,6 +141,14 @@ Functions ||--|| "Option Parsing with getopts" : ""
     - other popular options (`-n`, `-a`, `ignoreeof`, `posix`, `-E`, `-H`)
     - positional parameters with `set --`
 
+16. I/O Continued
+
+    - command substitution: trailing newlines, subshells, exit status, `$(< file)`
+    - capturing stderr, and using files to capture stdout and stderr separately
+    - process substitution: `<(...)` and `>(...)`
+    - `< <(...)` to keep variables set in a loop
+    - avoiding the newline added by `<<<`
+
 ## More Concepts to Add
 
 - the environment
@@ -166,30 +176,6 @@ Functions ||--|| "Option Parsing with getopts" : ""
         - library conventions: `return` instead of `exit`, no top-level side effects, avoid changing caller shell options (`set -e`/`-u`)
         - include guards and avoiding accidental re-sourcing issues
         - structuring reusable scripts with sourced helpers (and testing them with Bats)
-
-- I/O continued
-   - command substitution
-        - capturing stdout and stderr
-        - capturing stdout and stderr **into separate variables**
-            ```bash
-            eval "$(
-                {                               # 1. fd 3 is opened here, pointing to outer $(...) stdout
-                    err=$(
-                        {                       # 2. fd 1 is now err=$(...) stdout; fd 2 points to it too
-                            out=$(cmd)          # 3. fd 1 is now out=$(...) stdout; fd 2 still goes to err
-                            rc=$?
-                            declare -p out rc >&3   # 4. writes directly to outer $(...) stdout
-                        } 2>&1
-                    )
-                    declare -p err              # 5. also writes to outer $(...) stdout
-                } 3>&1                          # 6. fd 3 is automatically closed here
-            )"
-            ```
-            - `{ ... } 3>&1` opens fd 3 scoped to that block (instead of leaving it open like `exec 3>&1`)
-            - caveats: `$(...)` strips trailing newlines and cannot store NUL bytes; `declare` inside a function creates local variables (unless `-g` is passed); close fd 3 for `cmd` (`3>&-`) if it might collide; writing to temp files (`mktemp` + `trap`) is less performant, but much easier to understand in real scripts
-   - process substitutions
-       - `< <(printf '%s' "$str")` to avoid the extra trailing newline added by here-strings (`<<<`)
-       - avoiding subshell variable-persistence pitfalls of pipelines (`echo ... | read` vs `< <(...)`)
 
 - shell expansions ([Bash manual: Shell Expansions](https://glennj.github.io/gnu/bash/bashref.html#Shell-Expansions))
     - Shell Operation (3.1.1) and Simple Command Expansion (3.7.1)
