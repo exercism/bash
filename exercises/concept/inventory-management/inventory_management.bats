@@ -4,28 +4,28 @@ load bats-extra
 # Task 1: create_inventory
 
 # bats test_tags=task:1
-@test "create_inventory counts distinct items" {
+test_create_inventory_counts_distinct_items() { # @test
     run bash inventory_management.sh create_inventory "gem" 3 "log" 2 "rock" 1
     assert_success
     assert_output "3"
 }
 
 # bats test_tags=task:1
-@test "create_inventory with duplicate key overwrites previous value" {
+test_create_inventory_with_duplicate_key_overwrites_previous_value() { # @test
     run bash inventory_management.sh create_inventory "gem" 3 "gem" 5 "log" 2
     assert_success
     assert_output "2"
 }
 
 # bats test_tags=task:1
-@test "create_inventory handles keys with spaces and glob characters" {
+test_create_inventory_handles_keys_with_spaces_and_glob_characters() { # @test
     run bash inventory_management.sh create_inventory "blue gem" 3 "*" 1 "[box]" 2
     assert_success
     assert_output "3"
 }
 
 # bats test_tags=task:1
-@test "create_inventory with empty inventory" {
+test_create_inventory_with_empty_inventory() { # @test
     run bash inventory_management.sh create_inventory
     assert_success
     assert_output "0"
@@ -34,35 +34,35 @@ load bats-extra
 # Task 2: check_item
 
 # bats test_tags=task:2
-@test "check_item finds an existing item" {
+test_check_item_finds_an_existing_item() { # @test
     run bash inventory_management.sh check_item "gem" "gem" 3 "log" 2 "rock" 1
     assert_success
     assert_output "found: 3"
 }
 
 # bats test_tags=task:2
-@test "check_item reports missing for absent item" {
+test_check_item_reports_missing_for_absent_item() { # @test
     run bash inventory_management.sh check_item "rope" "gem" 3 "log" 2 "rock" 1
     assert_success
     assert_output "missing"
 }
 
 # bats test_tags=task:2
-@test "check_item distinguishes empty value from missing key" {
+test_check_item_distinguishes_empty_value_from_missing_key() { # @test
     run bash inventory_management.sh check_item "dust" "gem" 3 "dust" ""
     assert_success
     assert_output "found: "
 }
 
 # bats test_tags=task:2
-@test "check_item handles keys and values with spaces and glob characters" {
+test_check_item_handles_keys_and_values_with_spaces_and_glob_characters() { # @test
     run bash inventory_management.sh check_item "*" "blue gem" "in   stock" "*" "*"
     assert_success
     assert_output "found: *"
 }
 
 # bats test_tags=task:2
-@test "check_item on empty initial inventory reports missing" {
+test_check_item_on_empty_initial_inventory_reports_missing() { # @test
     run bash inventory_management.sh check_item "gem"
     assert_success
     assert_output "missing"
@@ -71,7 +71,7 @@ load bats-extra
 # Task 3: update_item
 
 # bats test_tags=task:3
-@test "update_item adds a new item" {
+test_update_item_adds_a_new_item() { # @test
     run bash inventory_management.sh update_item "rope" 5 "gem" 3 "log" 2
     assert_success
     assert_line --index 0 "3"
@@ -79,7 +79,7 @@ load bats-extra
 }
 
 # bats test_tags=task:3
-@test "update_item overwrites an existing item" {
+test_update_item_overwrites_an_existing_item() { # @test
     run bash inventory_management.sh update_item "log" 10 "gem" 3 "log" 2
     assert_success
     assert_line --index 0 "2"
@@ -87,7 +87,7 @@ load bats-extra
 }
 
 # bats test_tags=task:3
-@test "update_item handles keys and values with spaces and glob characters" {
+test_update_item_handles_keys_and_values_with_spaces_and_glob_characters() { # @test
     run bash inventory_management.sh update_item "wooden log" "out   of   stock *" "blue gem" 3
     assert_success
     assert_line --index 0 "2"
@@ -95,7 +95,7 @@ load bats-extra
 }
 
 # bats test_tags=task:3
-@test "update_item into empty initial inventory" {
+test_update_item_into_empty_initial_inventory() { # @test
     run bash inventory_management.sh update_item "gem" 3
     assert_success
     assert_line --index 0 "1"
@@ -105,35 +105,35 @@ load bats-extra
 # Task 4: remove_item
 
 # bats test_tags=task:4
-@test "remove_item deletes an existing key" {
+test_remove_item_deletes_an_existing_key() { # @test
     run bash inventory_management.sh remove_item "log" "gem" 3 "log" 2 "rock" 1
     assert_success
     assert_output "2"
 }
 
 # bats test_tags=task:4
-@test "remove_item ignores a missing key" {
+test_remove_item_ignores_a_missing_key() { # @test
     run bash inventory_management.sh remove_item "rope" "gem" 3 "log" 2
     assert_success
     assert_output "2"
 }
 
 # bats test_tags=task:4
-@test "remove_item safely removes keys with spaces and glob characters" {
+test_remove_item_safely_removes_keys_with_spaces_and_glob_characters() { # @test
     run bash inventory_management.sh remove_item "*" "blue gem" 3 "*" 1 "[box]" 2
     assert_success
     assert_output "2"
 }
 
 # bats test_tags=task:4
-@test "remove_item safely removes bracketed key" {
+test_remove_item_safely_removes_bracketed_key() { # @test
     run bash inventory_management.sh remove_item "crate [1] small" "blue gem" 3 "*" 1 "crate [1] small" 2
     assert_success
     assert_output "2"
 }
 
 # bats test_tags=task:4
-@test "remove_item on empty initial inventory" {
+test_remove_item_on_empty_initial_inventory() { # @test
     run bash inventory_management.sh remove_item "gem"
     assert_success
     assert_output "0"
@@ -142,7 +142,7 @@ load bats-extra
 # Task 5: list_inventory
 
 # bats test_tags=task:5
-@test "list_inventory prints all entries" {
+test_list_inventory_prints_all_entries() { # @test
     run bash inventory_management.sh list_inventory "gem" 3 "log" 2 "rock" 1
     assert_success
     assert_line "gem: 3"
@@ -152,7 +152,7 @@ load bats-extra
 }
 
 # bats test_tags=task:5
-@test "list_inventory handles keys and values with spaces and glob characters" {
+test_list_inventory_handles_keys_and_values_with_spaces_and_glob_characters() { # @test
     run bash inventory_management.sh list_inventory "blue gem" "in   stock" "*" "*"
     assert_success
     assert_line "blue gem: in   stock"
@@ -161,7 +161,7 @@ load bats-extra
 }
 
 # bats test_tags=task:5
-@test "list_inventory with empty inventory prints nothing" {
+test_list_inventory_with_empty_inventory_prints_nothing() { # @test
     run bash inventory_management.sh list_inventory
     assert_success
     assert_output ""
