@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameter-Expansion",
+    "description": "Shell Parameter Expansion in the manual"
+  },
+  {
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Pattern-Matching",
+    "description": "Pattern Matching in the manual"
+  },
+  {
+    "url": "https://mywiki.wooledge.org/BashFAQ/073",
+    "description": "How to use parameter expansion for string manipulation (BashFAQ)"
+  },
+  {
+    "url": "https://mywiki.wooledge.org/BashFAQ/100",
+    "description": "How to do string manipulation in bash (BashFAQ)"
+  }
+]
