@@ -8,8 +8,9 @@ If you set a variable in your script and then run a second script, the second sc
 
 ## Shell Variables and Environment Variables
 
-A plain assignment creates a _shell variable_.
-It exists only in the current shell.
+A plain assignment to a new name creates a _shell variable_.
+Programs that you run do not receive it.
+If the name is already exported, as `HOME` is, assigning to it changes the value that programs receive.
 
 The `export` builtin marks a variable as an _environment variable_.
 Programs started by your shell receive a copy of it.
@@ -72,7 +73,7 @@ A running program is called a _process_.
 When your script runs another program or script, that starts a new process: the _child_.
 The script that started it is the _parent_.
 
-A child process receives a _copy_ of its parent's environment.
+A program or script that you run receives a _copy_ of its parent's environment.
 The child can change its copy, but the parent never sees the change.
 
 ```bash
@@ -90,9 +91,11 @@ A child also starts in the same current directory as its parent.
 If the child changes to another directory, the parent stays where it was.
 
 This is why a script that you run cannot set variables in your shell, or change your current directory.
-For example, the Exercism CLI command `exercism download` prints the directory of the downloaded exercise, but it cannot change your shell's current directory to it.
+The same is true of any program.
+For example, `exercism download` prints the directory of the downloaded exercise but cannot take you there, so you run `cd` yourself.
 
 The `source` command (also written `.`) is different: it runs the commands from a file in the current shell, so their changes remain.
+Give the path, as in `./settings.sh`: with a bare name, `source` looks in the `PATH` directories first.
 
 ```bash
 echo 'favourite=coffee' > settings.sh
@@ -100,16 +103,19 @@ echo 'favourite=coffee' > settings.sh
 bash settings.sh
 echo "${favourite:-not set}"   # => not set
 
-source settings.sh
+source ./settings.sh
 echo "$favourite"              # => coffee
 ```
 
 ## Subshells and Child Processes
 
 In [I/O Continued][io-continued] we saw that the command inside `$(...)` runs in a subshell.
-Both a subshell and a new script are child processes, but they start differently.
+A subshell is also a child process, but it starts differently from a program or script that you run.
 A subshell starts as a copy of your shell, so it has all your variables, exported or not.
 A script or program starts fresh, and receives only the exported ones.
+
+Inside `$(...)`, it is the subshell that expands `$secret`, even within double quotes.
+With `bash -c`, we use single quotes so that the new bash does the expanding.
 
 ```bash
 secret="abc"
@@ -140,19 +146,25 @@ echo "$name"                                # => Alice
 ```
 
 There is no `;` between the assignment and the command: with a `;`, it would be an ordinary assignment that changes the current shell.
+The new bash would then not receive `name` at all, unless `name` was already exported.
 
 Builtins such as `read` run inside your shell, not as a child process.
-An assignment before a builtin still lasts only while that command runs.
+An assignment before a builtin or a function still lasts only while that command runs.
 For example, an empty `IFS` stops `read` from trimming the whitespace around a line.
 
 ```bash
 input="   some text   "
+read -r line <<< "$input"
+echo "<$line>"                 # => <some text>
+
 IFS= read -r line <<< "$input"
 echo "<$line>"                 # => <   some text   >
 ```
 
 A common use is to change the language settings for a single command.
-For example, `LC_ALL=C` selects the plain `C` language settings, where `sort` puts all uppercase letters before all lowercase ones.
+`LC_ALL` overrides all the language settings.
+The value `C` is the name of a basic, built-in set of rules (also called `POSIX`), which sorts all uppercase letters before all lowercase ones.
+With many other settings, such as US English, `sort` would print `apple`, `banana`, `Cherry`.
 
 ```bash
 printf '%s\n' banana Cherry apple | LC_ALL=C sort
@@ -202,6 +214,7 @@ Bash can show you how a variable is declared: `declare -p` prints `-x` for an ex
 
 ```bash
 declare -p planet              # => declare -x planet="world"
+declare -p greeting            # => declare -- greeting="hello"
 ```
 
 ## Common Environment Variables
@@ -218,14 +231,18 @@ You can read them like any variable, for example `"$HOME"`.
 | `LANG`, `LC_*`   | language, sorting and formatting settings               |
 
 ~~~~exercism/caution
-By convention, environment variables and the shell's own variables have `UPPERCASE` names.
-Use lowercase names for your own variables, so that you do not overwrite one of these by accident.
+By convention, variables that the shell or system provides, and variables meant to be passed to programs (such as `GREETING` above), have `UPPERCASE` names.
+Use lowercase names for variables that only your script uses, so that you do not overwrite one of these by accident.
+The short examples here also export lowercase names, to keep them apart from real settings.
 
 ```bash
 PATH="/tmp/report.txt"         # meant as "the path to my report"
 ls
 # => bash: ls: command not found
 ```
+
+Bash now looks for `ls` only in `/tmp/report.txt`, so it cannot find it.
+If you try this in your terminal, open a new one afterwards.
 ~~~~
 
 [io-continued]: https://exercism.org/tracks/bash/concepts/io-continued
