@@ -2,22 +2,26 @@
 
 ## Parameter Expansion
 
-You have a variable holding `/home/alice/report.txt`, and you only want `report.txt`.
-Or you want to swap `.txt` for `.bak`, or use a default value when a script is given no argument.
-You could reach for another program, but bash can do all of this itself, while it expands the variable.
-You met a few of these in [Variables][variables]; here is the full set you will use most.
-
 _Parameter expansion_ is what happens when bash replaces `$name` with a value.
 Written with braces, `${name...}`, it can also change the value on the way out.
 
+Imagine you have a variable holding a filename, such as `/home/alice/report.txt`, and you only want the base name, `report.txt`.
+Or maybe you want to swap `.txt` for `.bak` to make a backup.
+Maybe you want to use a default value when a script is given no argument.
+You could reach for another program to modify the string, but bash can do all of this itself as part of parameter expansion.
+
+Some of these may look familiar from the [Variables][variables] section.
+
 ```bash
-file="report.txt"
-echo "${file}"                 # => report.txt
-echo "${file%.txt}.bak"        # => report.bak
-echo "$file"                   # => report.txt
+file=/home/alice/report.txt
+echo "${file}"                 # => /home/alice/report.txt
+echo "${file%.txt}.bak"        # => /home/alice/report.bak
+echo "${file##*/}"             # => report.txt
+echo "$file"                   # => /home/alice/report.txt
 ```
 
-The variable itself is not changed.
+Most parameter expansions leave the variable itself untouched.
+They only affect what the expansion produces.
 To keep the result, assign it to a variable.
 
 Most of these forms also work on positional parameters, such as `${1%.txt}`.
@@ -48,7 +52,7 @@ Substring expansion counts in the same way.
 
 ### Substrings
 
-`${name:offset:length}` takes `length` characters, starting at position `offset`.
+`${name:offset:length}` takes `length` characters from the value stored in `name`, starting at position `offset`.
 The first character is at position 0.
 Without a length, you get everything to the end.
 
@@ -59,7 +63,7 @@ echo "${word:5}"               # => fgh
 ```
 
 A negative offset counts from the end of the value.
-If the value is shorter than the offset asks for, the result is empty.
+Whether the offset is positive or negative, if it reaches beyond the value, the result is empty.
 Put a space before the minus sign, because `:-` means something else, as we will see below.
 
 ```bash
@@ -74,12 +78,12 @@ These expansions remove text that matches a pattern from one end of the value.
 The patterns are the glob patterns that you met in [Filename Expansion][glob] and used in [Conditionals][conditionals]: `*`, `?` and `[...]`.
 Here they match against the value, not against file names.
 
-| Expansion | Removes |
-| --- | --- |
-| `${name#pattern}` | the shortest match at the start |
-| `${name##pattern}` | the longest match at the start |
-| `${name%pattern}` | the shortest match at the end |
-| `${name%%pattern}` | the longest match at the end |
+| Expansion          | Removes                         |
+| ------------------ | ------------------------------- |
+| `${name#pattern}`  | the shortest match at the start |
+| `${name##pattern}` | the longest match at the start  |
+| `${name%pattern}`  | the shortest match at the end   |
+| `${name%%pattern}` | the longest match at the end    |
 
 ```bash
 path="/home/alice/photos.tar.gz"
@@ -101,6 +105,16 @@ echo "${word#na}"              # => banana
 echo "${word%na}"              # => bana
 ```
 
+You can use these to get the directory or the extension from a path.
+
+```bash
+path="/home/alice/report.txt"
+echo "${path%/*}"              # => /home/alice
+echo "${path##*.}"             # => txt
+```
+
+If the value has no `/`, or no `.`, the pattern does not match, and you get the whole value back.
+
 A common use is to split a value at a separator.
 
 ```bash
@@ -118,7 +132,7 @@ If the value has no `=`, nothing is removed, and both `key` and `value` get the 
 
 `${name/pattern/replacement}` replaces the first match of the pattern.
 `${name//pattern/replacement}` replaces every match.
-Each match is as long as possible.
+Search and replace is _greedy_: each match is as long as possible.
 
 ```bash
 text="one two two"
@@ -180,7 +194,7 @@ echo "${word/a/"$symbol"}"     # => c&t
 Put double quotes around the whole expansion, as you would for a plain variable.
 The pattern inside still works as a pattern.
 
-If the pattern comes from a variable, its `*`, `?` and `[...]` characters act as wildcards.
+If the pattern comes from a variable, `*`, `?` and `[...]` in the variable's value act as wildcards.
 Quote that variable to match its value literally.
 In this example, the unquoted `***` matches any text at all, so the whole line is removed.
 
@@ -196,10 +210,10 @@ echo "[${line##"$stars"}]"     # => [ title]
 These expansions deal with a variable that might not have a value.
 A variable is _unset_ if it was never given a value, and _empty_ if its value is the empty string, as in `name=""`.
 
-| Expansion | If `name` is unset or empty |
-| --- | --- |
-| `${name:-word}` | expands to `word` |
-| `${name:=word}` | assigns `word` to `name`, then expands to it |
+| Expansion          | If `name` is unset or empty                       |
+| ------------------ | ------------------------------------------------- |
+| `${name:-word}`    | expands to `word`                                 |
+| `${name:=word}`    | assigns `word` to `name`, then expands to it      |
 | `${name:?message}` | prints `message` as an error and stops the script |
 
 ```bash
@@ -238,7 +252,7 @@ echo "${title:+$title }$surname"    # => Grey
 ```
 
 Each of these can be written without the colon: `${name-word}`, `${name=word}`, `${name?message}` and `${name+word}`.
-Then an empty value counts as a value, and only an unset variable is treated as missing.
+In that case, an empty value counts as a value, and only an unset variable is treated as missing.
 
 ```bash
 colour=""
