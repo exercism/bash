@@ -81,6 +81,18 @@
         "status": "beta"
       },
       {
+        "slug": "holiday-snaps",
+        "name": "Holiday Snaps",
+        "uuid": "24b43938-fcd4-4033-806b-fe5118943c9c",
+        "concepts": [
+          "parameter-expansion"
+        ],
+        "prerequisites": [
+          "conditionals"
+        ],
+        "status": "wip"
+      },
+      {
         "slug": "bird-watcher",
         "name": "Bird Watcher",
         "uuid": "2493723d-786c-4361-a92f-f30837caea95",
@@ -226,7 +238,7 @@
           "functions",
           "heredocs"
         ],
-        "status": "wip"
+        "status": "beta"
       }
     ],
     "practice": [
