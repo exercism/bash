@@ -1,11 +1,10 @@
 # About The Environment
 
-You set a variable in your script, then run another script, and that script cannot see the variable.
-This is not a bug.
-A variable belongs to the shell that created it, unless you ask bash to pass it on.
-
-The _environment_ is the set of `name=value` pairs that a program receives when it starts.
+The _environment_ is a set of `name=value` pairs that a program receives when it starts.
 It is how settings such as your home directory, your language and your preferred editor reach the programs that you run.
+
+The variables in your shell may not be part of the environment.
+If you set a variable in your script and then run a second script, the second script cannot see the variable unless you ask bash to make it available.
 
 ## Shell Variables and Environment Variables
 
@@ -15,6 +14,10 @@ It exists only in the current shell.
 The `export` builtin marks a variable as an _environment variable_.
 Programs started by your shell receive a copy of it.
 
+`bash -c 'commands'` starts a second bash, which runs the commands.
+We use it here as a small stand-in for running another script.
+Keep the single quotes: with double quotes, your current shell would fill in the variables before the second bash starts.
+
 ```bash
 greeting="hello"
 export planet="world"
@@ -23,8 +26,16 @@ bash -c 'echo "greeting=${greeting:-not set}, planet=$planet"'
 # => greeting=not set, planet=world
 ```
 
-`bash -c 'commands'` starts a new bash process that runs the commands.
-The single quotes matter: they stop the current shell from expanding the variables, so that the new bash does it.
+A script reads an environment variable like any other variable.
+This lets you change what a script does without editing it.
+
+```bash
+echo 'echo "${GREETING:-Hello}, world"' > greet.sh
+
+bash greet.sh                  # => Hello, world
+export GREETING="Howdy"
+bash greet.sh                  # => Howdy, world
+```
 
 You can assign first and export later.
 
@@ -34,6 +45,8 @@ export colour
 ```
 
 Once a variable is exported it stays exported, so assigning a new value changes what later programs receive.
+
+You can also export and assign in one step.
 
 ```bash
 export colour="blue"
@@ -55,8 +68,9 @@ echo "${colour:-no colour}"    # => no colour
 
 ## Inheritance Goes One Way
 
-When your shell starts a program, that program runs as a separate _process_.
-The new one is called the _child_, and your shell is its _parent_.
+A running program is called a _process_.
+When your script runs another program or script, that starts a new process: the _child_.
+The script that started it is the _parent_.
 
 A child process receives a _copy_ of its parent's environment.
 The child can change its copy, but the parent never sees the change.
@@ -72,8 +86,11 @@ in the child: 2
 in the parent: 1
 ```
 
+A child also starts in the same current directory as its parent.
+If the child changes to another directory, the parent stays where it was.
+
 This is why a script that you run cannot set variables in your shell, or change your current directory.
-For example, `exercism download` prints the directory of the downloaded exercise, but it cannot change your shell's current directory to it.
+For example, the Exercism CLI command `exercism download` prints the directory of the downloaded exercise, but it cannot change your shell's current directory to it.
 
 The `source` command (also written `.`) is different: it runs the commands from a file in the current shell, so their changes remain.
 
@@ -90,8 +107,9 @@ echo "$favourite"              # => coffee
 ## Subshells and Child Processes
 
 In [I/O Continued][io-continued] we saw that the command inside `$(...)` runs in a subshell.
-A subshell is a child process that starts as a copy of your shell, so it has all your variables, exported or not.
-Another script or program is a child process that starts fresh: of your variables, it receives only the environment.
+Both a subshell and a new script are child processes, but they start differently.
+A subshell starts as a copy of your shell, so it has all your variables, exported or not.
+A script or program starts fresh, and receives only the exported ones.
 
 ```bash
 secret="abc"
@@ -100,7 +118,7 @@ echo "$(echo "$secret")"             # SUBSHELL      => abc
 bash -c 'echo "${secret:-not set}"'  # CHILD PROCESS => not set
 ```
 
-In both cases, changes made there do not come back to the current shell.
+Neither can change the variables in your shell.
 
 ```bash
 secret="abc"
@@ -123,19 +141,18 @@ echo "$name"                                # => Alice
 
 There is no `;` between the assignment and the command: with a `;`, it would be an ordinary assignment that changes the current shell.
 
-This also works with builtins, which run inside the current shell.
-The assignment lasts only while the builtin runs.
+Builtins such as `read` run inside your shell, not as a child process.
+An assignment before a builtin still lasts only while that command runs.
 For example, an empty `IFS` stops `read` from trimming the whitespace around a line.
 
 ```bash
 input="   some text   "
 IFS= read -r line <<< "$input"
 echo "<$line>"                 # => <   some text   >
-declare -p IFS                 # IFS still has its usual value
 ```
 
 A common use is to change the language settings for a single command.
-For example, `LC_ALL=C` makes `sort` compare characters by their codes, so uppercase letters come before lowercase ones.
+For example, `LC_ALL=C` selects the plain `C` language settings, where `sort` puts all uppercase letters before all lowercase ones.
 
 ```bash
 printf '%s\n' banana Cherry apple | LC_ALL=C sort
@@ -156,6 +173,7 @@ name="Bob" echo "Hello, $name"    # => Hello, Alice
 ```
 
 The current shell replaces `$name` with `Alice`, and only then runs `echo`.
+In the earlier example, the single quotes left `$name` for the new bash to expand.
 ~~~~
 
 ## Inspecting the Environment
@@ -188,7 +206,8 @@ declare -p planet              # => declare -x planet="world"
 
 ## Common Environment Variables
 
-Some variables are set before your script starts.
+Your system and shell usually set these variables for you.
+You can read them like any variable, for example `"$HOME"`.
 
 | Variable         | Meaning                                                 |
 | ---------------- | ------------------------------------------------------- |
@@ -203,25 +222,9 @@ By convention, environment variables and the shell's own variables have `UPPERCA
 Use lowercase names for your own variables, so that you do not overwrite one of these by accident.
 
 ```bash
-PATH="/tmp/report.txt"         # oops: now bash cannot find commands
+PATH="/tmp/report.txt"         # meant as "the path to my report"
 ls
 # => bash: ls: command not found
-```
-~~~~
-
-~~~~exercism/advanced
-### Controlling a Program's Environment
-
-The `env` command can also run a program with a modified environment.
-
-```bash
-export planet="world"
-
-# -u removes one variable
-env -u planet bash -c 'echo "${planet:-unset}"'        # => unset
-
-# -i starts with an empty environment
-env -i colour="red" printenv                           # => colour=red
 ```
 ~~~~
 
