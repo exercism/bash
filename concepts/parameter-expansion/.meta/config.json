@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Trim, replace, slice and provide defaults for values as bash expands a variable."
+}

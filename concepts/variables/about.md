@@ -224,10 +224,11 @@ Bash has many builtin facilities to manipulate variables and strings so that you
   ```
 
 There are many other interesting parameter expansions: extract a substring, get the string length, _assign_ a default value, remove text from the start or end of the value, and more.
-Read about them [in the manual][param-exp].
+Learn more in the [Parameter Expansion][param-exp-concept] concept, or read about them [in the manual][param-exp].
 
 
 [google-style-guide]: https://google.github.io/styleguide/shellguide.html
 [cmds-args]: https://exercism.org/tracks/bash/concepts/commands-and-arguments
+[param-exp-concept]: https://exercism.org/tracks/bash/concepts/parameter-expansion
 [param-exp]: https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameter-Expansion
 [shift-builtin]: https://www.gnu.org/software/bash/manual/bash.html#Bourne-Shell-Builtins

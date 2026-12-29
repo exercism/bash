@@ -1521,6 +1521,11 @@
       "name": "Conditionals"
     },
     {
+      "uuid": "21a3cf56-658f-411d-95aa-038785238364",
+      "slug": "parameter-expansion",
+      "name": "Parameter Expansion"
+    },
+    {
       "uuid": "ae9f3e82-bcdd-4c09-9788-bc543235fd52",
       "slug": "looping",
       "name": "Looping"

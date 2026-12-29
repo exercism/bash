@@ -12,6 +12,7 @@ Variables ||--|| "The Importance of Quoting" : ""
 "The Importance of Quoting" ||--|| "Pipelines and Command Lists" : ""
 Conditionals ||--|| Looping : ""
 Conditionals ||--|| Arithmetic : ""
+Conditionals ||--|| "Parameter Expansion" : ""
 "Pipelines and Command Lists" ||--|| Redirection : ""
 Looping ||--|| Arrays : ""
 Looping ||--|| Functions : ""
@@ -149,6 +150,15 @@ Functions ||--|| "Option Parsing with getopts" : ""
     - `< <(...)` to keep variables set in a loop
     - avoiding the newline added by `<<<`
 
+17. Parameter Expansion
+
+    - length (`${#var}`) and substrings (`${var:offset:length}`)
+    - removing a prefix or suffix (`#`, `##`, `%`, `%%`)
+    - search and replace (`/`, `//`, `/#`, `/%`)
+    - quoting a pattern to match it literally
+    - default values (`:-`, `:=`, `:?`, `:+`, and without the colon)
+    - changing case (`^`, `^^`, `,`, `,,`)
+
 ## More Concepts to Add
 
 - the environment
@@ -192,6 +202,15 @@ Functions ||--|| "Option Parsing with getopts" : ""
     - per-command environment assignments (`MY_VAR=... cmd`) to pass data without quoting gymnastics
     - where quoting is not required (assignment RHS, `case` word, here-string word, `[[ ... ]]` -- except RHS of `==`/`!=`/`=~`)
     - subtle expansion trap: `unset 'array[-1]'` (SC2184) because unquoted `[...]` is a valid glob pattern
+
+- locale
+    - what a locale is, and the `LANG`, `LC_*` and `LC_ALL` variables (which one takes precedence)
+    - characters versus bytes in `${#var}` and `${var:offset:length}` (builds on `parameter-expansion`)
+    - collation: sort order in `sort`, `[[ a < b ]]` and filename expansion
+    - locale effects on bracket ranges like `[a-z]` and on classes like `[[:alpha:]]`
+    - case conversion of non-ASCII characters
+    - number and date formats (for example, `printf` decimal points and `date` output)
+    - `LC_ALL=C` for predictable output in scripts, and listing locales with `locale -a`
 
 - advanced topics expanding on previous topics (see the "advanced-*.md" files):
     - word splitting
