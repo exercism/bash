@@ -10,14 +10,18 @@ If you set a variable in your script and then run a second script, the second sc
 
 A plain assignment to a new name creates a _shell variable_.
 Programs that you run do not receive it.
-If the name is already exported, as `HOME` is, assigning to it changes the value that programs receive.
 
 The `export` builtin marks a variable as an _environment variable_.
 Programs started by your shell receive a copy of it.
 
-`bash -c 'commands'` starts a second bash, which runs the commands.
+Your shell also received an environment when it started, and the variables in it, such as `HOME` (your home directory), are already exported.
+Assigning a new value to one of them changes what programs receive.
+
+`bash -c 'commands'` starts a second, separate bash and runs the given commands.
 We use it here as a small stand-in for running another script.
 Keep the single quotes: with double quotes, your current shell would fill in the variables before the second bash starts.
+The `${var:-default}` expansion (from [Variables][variables]) falls back to `default` when `var` is unset or empty.
+(The short examples below export lowercase names like `planet` so they cannot collide with real settings; see the naming convention at the end.)
 
 ```bash
 greeting="hello"
@@ -31,7 +35,9 @@ A script reads an environment variable like any other variable.
 This lets you change what a script does without editing it.
 
 ```bash
-echo 'echo "${GREETING:-Hello}, world"' > greet.sh
+cat <<'END' > greet.sh   # quoted 'END' prevents expanding ${GREETING...} now
+echo "${GREETING:-Hello}, world"
+END
 
 bash greet.sh                  # => Hello, world
 export GREETING="Howdy"
@@ -74,6 +80,7 @@ When your script runs another program or script, that starts a new process: the 
 The script that started it is the _parent_.
 
 A program or script that you run receives a _copy_ of its parent's environment.
+This is called _inheritance_: the child _inherits_ its parent's environment.
 The child can change its copy, but the parent never sees the change.
 
 ```bash
@@ -95,7 +102,7 @@ The same is true of any program.
 For example, `exercism download` prints the directory of the downloaded exercise but cannot take you there, so you run `cd` yourself.
 
 The `source` command (also written `.`) is different: it runs the commands from a file in the current shell, so their changes remain.
-Give the path, as in `./settings.sh`: with a bare name, `source` looks in the `PATH` directories first.
+Give the path, as in `./settings.sh`: with a bare name, `source` searches the directories listed in `PATH` (the list of directories where commands live, covered below) first.
 
 ```bash
 echo 'favourite=coffee' > settings.sh
@@ -114,8 +121,8 @@ A subshell is also a child process, but it starts differently from a program or 
 A subshell starts as a copy of your shell, so it has all your variables, exported or not.
 A script or program starts fresh, and receives only the exported ones.
 
-Inside `$(...)`, it is the subshell that expands `$secret`, even within double quotes.
-With `bash -c`, we use single quotes so that the new bash does the expanding.
+Inside `$(...)`, the outer shell hands the command substitution to the subshell to parse and expand, so `$secret` is expanded by the subshell even within double quotes.
+With `bash -c`, the quotes are parsed by your current shell first, so we use single quotes to keep `$secret` for the new bash to expand.
 
 ```bash
 secret="abc"
@@ -124,7 +131,7 @@ echo "$(echo "$secret")"             # SUBSHELL      => abc
 bash -c 'echo "${secret:-not set}"'  # CHILD PROCESS => not set
 ```
 
-Neither can change the variables in your shell.
+Neither a subshell nor a child process can change the variables in your shell.
 
 ```bash
 secret="abc"
@@ -150,7 +157,7 @@ The new bash would then not receive `name` at all, unless `name` was already exp
 
 Builtins such as `read` run inside your shell, not as a child process.
 An assignment before a builtin or a function still lasts only while that command runs.
-For example, an empty `IFS` stops `read` from trimming the whitespace around a line.
+For example, setting `IFS` (the internal field separator, which defaults to whitespace) to an empty string stops `read` from trimming the whitespace around a line.
 
 ```bash
 input="   some text   "
@@ -161,9 +168,9 @@ IFS= read -r line <<< "$input"
 echo "<$line>"                 # => <   some text   >
 ```
 
-A common use is to change the language settings for a single command.
-`LC_ALL` overrides all the language settings.
-The value `C` is the name of a basic, built-in set of rules (also called `POSIX`), which sorts all uppercase letters before all lowercase ones.
+A common use is to change the language and regional settings (called the _locale_) for a single command.
+These settings also decide how `sort` orders text, and `LC_ALL` overrides all of them.
+The value `C` selects a basic, built-in set of rules (also called `POSIX`, the Unix standard), which sorts characters by their raw byte order -- putting all uppercase ASCII letters before all lowercase ones.
 With many other settings, such as US English, `sort` would print `apple`, `banana`, `Cherry`.
 
 ```bash
@@ -192,6 +199,7 @@ In the earlier example, the single quotes left `$name` for the new bash to expan
 
 The `env` command, run with no arguments, prints all the environment variables.
 `printenv` does the same, and can also print particular variables.
+`env` is a separate program, so it sees only what your shell passes to it.
 
 ```bash
 export planet="world"
@@ -200,7 +208,7 @@ printenv planet                # => world
 env | grep '^planet='          # => planet=world
 ```
 
-`printenv` exits with a non-zero status if the variable is not in the environment.
+`printenv` prints nothing and exits with a non-zero status if the variable is not in the environment.
 
 ```bash
 greeting="hello"
@@ -210,7 +218,9 @@ fi
 # => greeting is not exported
 ```
 
-Bash can show you how a variable is declared: `declare -p` prints `-x` for an exported one.
+Bash can also show you how a variable is set up.
+`declare -p` prints the variable with its flags: an `x` among them means it is exported.
+`--` means it has no flags, as with an ordinary shell variable.
 
 ```bash
 declare -p planet              # => declare -x planet="world"
@@ -241,8 +251,9 @@ ls
 # => bash: ls: command not found
 ```
 
-Bash now looks for `ls` only in `/tmp/report.txt`, so it cannot find it.
+Bash now treats `/tmp/report.txt` as the only directory to search for `ls`, so it cannot find it.
 If you try this in your terminal, open a new one afterwards.
 ~~~~
 
 [io-continued]: https://exercism.org/tracks/bash/concepts/io-continued
+[variables]: https://exercism.org/tracks/bash/concepts/variables
