@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Pass settings to other programs with environment variables, and understand what a child process inherits."
+}
