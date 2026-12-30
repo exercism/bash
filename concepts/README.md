@@ -17,11 +17,12 @@ Conditionals ||--|| "Parameter Expansion" : ""
 Looping ||--|| Arrays : ""
 Looping ||--|| Functions : ""
 Arithmetic ||--|| Functions : ""
+Arrays ||--|| "Associative Arrays" : ""
+Arrays ||--|| "More about Arrays" : ""
+Functions ||--|| "More about Arrays" : ""
 Redirection ||--|| "Here Documents" : ""
 "Here Documents" ||--|| "I/O Continued" : ""
 Functions ||--|| "I/O Continued" : ""
-Arrays ||--|| "More about Arrays" : ""
-Arrays ||--|| "Associative Arrays" : ""
 Functions ||--|| "Option Parsing with getopts" : ""
 "Here Documents" ||--|| "Option Parsing with getopts" : ""
 "Option Parsing with getopts" ||--|| "set and Strict Mode" : ""
@@ -88,6 +89,7 @@ Functions ||--|| "Option Parsing with getopts" : ""
 
     - concatenate to a string with `"${ary[*]}"`
         - IFS
+    - reading into an array with `read -r -a` as a safe alternative to unquoted word splitting / globbing
     - how positional parameters are "array-like"
     - passing an array to a function
         - by value
@@ -187,6 +189,8 @@ Functions ||--|| "Option Parsing with getopts" : ""
         - include guards and avoiding accidental re-sourcing issues
         - structuring reusable scripts with sourced helpers (and testing them with Bats)
 
+    - handling stdin vs a file argument with `[[ -t 0 ]]` and `exec 0< "$file"`
+
 - shell expansions ([Bash manual: Shell Expansions](https://glennj.github.io/gnu/bash/bashref.html#Shell-Expansions))
     - Shell Operation (3.1.1) and Simple Command Expansion (3.7.1)
     - exact order of expansions (and why order matters):
@@ -253,15 +257,9 @@ Functions ||--|| "Option Parsing with getopts" : ""
     - quoting the right-hand side for literal vs regex matching
     - leftmost-longest matching and capture groups in `BASH_REMATCH`
     - glob patterns vs regular expressions (and when to prefer native patterns over regexes)
+        - extended patterns
     - `shopt -s nocasematch` and integer validation patterns
-    - iterative `while [[ ... =~ ... ]]` replacement as a workaround for missing non-greedy quantifiers
-
-- reading input safely with `read`
-    - `IFS= read -r line` to preserve leading/trailing whitespace and backslashes
-    - missing trailing newline pitfall: `while IFS= read -r line || [[ -n $line ]]; do ...`
-    - reading character-by-character verbatim: `IFS= read -d '' -r -n 1 char`
-    - reading into an array with `read -r -a` as a safe alternative to unquoted word splitting / globbing
-    - handling stdin vs a file argument with `[[ -t 0 ]]` and `exec 0< "$file"`
+    - optionally: iterative `while [[ ... =~ ... ]]` replacement as a workaround for missing non-greedy quantifiers
 
 - formatted output with `printf`
     - why prefer `printf` over `echo`; always pass a format specifier (SC2059)

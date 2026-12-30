@@ -124,7 +124,8 @@
           "more-arrays"
         ],
         "prerequisites": [
-          "arrays"
+          "arrays",
+          "functions"
         ],
         "status": "beta"
       },

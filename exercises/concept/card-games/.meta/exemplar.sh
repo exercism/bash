@@ -60,4 +60,11 @@ case ${subcommand} in
         draw_in_place "hand" "$new_card"
         printf '%s\n' "${hand[*]}"
         ;;
+
+    split_hand)
+        sep=$1
+        card_string=$2
+        IFS=$sep read -r -a hand <<< "$card_string"
+        printf '%s\n' "${hand[@]}"
+        ;;
 esac

@@ -34,7 +34,16 @@
 - Appending to the nameref with `+=` mutates the caller's array directly.
 - See the [GNU Bash Manual on Shell Parameters / Namerefs][bash-nameref].
 
+## 6. Split a string into a hand of cards
+
+- The [`read` builtin][bash-read] with the `-a` option stores the words of a line in an array.
+- Set `IFS` to the separator just for the `read` command: `IFS=... read ...`.
+- A here string (`<<< "$string"`) provides a string as the input of a command.
+- Use `printf` with a newline in the format string to print each element on its own line.
+  It prints an empty line even when the array is empty.
+
 [bash-arrays]: https://www.gnu.org/software/bash/manual/bash.html#Arrays
 [bash-ifs]: https://www.gnu.org/software/bash/manual/bash.html#Word-Splitting
 [bash-param-exp]: https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameter-Expansion
 [bash-nameref]: https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameters
+[bash-read]: https://www.gnu.org/software/bash/manual/bash.html#index-read
