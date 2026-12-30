@@ -2,12 +2,12 @@
 
 ## More about Arrays
 
-We introduced arrays in the [Arrays][arrays] chapter.
+We introduced arrays in the [Arrays][arrays] concept.
 This document will show more ways to use arrays.
 
 ### Concatenating the Elements of an Array into a Single String
 
-In the previous Arrays chapter, you saw `"${myarray[@]}"`, with the `@` index, used to expand the array into the individual elements.
+In the previous Arrays concept, you saw `"${myarray[@]}"`, with the `@` index, used to expand the array into the individual elements.
 But sometimes you want to join all the elements into a single string.
 For this, use the `*` index:
 
@@ -15,7 +15,8 @@ For this, use the `*` index:
 echo "${myarray[*]}"
 ```
 
-You are required to enclose the expansion in double quotes.
+The double quotes are required: the elements are only joined when the expansion is quoted.
+Without quotes, `${myarray[*]}` behaves like `${myarray[@]}`: the elements are expanded separately, and are then subject to word splitting and filename expansion.
 
 Bash uses the _first character_ of the `IFS` builtin variable as the separator character.
 By default, `$IFS` consists of space, tab and newline.
@@ -37,6 +38,25 @@ declare -p mystring
 # => declare -- mystring="one,two,three,four"
 ```
 
+That assignment changes `IFS` for the rest of the script, which affects later word splitting.
+`unset IFS` restores the default splitting and joining behaviour.
+
+```bash
+unset IFS
+```
+
+To avoid modifying `IFS` in the current shell, change it in a subshell:
+
+```bash
+(IFS=","; echo "${myarray[*]}")
+# => one,two,three,four
+```
+
+The parentheses create a subshell (a copy of the current shell).
+When the commands inside the parentheses complete, the subshell exits, and the changed `IFS` variable disappears.
+
+Note that this will not work: `IFS="," echo "${myarray[*]}"` -- the parameter expansion is performed first, _before_ the shell applies the modified `IFS` variable to the `echo` command.
+
 ~~~~exercism/advanced
 <details><summary>
 We can encapsulate this into a function.
@@ -52,10 +72,10 @@ join() {
 }
 
 join ":" "${myarray[@]}"     # note, the "@" index
-# => "one:two:three:four"
+# => one:two:three:four
 ```
 
-Localizing `IFS` in the function means we don't have to save the old value and restore it back to it's previous value in the global scope.
+Making `IFS` local to the function means we don't have to save and restore the global value.
 
 As a refinement, the special parameter `"$*"`, when quoted, has the same functionality so we don't need to save a copy of the function's arguments:
 
@@ -68,27 +88,49 @@ join() {
 ```
 
 </details>
+~~~~
 
-<details><summary>
-Without using a function, modifying IFS in a subshell is a good way to avoid modifying it in the current shell.
-Click for details.
-</summary>
+### Splitting a String into an Array
+
+To go the other way, from a single string to an array, use the [`read` builtin][read] with the `-a` option.
+It splits a line of input into words, and stores each word in an element of the array you name.
 
 ```bash
-(IFS=","; echo "${myarray[*]}")
+line="one two three four"
+read -r -a words <<< "$line"
+declare -p words
+# => declare -a words=([0]="one" [1]="two" [2]="three" [3]="four")
 ```
 
-The parentheses create a subshell (a copy of the current shell). When the commands inside the parentheses complete, the subshell exits, and the changed IFS variable disappears.
+The `<<<` operator is a _here string_: it provides the string as the input of the command.
+As you saw in [Looping][looping], the `-r` option keeps backslashes as plain characters.
 
-Note that this will not work: `IFS="," echo "${myarray[*]}"` -- the parameter expansion is performed first, _before_ the shell applies the modified IFS variable to the `echo` command.
+`read` uses the characters in `IFS` to decide where to split.
+Assign `IFS` in front of the command to use a different separator, and the change applies only to the `read` command:
 
-</details>
+```bash
+csv="Ann Smith,*,Bob"
+IFS="," read -r -a names <<< "$csv"
+declare -p names
+# => declare -a names=([0]="Ann Smith" [1]="*" [2]="Bob")
+```
+
+This works because `read` itself uses `IFS` while it runs.
+In the `echo` example earlier, the arguments were expanded before `echo` ran.
+
+You may see `words=($line)` used to split a string.
+That unquoted expansion is also subject to filename expansion, so a word like `*` is replaced with the names of files.
+**Using `read -r -a` with a quoted string, such as `<<< "$line"`, is the safest way to split a string**: `read` never expands the words to filenames.
+
+~~~~exercism/note
+`read` reads only one line, so anything after the first newline in the string is ignored.
+Also, one separator at the end of the string does not add an empty element: with `IFS=","`, the string `a,b,` is split into two elements.
 ~~~~
 
 ### Array Slices
 
-You may have seen the `"${variable:offset:length}"` [parameter expansion][parameter-expansion] that expands into a _substring_ of the variable's value.
-We can do the same thing with arrays to expand a slice of the array.
+The `"${variable:offset:length}"` [parameter expansion][parameter-expansion] extracts a _substring_ from a string variable.
+The same syntax expands a slice of an array.
 
 ```bash
 myarray=(one two three four)
@@ -110,6 +152,14 @@ declare -p subarray
 # => declare -a subarray=([0]="three" [1]="four")
 ```
 
+In a sparse array, the offset is an index, not a position: the slice starts with the first element whose index is at least the offset.
+
+```bash
+sparse=([2]=a [5]=b [9]=c)
+echo "${sparse[@]:1:2}"
+# => a b
+```
+
 ### Passing an Array to a Function
 
 This is not as straightforward as other languages you might know.
@@ -128,6 +178,7 @@ myfunc() {
 
 array_original=(11 22 33 44)
 myfunc "${array_original[@]}"
+# => declare -a array_copy=([0]="11" [1]="22" [2]="33" [3]="44")
 ```
 
 The function's array holds a _copy_ of the values.
@@ -139,6 +190,7 @@ This technique is more like the "pass by reference" capability you might know fr
 You pass the array _name_ as a string.
 The function will create a local variable with the "nameref" attribute.
 This local array and the global array (whose name we passed in) are _the same array_.
+Namerefs require bash 4.3 or later.
 
 ```bash
 myfunc() {
@@ -146,9 +198,10 @@ myfunc() {
     local -n local_array=$1
 
     # do stuff with local_array
+    local i
     for i in "${!local_array[@]}"; do
         printf '%d => %s\n' "$i" "${local_array[i]}"
-    end
+    done
 
     # we can mutate it
     local_array+=(55 66 77)
@@ -156,6 +209,10 @@ myfunc() {
 
 array_original=(11 22 33 44)
 myfunc "array_original"
+# => 0 => 11
+# => 1 => 22
+# => 2 => 33
+# => 3 => 44
 
 # show the mutated array
 declare -p array_original
@@ -167,12 +224,12 @@ Namerefs also work with associative arrays, and "scalar" variables (that contain
 ~~~~exercism/note
 Inside the function, `declare -p local_array` is not extremely helpful.
 It will just emit `declare -n local_array="array_original"`.
-You can get the detailed information about the array by inspecting the passed-in array name: `declare -p "$1"`
+You can get the detailed information about the array by inspecting the passed-in array name: `declare -p "$1"`.
 ~~~~
 
 ~~~~exercism/caution
-Take care that the local array has a different name than the passed-in array.
-The code will still work, but it will emit "circular name reference" warnings like this:
+The nameref must have a different name than the passed-in array.
+Otherwise bash emits "circular name reference" warnings, and the function may not see or change the array you meant.
 
 ```bash
 myfunc() {
@@ -193,6 +250,8 @@ bash: warning: a: circular name reference
 bash: warning: a: circular name reference
 one,two,three
 ```
+
+Older versions of bash print an empty line instead of `one,two,three`.
 ~~~~
 
 ### The Positional Parameters are "Array-like"
@@ -205,7 +264,8 @@ The closest you can get is to use the positional parameters.
 * They are concatenated into a single string with `"$*"`
 * The number of parameters is `$#`
 
-Use the `set` command to assign values to them:
+Use the `set` command to assign values to them.
+The `--` tells `set` that everything after it is a value, not an option.
 
 ```sh
 set -- one two three
@@ -219,4 +279,6 @@ done
 If your goal is to write "portable" shell scripts, you'll use the positional parameters to store a "list" of values.
 
 [arrays]: https://exercism.org/tracks/bash/concepts/arrays
-[parameter-expansion]: https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameter-Expansion
+[parameter-expansion]: https://exercism.org/tracks/bash/concepts/parameter-expansion
+[read]: https://www.gnu.org/software/bash/manual/bash.html#index-read
+[looping]: https://exercism.org/tracks/bash/concepts/looping

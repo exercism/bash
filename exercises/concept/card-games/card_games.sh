@@ -78,4 +78,14 @@ case ${subcommand} in
         hand=("$@")
         # add your code here
         ;;
+
+    split_hand)
+        # Task 6: split the string into the `hand` array, one card per element,
+        # then print each card on its own line.
+        #   $1      the separator
+        #   $2      the string of cards
+        sep=$1
+        card_string=$2
+        # add your code here
+        ;;
 esac
