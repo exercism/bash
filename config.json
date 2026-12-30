@@ -90,7 +90,7 @@
         "prerequisites": [
           "conditionals"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "bird-watcher",
