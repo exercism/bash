@@ -22,6 +22,8 @@ show Hello $name      # => 3:<Hello><Ada><Lovelace>
 show Hello "$name"    # => 2:<Hello><Ada Lovelace>
 ```
 
+In `printf`, `%d` prints a number and `%s` prints a string, with no automatic newline; the final `echo` ends the line.
+
 ## From a Line to a Command
 
 The Bash Reference Manual describes the [shell's operation][operation] roughly like this.
@@ -190,6 +192,8 @@ x=1
 show $x $(( x = 5 )) $x    # => 3:<1><5><5>
 ```
 
+Here `$(( x = 5 ))` both assigns `5` to `x` and expands to `5`.
+
 The value that comes out of a variable, a command or an arithmetic expansion is not searched again for `$`, braces or `~`: there they are only characters.
 Word splitting and filename expansion, described next, do still apply to unquoted results.
 
@@ -211,7 +215,7 @@ The text you typed was already divided into words when bash read the line, and `
     IFS=,
     list="a,b,c"
     show $list    # => 3:<a><b><c>
-    show a,b,c    # => 1:<a,b,c>
+    show a,b,c    # => 1:<a,b,c>  (literal text, not an expansion)
 )
 ```
 
