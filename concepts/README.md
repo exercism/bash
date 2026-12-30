@@ -23,6 +23,8 @@ Redirection ||--|| "Here Documents" : ""
 Functions ||--|| "I/O Continued" : ""
 "I/O Continued" ||--|| "The Environment" : ""
 "The Environment" ||--|| "Variable Scope" : ""
+"I/O Continued" ||--|| "Shell Expansions" : ""
+"Parameter Expansion" ||--|| "Shell Expansions" : ""
 Arrays ||--|| "More about Arrays" : ""
 Arrays ||--|| "Associative Arrays" : ""
 Functions ||--|| "Option Parsing with getopts" : ""
@@ -177,6 +179,15 @@ Functions ||--|| "Option Parsing with getopts" : ""
     - dynamic scoping, and using it to return values
     - subshells, and `local -x`
     - `declare -g`, read-only variables, `declare -p`
+    
+19. Shell Expansions
+
+    - shell operation and simple command expansion
+    - the order of expansions, and why it matters
+    - brace expansion
+    - tilde expansion
+    - quote removal
+    - a recap of parameter, arithmetic, command and process substitution, word splitting and filename expansion
 
 ## More Concepts to Add
 
@@ -197,29 +208,6 @@ Functions ||--|| "Option Parsing with getopts" : ""
         - library conventions: `return` instead of `exit`, no top-level side effects, avoid changing caller shell options (`set -e`/`-u`)
         - include guards and avoiding accidental re-sourcing issues
         - structuring reusable scripts with sourced helpers (and testing them with Bats)
-
-- file descriptors (builds on `redirection`)
-    - permanent redirections with `exec`, for example `exec > log` and `exec 2>&1`
-    - saving and restoring a stream (`exec 3>&1`, then `exec 1>&3 3>&-`)
-    - letting bash choose a descriptor with `exec {fd}> file` (Bash 4.1+)
-    - reading from a descriptor with `read -u`, and closing with `>&-`
-    - handling stdin vs a file argument with `[[ -t 0 ]]` and `exec 0< "$file"`
-
-- shell expansions ([Bash manual: Shell Expansions](https://glennj.github.io/gnu/bash/bashref.html#Shell-Expansions))
-    - Shell Operation (3.1.1) and Simple Command Expansion (3.7.1)
-    - exact order of expansions (and why order matters):
-        1. brace expansion (`/path/to/{foo,bar,baz}.txt`, `{1..5}`) -- different from glob patterns; happens *before* parameter expansion, so `range={1..5}; echo $range` prints literal `{1..5}`
-        2. tilde expansion (`~`, `~user`, `~+`, `~-`)
-        3. parameter and variable expansion (builds on `variables`)
-        4. command substitution (builds on `variables`)
-        5. arithmetic expansion (builds on `arithmetic`)
-        6. process substitution (`<(...)`, `>(...)`)
-        7. word splitting (builds on `quoting`)
-        8. filename expansion / globbing (requires "advanced globbing")
-        9. quote removal
-    - per-command environment assignments (`MY_VAR=... cmd`) to pass data without quoting gymnastics
-    - where quoting is not required (assignment RHS, `case` word, here-string word, `[[ ... ]]` -- except RHS of `==`/`!=`/`=~`)
-    - subtle expansion trap: `unset 'array[-1]'` (SC2184) because unquoted `[...]` is a valid glob pattern
 
 - locale
     - what a locale is, and the `LANG`, `LC_*` and `LC_ALL` variables (which one takes precedence)
