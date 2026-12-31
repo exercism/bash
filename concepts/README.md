@@ -181,6 +181,7 @@ Functions ||--|| "Option Parsing with getopts" : ""
         - `ERR` trap caveats (interactions with `set -e`, subshells, and command lists)
         - `set -E` vs `set -e` matrix (firing `ERR` traps inside functions with neither, `-e`, `-E`, and `-eE`)
         - testing note: keep Bats tests focused on `EXIT` traps to avoid flaky signal timing
+        - replacing the shell with `exec command`, for example `exec some_program "$@"` in a wrapper script (an `EXIT` trap does not run)
 
     - `source` and building libraries
         - `source` (`.`) vs executing a script in a subprocess
@@ -189,6 +190,11 @@ Functions ||--|| "Option Parsing with getopts" : ""
         - include guards and avoiding accidental re-sourcing issues
         - structuring reusable scripts with sourced helpers (and testing them with Bats)
 
+- file descriptors (builds on `redirection`)
+    - permanent redirections with `exec`, for example `exec > log` and `exec 2>&1`
+    - saving and restoring a stream (`exec 3>&1`, then `exec 1>&3 3>&-`)
+    - letting bash choose a descriptor with `exec {fd}> file` (Bash 4.1+)
+    - reading from a descriptor with `read -u`, and closing with `>&-`
     - handling stdin vs a file argument with `[[ -t 0 ]]` and `exec 0< "$file"`
 
 - shell expansions ([Bash manual: Shell Expansions](https://glennj.github.io/gnu/bash/bashref.html#Shell-Expansions))
@@ -200,8 +206,8 @@ Functions ||--|| "Option Parsing with getopts" : ""
         4. command substitution (builds on `variables`)
         5. arithmetic expansion (builds on `arithmetic`)
         6. process substitution (`<(...)`, `>(...)`)
-        7. word splitting (builds on `quoting`; see `advanced-word-splitting.md`)
-        8. filename expansion / globbing (builds on `quoting`; see `advanced-filename-expansion.md` and `advanced-globbing.md`)
+        7. word splitting (builds on `quoting`)
+        8. filename expansion / globbing (requires "advanced globbing")
         9. quote removal
     - per-command environment assignments (`MY_VAR=... cmd`) to pass data without quoting gymnastics
     - where quoting is not required (assignment RHS, `case` word, here-string word, `[[ ... ]]` -- except RHS of `==`/`!=`/`=~`)
@@ -216,48 +222,52 @@ Functions ||--|| "Option Parsing with getopts" : ""
     - number and date formats (for example, `printf` decimal points and `date` output)
     - `LC_ALL=C` for predictable output in scripts, and listing locales with `locale -a`
 
-- advanced topics expanding on previous topics (see the "advanced-*.md" files):
-    - word splitting
-        - `set -f`
-        - manipulating `IFS`
-    - filename expansion
-        - [extended patterns](https://www.gnu.org/software/bash/manual/bash.html#Pattern-Matching)
-    - globbing
-        - `shopt` options:
-            - `nullglob` -- unmatched patterns expand to nothing
-            - `failglob` -- unmatched patterns cause an error
-            - `dotglob` -- include dotfiles (leading `.`)
-            - `extglob` -- extended pattern matching (`?(...)`, `*(...)`, `+(...)`, `@(...)`, `!(...)`)
-            - `globstar` -- recursive matching with `**`
-            - `nocaseglob` -- case-insensitive matching
-            - `globasciiranges` -- C locale ordering for bracket ranges like `[a-z]`
-            - `globskipdots` -- skip `.` and `..` (Bash 5.2+)
-            - non-ASCII and locale effects on POSIX character classes (for example, accented letters matching `[[:alpha:]]` in UTF-8 locales)
-    - indirect variable syntax
-        ```bash
-        for ((i = 0; i < $#; i++)); do
-            printf '%d\t%q\n' "$i" "${!i}"
-        done
-        ```
+- advanced globbing
+    - character sets
+        - negated
+        - handling of literal `]` and `-`
+        - multiple ranges
+    - character classes
+    - effect of locale
+    - extended patterns (overlap with regular expressions?)
+    - `shopt` options:
+        - `nullglob` -- unmatched patterns expand to nothing
+            - The default behaviour is to leave the pattern in place as a literal string.
+        - `failglob` -- unmatched patterns cause an error
+        - `dotglob` -- include dotfiles (leading `.`)
+        - `extglob` -- extended pattern matching (`?(...)`, `*(...)`, `+(...)`, `@(...)`, `!(...)`)
+        - `globstar` -- recursive matching with `**`
+        - `nocaseglob` -- case-insensitive matching
+        - `globasciiranges` -- C locale ordering for bracket ranges like `[a-z]`
+        - `globskipdots` -- skip `.` and `..` (Bash 5.2+)
+        - non-ASCII and locale effects on POSIX character classes (for example, accented letters matching `[[:alpha:]]` in UTF-8 locales)
 
-        and
+- indirect variable syntax
+    ```bash
+    for ((i = 0; i < $#; i++)); do
+        printf '%d\t%q\n' "$i" "${!i}"
+    done
+    ```
 
-        ```bash
-        myfunc() {
-            local varname=$1
-            local tmp="${1}[@]"
-            local copy=( "${!tmp}" )
-            ...
-        }
-        myfunc "ary"
-        ```
+    and
+
+    ```bash
+    myfunc() {
+        local varname=$1
+        local tmp="${1}[@]"
+        local copy=( "${!tmp}" )
+        ...
+    }
+    myfunc "ary"
+    ```
 
 - regular expressions and `BASH_REMATCH`
     - `[[ str =~ regex ]]` (no `!~` operator; negate with `[[ ! str =~ regex ]]`)
     - quoting the right-hand side for literal vs regex matching
     - leftmost-longest matching and capture groups in `BASH_REMATCH`
     - glob patterns vs regular expressions (and when to prefer native patterns over regexes)
-        - extended patterns
+        - [extended patterns](https://www.gnu.org/software/bash/manual/bash.html#Pattern-Matching)
+        - regex vs glob: `.` -> `?`; `.*` -> `*`; `.+` -> `?*`
     - `shopt -s nocasematch` and integer validation patterns
     - optionally: iterative `while [[ ... =~ ... ]]` replacement as a workaround for missing non-greedy quantifiers
 
@@ -287,3 +297,11 @@ Functions ||--|| "Option Parsing with getopts" : ""
     - pairing with `trap` to clean up background child processes on `EXIT` / `INT` / `TERM`
     - simple concurrency / bounded worker-pool patterns (vs `xargs -P` or GNU `parallel`)
     - testing note: always wait on or terminate child PIDs in Bats tests to avoid hangs and flaky timing
+
+- coprocesses (`coproc`)
+    - running a command asynchronously with a two-way pipe (stdin and stdout connected to the shell)
+    - named vs default `COPROC`, file descriptor array (`NAME[0]` for reading, `NAME[1]` for writing), and `NAME_PID`
+    - interleaving writes and reads while the coprocess stays running (for example, keeping `bc` alive)
+    - closing the write FD (`exec {NAME[1]}>&-`) to send EOF, then waiting on `NAME_PID`
+    - caveats: output buffering (for example, `stdbuf -oL`), pipe-buffer deadlocks, and the warning when running multiple coprocs at once
+    - `NAME` undergoes word expansion in Bash 5.0+
