@@ -4,7 +4,7 @@
 
 - Use `shift` to remove the first argument, so that `"$@"` holds only the command.
 - Quote your expansions: titles, names and file names may contain spaces.
-- The Bash manual describes the [environment][environment].
+- The bash manual describes the [environment][environment].
 
 ## 1. Check a variable
 
