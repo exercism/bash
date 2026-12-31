@@ -55,6 +55,7 @@ Make a habit of declaring every variable that a function uses for itself.
 
 A local variable that has not been given a value is _unset_, even if there is a global variable with the same name.
 To show this, we use `${colour-unset}`: without the colon, the word `unset` is used only if the variable is unset, not if it is empty.
+With `:-`, an empty value would also print `unset`, so it would not show the difference.
 
 ```bash
 colour="blue"
@@ -112,9 +113,9 @@ Command substitution works, but it runs the function in a subshell.
 Dynamic scoping offers another way: the caller declares a variable, and the function assigns to it.
 
 ```bash
+# Sets the variables "first" and "last" in the caller.
 split_name() {
-    first=${1%% *}             # everything before the first space
-    last=${1##* }              # everything after the last space
+    read -r first last <<< "$1"
 }
 
 main() {
@@ -185,6 +186,7 @@ echo "outside: $mode"          # => outside: fast
 ~~~~exercism/advanced
 `declare -g` needs bash version 4.2 or later.
 The bash that comes with macOS is older.
+The behaviour shown here, where a caller has a local variable with the same name, was introduced in bash 4.3.
 ~~~~
 
 ### Read-Only Variables
@@ -200,7 +202,7 @@ max_tries=5
 
 Inside a function, `local -r` makes a variable that is both local and read-only.
 `readonly` does not make a local variable: it acts on the nearest variable with that name, which may be a local variable of a caller.
-`declare` options can be combined: use `declare -gr` to make a global read-only variable.
+`declare` options can be combined: use `declare -gr` to make a global read-only variable (see the version note above).
 
 ```bash
 set_limit() { declare -gr limit=10; }
