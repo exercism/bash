@@ -17,13 +17,14 @@ Conditionals ||--|| "Parameter Expansion" : ""
 Looping ||--|| Arrays : ""
 Looping ||--|| Functions : ""
 Arithmetic ||--|| Functions : ""
-Arrays ||--|| "Associative Arrays" : ""
-Arrays ||--|| "More about Arrays" : ""
 Functions ||--|| "More about Arrays" : ""
 Redirection ||--|| "Here Documents" : ""
 "Here Documents" ||--|| "I/O Continued" : ""
 Functions ||--|| "I/O Continued" : ""
 "I/O Continued" ||--|| "The Environment" : ""
+"The Environment" ||--|| "Variable Scope" : ""
+Arrays ||--|| "More about Arrays" : ""
+Arrays ||--|| "Associative Arrays" : ""
 Functions ||--|| "Option Parsing with getopts" : ""
 "Here Documents" ||--|| "Option Parsing with getopts" : ""
 "Option Parsing with getopts" ||--|| "set and Strict Mode" : ""
@@ -170,6 +171,13 @@ Functions ||--|| "Option Parsing with getopts" : ""
     - per-command assignments
     - `env`, `printenv`, common variables such as `PATH`
 
+18. Variable Scope
+
+    - global by default, and `local`
+    - dynamic scoping, and using it to return values
+    - subshells, and `local -x`
+    - `declare -g`, read-only variables, `declare -p`
+
 ## More Concepts to Add
 
 - script-level concepts (third branch, starting from Functions and Option Parsing with getopts)
@@ -278,10 +286,8 @@ Functions ||--|| "Option Parsing with getopts" : ""
     - `%q` and `${var@Q}` for shell-quoted output
     - `%u` for unsigned 64-bit integer output (for example, `2**64 - 1`)
 
-- variable scoping, attributes, and `declare`
-    - dynamic scoping (`local` variables visible to callee functions; bare assignment walks up the call stack)
-    - `declare` / `local` attributes: `-r` (`readonly`), `-l` / `-u` (case conversion on assignment), `-g` (global from inside a function, safer than `eval`), `-p` (inspection)
-    - avoiding ALLCAPS names for user variables (reserved by the shell)
+- variable attributes with `declare`
+    - `-l` / `-u` (case conversion on assignment)
 
 - subshells, performance, and benchmarking
     - variable persistence pitfall: pipes (`echo ... | read`) vs here-strings (`<<<`)

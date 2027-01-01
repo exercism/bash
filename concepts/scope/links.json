@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Shell-Functions",
+    "description": "Shell Functions in the manual, including variable scope"
+  },
+  {
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins",
+    "description": "The local and declare builtins"
+  },
+  {
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bourne-Shell-Builtins",
+    "description": "The readonly builtin"
+  },
+  {
+    "url": "https://mywiki.wooledge.org/BashFAQ/084",
+    "description": "How to return a string from a function (BashFAQ)"
+  }
+]
