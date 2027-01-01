@@ -2,16 +2,15 @@
 
 ## Variable Scope
 
-You write a function that loops with a variable named `i`, and call it from a loop that also uses `i`.
-Suddenly the outer loop misbehaves.
-The function and the loop that called it were using the same variable.
+Suppose a function loops with a variable named `i`, and you call it from a loop that also uses `i`.
+The outer loop then misbehaves, because the function and its caller are using the same variable.
 
 The _scope_ of a variable is the part of your script where it can be seen and changed.
 Knowing the rules lets you write functions that do not interfere with each other.
 
 ### Variables Are Global by Default
 
-A variable assigned in a function belongs to the whole script, unless you say otherwise.
+By default, a variable assigned in a function belongs to the whole script.
 That is also true of variables set by `for`, `read` and `(( ... ))`.
 
 ```bash
@@ -56,7 +55,9 @@ done
 Make a habit of declaring every variable that a function uses for itself.
 
 A local variable that has not been given a value is _unset_, even if there is a global variable with the same name.
-To show this, we use `${colour-unset}`: without the colon, the word `unset` is used only if the variable is unset, not if it is empty.
+`${colour:-unset}` expands to `unset` if `$colour` is empty or unset.
+`${colour-unset}` without the colon only expands to `unset` if `$colour` is unset.
+We can use that here.
 
 ```bash
 colour="blue"
@@ -69,7 +70,7 @@ paint                          # => unset
 
 ### Dynamic Scoping
 
-In many languages, a function can see its own variables and the global ones.
+In many languages, a function can see its own variables and the global variables.
 Bash is different.
 When a function uses a variable that it has not declared, bash looks in the function that called it, then in that function's caller, and so on out to the global scope.
 This is called _dynamic scoping_.
@@ -77,7 +78,9 @@ This is called _dynamic scoping_.
 It depends on who calls the function, not on where the function is written.
 
 ```bash
-greet() { echo "Hello, $name"; }
+greet() {
+    echo "Hello, $name"
+}
 
 name="world"
 
@@ -93,7 +96,9 @@ from_alice                     # => Hello, Alice
 Assignment follows the same rule: it changes the nearest variable with that name.
 
 ```bash
-set_name() { name="Bob"; }
+set_name() {
+    name="Bob"
+}
 
 name="world"
 
@@ -107,16 +112,17 @@ demo                           # => inside demo: Bob
 echo "outside: $name"          # => outside: world
 ```
 
-#### Using It to Return a Value
+#### Return a String from a Function
 
-A function cannot return a string with `return`, which only sets the exit status.
-Command substitution works, but it runs the function in a subshell.
-Dynamic scoping offers another way: the caller declares a variable, and the function assigns to it.
+A function can use `return` to return a value by setting the exit status.
+However, that can only be used to return a number 0-255.
+Command substitution can be used to return a string, but it runs the function in a subshell.
+Dynamic scoping offers another way: the caller declares a variable, and the function assigns a value to it.
 
 ```bash
+# Sets the variables "first" and "last" in the caller.
 split_name() {
-    first=${1%% *}             # everything before the first space
-    last=${1##* }              # everything after the last space
+    read -r first last <<< "$1"
 }
 
 main() {
@@ -128,12 +134,12 @@ main() {
 main                           # => Lovelace, Ada
 ```
 
-If you do this, say so in a comment above the function, because nothing in the call shows which variables will change.
+Be sure to document this behaviour, as nothing in the call shows which variables will change.
 
 ### Subshells
 
 A subshell starts as a copy of the current shell, including its local variables.
-Changes made there are lost when it finishes.
+Changes to variables are lost when it finishes.
 
 ```bash
 demo() {
@@ -164,7 +170,7 @@ bash -c 'echo "child sees ${planet:-nothing}"'    # => child sees nothing
 ### The `declare` Builtin
 
 `declare` creates variables and sets their _attributes_.
-Inside a function, `declare` makes a local variable, just like `local`.
+Inside a function, by default `declare` makes a local variable, just like `local`.
 
 #### Global Variables From Inside a Function
 
@@ -172,7 +178,9 @@ A plain assignment changes the nearest variable with that name, which may be a l
 Use `declare -g` to assign the global variable instead.
 
 ```bash
-set_mode() { declare -g mode="fast"; }
+set_mode() {
+    declare -g mode="fast"
+}
 
 demo() {
     local mode="slow"
@@ -187,6 +195,7 @@ echo "outside: $mode"          # => outside: fast
 ~~~~exercism/advanced
 `declare -g` needs bash version 4.2 or later.
 The bash that comes with macOS is older.
+The behaviour shown here, where a caller has a local variable with the same name, was introduced in bash 4.3.
 ~~~~
 
 #### Read-Only Variables
@@ -202,10 +211,12 @@ max_tries=5
 
 Inside a function, `local -r` makes a variable that is both local and read-only.
 `readonly` does not make a local variable: it acts on the nearest variable with that name, which may be a local variable of a caller.
-`declare` options can be combined: use `declare -gr` to make a global read-only variable.
+`declare` options can be combined: use `declare -gr` to make a global read-only variable (see the version note above).
 
 ```bash
-set_limit() { declare -gr limit=10; }
+set_limit() {
+    declare -gr limit=10
+}
 
 demo() {
     local limit=3
