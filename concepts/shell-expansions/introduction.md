@@ -77,7 +77,7 @@ show file.{txt,md,sh}    # => 3:<file.txt><file.md><file.sh>
 show {1..5}              # => 5:<1><2><3><4><5>
 show {a..e}              # => 5:<a><b><c><d><e>
 show {10..0..5}          # => 3:<10><5><0>
-show {08..11}            # => 4:<08><09><10><11>
+show {01..100}           # => 100:<001><002>...<099><100>
 ```
 
 In a sequence, a third number sets the step size, and a leading zero pads every number to the same width.
@@ -100,7 +100,7 @@ This works with a variable too.
 In `cp "$file"{,.bak}`, brace expansion first produces `"$file"` and `"$file".bak`, and then the variable is expanded in each word.
 
 The braces must be unquoted, with no unquoted spaces inside them.
-`{a, b}` is only two ordinary words.
+`{a, b}` is only two ordinary words: `{a,` and `b}`.
 
 Braces look a bit like a glob pattern, but they are not one.
 Brace expansion only builds text: it does not care whether any such files exist.
@@ -128,10 +128,13 @@ Then `$n` is expanded as usual.
 Use an arithmetic `for` loop for that: `for (( i = 1; i <= n; i++ ))`.
 
 Braces stored in a variable stay as they are, because brace expansion is over by the time the variable is expanded.
+To store the expanded values, use an array instead.
 
 ```bash
-range={1..5}    # no brace expansion in an assignment
-echo $range     # => {1..5}
+range={1..5}          # no brace expansion in a scalar assignment
+echo $range           # => {1..5}
+range=({1..5})        # brace expansion works in an array assignment
+show "${range[@]}"    # => 5:<1><2><3><4><5>
 ```
 
 ## Tilde Expansion
