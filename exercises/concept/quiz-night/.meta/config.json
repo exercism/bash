@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "files": {
+    "solution": [
+      "quiz_night.sh"
+    ],
+    "test": [
+      "quiz_night.bats"
+    ],
+    "exemplar": [
+      ".meta/exemplar.sh"
+    ],
+    "invalidator": [
+      "bats-extra.bash"
+    ]
+  },
+  "blurb": "Keep score at a pub quiz while controlling where each variable can be seen and changed."
+}

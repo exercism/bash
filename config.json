@@ -252,6 +252,18 @@
           "io-continued"
         ],
         "status": "beta"
+      },
+      {
+        "slug": "quiz-night",
+        "name": "Quiz Night",
+        "uuid": "14961cd1-a855-421d-86c6-c5ca4943ecf8",
+        "concepts": [
+          "scope"
+        ],
+        "prerequisites": [
+          "environment"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [

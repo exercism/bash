@@ -32,11 +32,8 @@ Markdown documents in this repository should use "ventilated prose": one sentenc
 This keeps diffs focused on the sentences that actually changed, which makes code review easier.
 Additionally, ensure that both headers and lists have a blank line before and after them.
 
-### Markdown style
-
-Markdown documents in this repository should use "ventilated prose": one sentence per line.
-This keeps diffs focused on the sentences that actually changed, which makes code review easier.
-Additionally, ensure that both headers and lists have a blank line before and after them.
+In fenced code blocks, use `bash` instead of `console`, omit shell prompts (`$` / `>`), and show expected output as `# => ...` comments (or in a separate `plaintext` block for multi-line output).
+For multi-command functions, put commands on separate indented lines instead of joining them with semicolons on one line.
 
 ### Prefer standard bash over POSIX compliance
 
