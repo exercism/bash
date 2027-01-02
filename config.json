@@ -1619,6 +1619,11 @@
       "uuid": "a364283e-358d-46cf-8f25-8f8448d03654",
       "slug": "scope",
       "name": "Variable Scope"
+    },
+    {
+      "uuid": "78c8c17c-de8c-4d66-8090-d1faf536450d",
+      "slug": "shell-expansions",
+      "name": "Shell Expansions"
     }
   ],
   "key_features": [

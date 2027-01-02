@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Shell-Operation",
+    "description": "Shell Operation in the manual"
+  },
+  {
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Shell-Expansions",
+    "description": "Shell Expansions in the manual"
+  },
+  {
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Brace-Expansion",
+    "description": "Brace Expansion in the manual"
+  },
+  {
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Tilde-Expansion",
+    "description": "Tilde Expansion in the manual"
+  },
+  {
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Simple-Command-Expansion",
+    "description": "Simple Command Expansion in the manual"
+  },
+  {
+    "url": "https://mywiki.wooledge.org/BraceExpansion",
+    "description": "Brace expansion (Wooledge wiki)"
+  },
+  {
+    "url": "https://mywiki.wooledge.org/BashParser",
+    "description": "How bash parses a command line (Wooledge wiki)"
+  }
+]

@@ -51,6 +51,11 @@ References: [[1](https://github.com/exercism/bash/issues/88)]
 Please see the [Practice Exercises](https://exercism.org/docs/building/tracks/practice-exercises)
 document, which thoroughly discusses the structure of an exercise.
 
+### Concept documentation
+
+For each concept, `about.md` and `introduction.md` must be identical except for the level 1 header.
+When changing one, apply the same change to the other.
+
 ### Exercise Test Structure
 
 The tests will not enforce using a specific function, unless the problems are complex or requires it (ex: https://github.com/exercism/bash/blob/main/exercises/practice/list-ops/list_ops.bats)

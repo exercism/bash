@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "glennj"
+  ],
+  "contributors": [],
+  "blurb": "Understand how bash rewrites a command line before running it, and why the order of expansions matters."
+}
