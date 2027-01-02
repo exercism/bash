@@ -16,8 +16,7 @@ total_points() {
 
 # Assigns to the caller's variables: name and score.
 split_card() {
-    name=${1%:*}
-    score=${1##*:}
+    IFS=: read -r name score <<< "$1"
 }
 
 cheer() {

@@ -15,12 +15,15 @@ quiz() {
 
 # Run a command, check what it prints, and check that it changes
 # no other variables or settings.
+# The third argument names a variable that the command may create.
 assert_changes_nothing_else() {
     quiz '
-        names() { compgen -v | grep -vxE "BASH_REMATCH|winner|rounds"; }
+        names() { compgen -v | grep -vxF -e BASH_REMATCH -e "'"${3-}"'"; }
         before="" after="" ifs=$IFS flags=$-
         before=$(names)
-        { '"$1"'; }
+        {
+            '"$1"'
+        }
         after=$(names)
         [[ $before == "$after" ]] || echo "variables were created or removed"
         [[ $IFS == "$ifs" && $- == "$flags" ]] || echo "shell settings were changed"
@@ -64,19 +67,6 @@ test_total_points_leaves_the_callers_variables_alone() { # @test
 }
 
 # bats test_tags=task:1
-test_total_points_creates_no_global_variables() { # @test
-    quiz '
-        before="" after=""
-        before=$(compgen -v | grep -vx BASH_REMATCH)
-        total_points 3 5 2
-        after=$(compgen -v | grep -vx BASH_REMATCH)
-        [[ $before == "$after" ]] || echo "new global variables were created"
-    '
-    assert_success
-    assert_output "10"
-}
-
-# bats test_tags=task:1
 test_total_points_changes_no_other_variables_or_settings() { # @test
     assert_changes_nothing_else 'total_points 3 5' "8"
 }
@@ -114,7 +104,14 @@ test_split_card_keeps_spaces_and_glob_characters_in_a_name() { # @test
 
 # bats test_tags=task:2
 test_split_card_changes_no_other_variables_or_settings() { # @test
-    assert_changes_nothing_else 'play() { local name score; split_card "Ada:1"; echo "$name $score"; }; play' "Ada 1"
+    assert_changes_nothing_else '
+        play() {
+            local name score
+            split_card "Ada:1"
+            echo "$name $score"
+        }
+        play
+    ' "Ada 1"
 }
 
 # Task 3: Cheer for a team
@@ -130,7 +127,10 @@ test_cheer_uses_the_global_team() { # @test
 test_cheer_uses_the_callers_local_team() { # @test
     quiz '
         team=Owls
-        match() { local team=Foxes; cheer; }
+        match() {
+            local team=Foxes
+            cheer
+        }
         match
     '
     assert_success
@@ -168,7 +168,11 @@ test_crown_assigns_the_global_winner() { # @test
 # bats test_tags=task:4
 test_crown_assigns_the_global_winner_past_a_callers_local_one() { # @test
     quiz '
-        final() { local winner=nobody; crown Grace; echo "inside: $winner"; }
+        final() {
+            local winner=nobody
+            crown Grace
+            echo "inside: $winner"
+        }
         final
         echo "outside: $winner"
     '
@@ -185,7 +189,7 @@ test_crown_can_crown_a_new_winner() { # @test
 
 # bats test_tags=task:4
 test_crown_changes_no_other_variables_or_settings() { # @test
-    assert_changes_nothing_else 'crown Grace; echo "$winner"' "Grace"
+    assert_changes_nothing_else 'crown Grace; echo "$winner"' "Grace" winner
 }
 
 # Task 5: Fix the number of rounds
@@ -207,7 +211,11 @@ test_set_rounds_makes_rounds_read_only() { # @test
 # bats test_tags=task:5
 test_set_rounds_assigns_the_global_rounds_past_a_callers_local_one() { # @test
     quiz '
-        final() { local rounds=1; set_rounds 5; echo "inside: $rounds"; }
+        final() {
+            local rounds=1
+            set_rounds 5
+            echo "inside: $rounds"
+        }
         final
         echo "outside: $rounds"
     '
@@ -218,7 +226,12 @@ test_set_rounds_assigns_the_global_rounds_past_a_callers_local_one() { # @test
 # bats test_tags=task:5
 test_set_rounds_makes_the_global_rounds_read_only_past_a_callers_local_one() { # @test
     quiz '
-        final() { local rounds=1; set_rounds 5; rounds=2; echo "inside: $rounds"; }
+        final() {
+            local rounds=1
+            set_rounds 5
+            rounds=2
+            echo "inside: $rounds"
+        }
         final
         (rounds=10) 2>/dev/null || echo "cannot change"
         echo "outside: $rounds"
@@ -229,7 +242,7 @@ test_set_rounds_makes_the_global_rounds_read_only_past_a_callers_local_one() { #
 
 # bats test_tags=task:5
 test_set_rounds_changes_no_other_variables_or_settings() { # @test
-    assert_changes_nothing_else 'set_rounds 3; echo "$rounds"' "3"
+    assert_changes_nothing_else 'set_rounds 3; echo "$rounds"' "3" rounds
 }
 
 # Task 6: Have a practice round
@@ -245,7 +258,11 @@ test_practice_runs_the_command_with_its_arguments() { # @test
 test_practice_forgets_changes_to_variables() { # @test
     quiz '
         team=Owls
-        rename() { team=Hawks; winner=Hawks; echo "$team"; }
+        rename() {
+            team=Hawks
+            winner=Hawks
+            echo "$team"
+        }
         practice rename
         echo "$team ${winner-unset}"
     '
@@ -255,7 +272,14 @@ test_practice_forgets_changes_to_variables() { # @test
 
 # bats test_tags=task:6
 test_practice_forgets_changes_to_any_variable() { # @test
-    quiz 'rename() { mascot=Owl; echo "$mascot"; }; practice rename; echo "${mascot-unset}"'
+    quiz '
+        rename() {
+            mascot=Owl
+            echo "$mascot"
+        }
+        practice rename
+        echo "${mascot-unset}"
+    '
     assert_success
     assert_output $'Owl\nunset'
 }

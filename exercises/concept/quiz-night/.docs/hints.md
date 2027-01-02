@@ -13,7 +13,7 @@
 ## 2. Read a score card
 
 - The caller has already declared the variables, so think about what `local` would do here.
-- [Parameter expansion][param-exp] can remove the part of a string before or after a colon.
+- Setting `IFS` for a single `read` command changes where it splits a line.
 
 ## 3. Cheer for a team
 
@@ -23,7 +23,7 @@
 
 - A plain assignment changes the nearest variable with that name.
 - The `declare` builtin has an option to assign the global variable.
-- That option needs bash 4.2 or later; the bash that comes with macOS is older.
+- That option needs bash 4.3 or later; the bash that comes with macOS is older.
 
 ## 5. Fix the number of rounds
 
@@ -37,4 +37,3 @@
 
 [functions]: https://www.gnu.org/software/bash/manual/bash.html#Shell-Functions
 [builtins]: https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins
-[param-exp]: https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameter-Expansion
